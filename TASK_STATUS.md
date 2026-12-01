@@ -96,3 +96,47 @@
 - **Next Steps** 本地交付与验收完成。
 - [完整验收报告](C:/Users/sIn.jie/AppData/Local/FECS-Dynamic-Series-QA/VERIFICATION.md) · [FECS 任务状态](../Foundational-Electronics-Core-Systems/TASK_STATUS.md)
 - **Last Updated** 2026-11-26 03:39:30 +08:00 (Asia/Singapore).
+
+## Superworld Electronics 参考图配色 · 2026-12-01
+
+- **任务 ID** SW-COLOR-20261201。用户已批准 CSS-only 实施。
+- **总状态** IMPLEMENTED。已部署并检查本地 `http://127.0.0.1:4173/`。逐项 BLOCKED / NOT_VERIFIED 条件见下方。
+- **基线** `C:/laragon/www/superworld-web-design`，`main`，HEAD `9dbb365f4b30eb2697258ebaf1f7ceb61e40e598`。原先变更的 Worker 已备份，Hero 素材及 `MEMORY.md` 字节核对一致。
+- **源文件** `src/styles/pages/` 下的 `_a4k.scss`、`_applications.scss`、`_company.scss`、`_inquiry.scss`、`_locations.scss`、`_market-applications.scss`、`_news.scss`、`_products.scss`、`_quality.scss`、`_spec-search.scss`、`_support.scss`、`_thank-you.scss`。现行 `worker/index.js` 由构建产出。
+- **检查** 开发构建、24 个注册路由及生命周期校验、Git diff 校验均通过。82 个非 CSS 响应字节相同。Ego 前后 29 个路径 / 322 次宽度核验；桌面、平板和手机均有截图。活站 4173 两份样式和两份 JS 的响应哈希对应已验证的生成产物。
+- **路由与复核** Jev MCP `jev_classify` 六类均 auto；五位 Luna 按样式分工，Terra 运行 Ego，Astra 独立复核。MAIN 核对生成物、页面和回归证据。
+
+| 参考 | 路由 | 区域 | DOM 选择器 | 主要 HEX | 负责 | 实施状态 | 桌面 / 平板 / 手机 | 功能及证据 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| REF-01 | `/applications/communication` | 路由摘要 / 系统选中 | `.communication-route-copy` / `.system-tab-btn.active` | `#50C177` | applications | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-02 | `/applications` | 市场与页尾 CTA | `.market-grid > .market-card` / `.application-benefits .cta` | `#FFFFFF` / `#F5F7FA` | applications | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-03 | `/support?type=general` | Inquiry 与 HQ | `.support-inquiry-panel` / `.support-location-card[aria-label]` | `#F5F7FA` / `#50C177` | locations | IMPLEMENTED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-04 | `/company/achievements` | 主奖与排名 | `.award-card.featured` / `.enterprise-awards-grid` | `#50C177` / `#4C77BB` | company | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-05 | `/company` | 统计、时间轴 | `.company-profile-section .stat-grid` / `.timeline-item.active .timeline-circle` | `#3EC272` / `#50C177` | company | IMPLEMENTED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-06 | `/company/quality` | Validation 选中 | `.quality-main-tab[aria-selected=true]` | `#50C177` | company | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-07 | `/inquiry` | 商品详情表头 / 隔行 | `.inquiry-summary-header` / `.cart-row:nth-child(even)` | `#4C77BB` / `#F5F7FA` | news_tools | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-08 | `/thank-you` | 感谢面板 | `.thanks-page .thanks` | `#F5F7FA` | news_tools | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-09 | `/news?category=business&subcategory=csr` | Calendar panel | `.news-page .event-box` | `#4C77BB` | news_tools | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-10 | `/news/radial-leaded-inductor` | 规格表头 | `.news-article-body .a4k-table-wrap th` | `#4C77BB` | news_tools | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-11 | `/news?category=product&subcategory=eol` | News 外壳 / 实例缺失 | `.news-page .event-box` / `.news-list-meta` | `#4C77BB` | news_tools | BLOCKED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-12 | `/news/event-calendar` | 列表与分页 | `.news-event-table th` / `.pagination button` | `#4C77BB` / `#50C177` | news_tools | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-13 | `/locations` | HQ 与目录 | `.location-group[data-location-type=office] .location-card:first-child` | `#50C177` | locations | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-14 | `/products/general/emc/a4k` | 摘要、表头、现有 CTA | .a4k-summary-grid / .a4k-table-wrap | `#50C177` / `#4C77BB` | products | BLOCKED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-15 | `/products/general/emc` | 系列列表 | `.product-family-page .table-wrap thead th` | `#4C77BB` | products | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-16 | `/products/general` | 磁性类别带 | `.product-group-page` 内 Magnetic section | `#F5F7FA` | products | IMPLEMENTED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-17 | `/products` | 发布区 | `section:has(.product-release-carousel)` | `#F5F7FA` | products | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+| REF-18 | `/tools/spec-search` | Facet / 表头 / 询价 | `.facet-card` / `#results-table th` / `#inquiry-button` | `#FFFFFF` / `#4C77BB` | news_tools | VERIFIED | 可见对应项已测 | [前后对照](C:/Users/sIn.jie/ego/superworld-coloring-20261201/BEFORE_AFTER.md) |
+
+- **BLOCKED** EOL 示例行及其页码、A4K 编号分页与第二 CTA 没有当前 DOM / 数据。REF-16 未显示 WPT，Contact 另三卡及 REF-05 非活动细圈缺少独立、可靠的参考取样。
+- **NOT_VERIFIED** A4K 没有可见 3D 控件。全站 console 逐路由采集未运行。已实测的功能与状态请见验证报告。
+- **证据** [完整验收](C:/Users/sIn.jie/ego/superworld-coloring-20261201/IMPLEMENTATION.md) · [样式差异](C:/Users/sIn.jie/ego/superworld-coloring-20261201/css-diff-evidence.json) · [响应式矩阵](C:/Users/sIn.jie/ego/superworld-coloring-20261201/final-matrix-summary.json) · [4173 活站](C:/Users/sIn.jie/ego/superworld-coloring-20261201/live-4173-evidence.json) · [原始生成物备份](C:/Users/sIn.jie/ego/superworld-coloring-20261201/preapproval-artifacts.json)。
+- **更新时间** 2026-12-01 17:11:27 +08:00（Asia/Singapore）。
+
+## Superworld Electronics REF-19 · Sustainability
+
+- **任务 ID** SW-COLOR-20261201 / REF-19。**VERIFIED** 对应页面 `/company/sustainability` 的现有颜色目标，已在本地 4173 生效。
+- **源文件与目标** `src/styles/pages/_sustainability.scss`。Luna 测量和实施，MAIN 用 Ego Browser 验证。范围覆盖 `.anchor-nav-track a.is-active`、`.esg-pillar-card`、`.environmental-stewardship-section .card`、`.integrity-principle-card`、`.misconduct-panel` 与 `.misconduct-contact`。主要 HEX 为 `#50C177`、`#4C77BB`、`#061B3C`、`#F5F7FA`、`#FFFFFF`、`#111111`。
+- **验证** 桌面、平板与手机共 27 个宽度。前后几何经稳定资源复核一致，1,590 次颜色断言通过，两组轮播和锚点在 1440 / 834 / 390 px 实测通过。24 条注册路由产物及生命周期校验、生成 Worker 差异检查通过。
+- **BLOCKED** 原图的 Social Responsibility 独立导航项缺少当前页面元素；轮播沿用已存在的选中状态。
+- **证据** [逐区颜色及前后截图](C:/Users/sIn.jie/ego/superworld-coloring-20261201/sustainability/VERIFICATION.md) · [现场核验](C:/Users/sIn.jie/ego/superworld-coloring-20261201/sustainability/live.json)。
+- **更新时间** 2026-12-01 22:09:05 +08:00（Asia/Singapore）。

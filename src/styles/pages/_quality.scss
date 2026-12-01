@@ -720,6 +720,84 @@
     }
   }
 
+  #main-content.quality-page > .quality-hero-shell,
+  #main-content.quality-page > .anchor-nav,
+  #main-content.quality-page #superworld_electronics_company_quality_quality_management_system,
+  #main-content.quality-page #superworld_electronics_company_quality_reliability_test_standards,
+  #main-content.quality-page #superworld_electronics_company_quality_in_house_validation_capabilities {
+    background-color: #fff
+  }
+
+  #main-content.quality-page #superworld_electronics_company_quality_compliance_and_environment,
+  #main-content.quality-page > section.quality-certificates {
+    background-color: #f5f7fa
+  }
+
+  #main-content.quality-page .quality-qms-grid > .quality-step-card:first-child {
+    background-color: #3ec272;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-qms-grid > .quality-step-card:nth-child(2),
+  #main-content.quality-page .quality-qms-grid > .quality-step-card:nth-child(3),
+  #main-content.quality-page .quality-qms-grid > .quality-step-card:nth-child(4) {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-qms-grid > .quality-step-card:last-child {
+    background-color: #061b3c;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-qms-grid > .quality-step-card :is(span, h3, p) {
+    color: #fff
+  }
+
+  #main-content.quality-page .anchor-nav-track a.is-active,
+  #main-content.quality-page .anchor-nav-track a[aria-current="location"] {
+    background-color: #50c177;
+    color: #fff;
+  }
+
+  #main-content.quality-page .quality-main-tabs > .quality-main-tab[aria-selected="true"] {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-main-tabs > .quality-main-tab[aria-selected="false"]:not(:hover) {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-slider-dot.active,
+  #main-content.quality-page .quality-slider-dot.active:hover,
+  #main-content.quality-page .quality-slider-dot.active:focus-visible {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-arrow:not(:hover),
+  #main-content.quality-page .quality-pause-toggle:not(:hover) {
+    background-color: #061b3c;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.quality-page .quality-certificate-pagination button.is-active,
+  #main-content.quality-page .quality-certificate-pagination button.is-active:hover,
+  #main-content.quality-page .quality-certificate-pagination button.is-active:focus-visible {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
   #main-content.quality-page .quality-hero-panel {
     @media (max-width: 820px) {
       height: auto;

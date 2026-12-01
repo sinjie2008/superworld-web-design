@@ -1835,4 +1835,276 @@
       }
     }
   }
+
+  /* Coloring reference palette: keep fills on the intended content panels. */
+  #main-content.application-index-page {
+    > section:has([data-market-all]) {
+      background-color: #f5f7fa;
+    }
+
+    .market-grid > .market-card {
+      background-color: #fff;
+    }
+
+    [data-market-all] {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    [data-market-all]:hover {
+      border-color: #111;
+      background-color: #111;
+      color: #fff;
+    }
+
+    [data-product-tab] {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    [data-product-tab].is-active,
+    [data-product-tab][aria-pressed="true"] {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    [data-product-tab]:not(.is-active):not([aria-pressed="true"]):hover {
+      border-color: #111;
+      background-color: #111;
+      color: #fff;
+    }
+
+    .anchor-nav-track a.is-active,
+    .anchor-nav-track a[aria-current="location"] {
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    .application-system-design {
+      background-color: #f5f7fa;
+    }
+
+    .application-system-design .flow-card-copy {
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    .application-system-design .flow-card:first-of-type .flow-card-copy {
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    .application-benefits .media-card-body {
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    .application-benefits .media-card:first-of-type .media-card-body {
+      background-color: #50c177;
+      color: #fff;
+    }
+  }
+
+  #main-content:is(.application-detail-page, [data-market-application]) {
+    .communication-route-copy {
+      border-color: #fff;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    .communication-route-metrics .stat {
+      border-color: #fff;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    > .anchor-nav {
+      background-color: #f5f7fa;
+    }
+
+    > .anchor-nav a.is-active,
+    > .anchor-nav a[aria-current="location"] {
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    > section:has(.design-cards) {
+      background-color: #fff;
+    }
+
+    .design-cards > .design-card {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    .design-cards > .design-card:first-child {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    .design-cards .design-card-number {
+      color: #fff;
+    }
+
+    > section:has(#systemTabsRoot) {
+      background-color: #f5f7fa;
+    }
+
+    #systemTabsRoot .system-tab-btn {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    #systemTabsRoot .system-tab-btn.active {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    #systemTabsRoot .system-tab-btn:not(.active):hover {
+      border-color: #111;
+      background-color: #111;
+      color: #fff;
+    }
+
+    #systemTabsRoot .accordion-toolbar .show-all-btn {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    #systemTabsRoot .accordion-toolbar .collapse-all-btn {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    #systemTabsRoot .accordion-toolbar .show-all-btn:hover {
+      border-color: #fff;
+      background-color: #fff;
+      color: #111;
+    }
+
+    #systemTabsRoot .accordion-toolbar .collapse-all-btn:hover {
+      border-color: #111;
+      background-color: #111;
+      color: #fff;
+    }
+
+    #systemTabsRoot .bundle-btn {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    #systemTabsRoot .bundle-btn:hover {
+      border-color: #fff;
+      background-color: #fff;
+      color: #111;
+    }
+
+    #systemTabsRoot .bundle-btn:hover {
+      @media (max-width: 1024px) {
+        border-color: var(--color-brand-navy, #203362);
+        background-color: var(--color-brand-navy, #203362);
+        color: #fff;
+      }
+    }
+
+    #systemTabsRoot .series-chip {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    #systemTabsRoot .series-chip:hover,
+    #systemTabsRoot .series-chip:focus-visible,
+    #systemTabsRoot .series-chip.is-active {
+      border-color: #111;
+      background-color: #111;
+      color: #fff;
+    }
+
+    > section:has(> .container > .grid-3) {
+      background-color: #fff;
+    }
+
+    > section:has(> .container > .grid-3) > .container > .grid-3 > .card,
+    > section:has(> .container > .grid-4) > .container > .grid-4 > .card {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    > section:has(> .container > .grid-3) > .container > .grid-3 > .card:first-child,
+    > section:has(> .container > .grid-4) > .container > .grid-4 > .card:first-child {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    > section:has(> .container > .grid-4) {
+      background-color: #f5f7fa;
+    }
+  }
+
+  #main-content:is(.application-index-page, .application-detail-page, [data-market-application]) {
+    .cta {
+      background-color: #f5f7fa;
+    }
+
+    .cta > .button-group > .button:first-child {
+      border-color: #50c177;
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    .cta > .button-group > .button:last-child {
+      border-color: #4c77bb;
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    .cta > .button-group > .button:hover {
+      border-color: #111;
+      background-color: #111;
+      color: #fff;
+    }
+  }
+
+  #main-content.application-detail-page {
+    .design-cards > .design-card {
+      @media (max-width: 1024px) {
+        background-color: #4c77bb;
+      }
+    }
+
+    .design-cards > .design-card:first-child {
+      @media (max-width: 1024px) {
+        background-color: #50c177;
+      }
+    }
+
+    #systemTabsRoot .bundle-btn {
+      @media (max-width: 1024px) {
+        border-color: #50c177;
+        background-color: #50c177;
+        color: #fff;
+      }
+
+      &:hover {
+        @media (max-width: 1024px) {
+          border-color: var(--color-brand-navy, #203362);
+          background-color: var(--color-brand-navy, #203362);
+          color: #fff;
+        }
+      }
+    }
+  }
 }

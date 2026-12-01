@@ -60,6 +60,11 @@
       white-space: nowrap
     }
 
+    &-heading-row > .tag {
+      background-color: #50c177;
+      color: #fff;
+    }
+
     &-intro {
       display: grid;
       gap: 10px;
@@ -145,6 +150,7 @@
 
     &-product-card {
       border: 1px solid var(--line);
+      background-color: #f5f7fa;
       padding: 18px;
       display: grid;
       grid-template-rows: 1fr auto auto;
@@ -189,6 +195,7 @@
       height: 100%;
       min-height: 300px;
       border: 1px solid var(--line);
+      background-color: #fff;
       place-items: center;
       text-align: center;
       color: #555;
@@ -276,6 +283,7 @@
 
     &-section-nav button.is-active {
       background: #111;
+      background-color: #50c177;
       color: #fff
     }
 
@@ -326,6 +334,16 @@
       padding: 12px 14px
     }
 
+    &-product-card > .button[data-catalog-content-bound="series_product_spec"] {
+      background-color: #061b3c;
+      color: #fff;
+
+      &:hover {
+        background-color: #111;
+        color: #fff;
+      }
+    }
+
     &-table-search {
       position: relative;
       min-width: 0;
@@ -348,8 +366,19 @@
       }
     }
 
+    &-table-tools [data-a4k-search-action] {
+      background-color: #50c177;
+      color: #fff;
+
+      &:hover {
+        background-color: #111;
+        color: #fff;
+      }
+    }
+
     &-primary {
       background: #111!important;
+      background-color: #4c77bb!important;
       color: #fff!important
     }
 
@@ -388,6 +417,8 @@
 
     &-table-wrap th {
       background: #f6f6f6;
+      background-color: #4c77bb;
+      color: #fff;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: .04em
@@ -419,6 +450,20 @@
       justify-content: space-between;
       gap: 18px;
       align-items: center
+    }
+
+    &-table-wrap tbody tr:nth-child(even) {
+      background-color: #f5f7fa;
+    }
+
+    &-download-cell .button {
+      background-color: #50c177;
+      color: #fff;
+
+      &:hover {
+        background-color: #111;
+        color: #fff;
+      }
     }
 
     &-table-footer {
@@ -504,6 +549,7 @@
       margin-top: 14px;
       border: 1px solid var(--line);
       background: #f6f6f6;
+      background-color: #fff;
       padding: 24px;
       display: grid;
       place-items: center;
@@ -566,7 +612,8 @@
     &-selection-cta {
       border: 1px solid var(--line);
       background: #111;
-      color: #fff;
+      background-color: #f5f7fa;
+      color: #111;
       padding: 30px;
       display: grid;
       grid-template-columns: minmax(0,1fr) auto;
@@ -576,7 +623,7 @@
 
     &-selection-cta h2,&-selection-cta p {
       margin: 0;
-      color: #fff
+      color: #111
     }
 
     &-selection-cta p {
@@ -603,7 +650,13 @@
     &-selection-cta button,&-selection-cta .button {
       border-color: #fff;
       background: #111;
+      background-color: #50c177;
       color: #fff
+    }
+
+    &-selection-cta button:hover,&-selection-cta .button:hover {
+      background-color: #111;
+      color: #fff;
     }
 
     &-hero {
@@ -1121,7 +1174,42 @@
       }
     }
 
-    .a4k-compliance > div:first-child { background: #f6f6f6; }
+    .a4k-compliance > div:first-child {
+      background: #f6f6f6;
+      background-color: #f5f7fa;
+    }
+
+    .a4k-spec-mini > div:first-child,
+    .a4k-summary-grid > div:first-child {
+      background-color: #50c177;
+      color: #fff;
+    }
+
+    .a4k-spec-mini > div:not(:first-child),
+    .a4k-summary-grid > div:not(:first-child) {
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    .a4k-spec-mini > div span,
+    .a4k-spec-mini > div b,
+    .a4k-summary-grid > div span,
+    .a4k-summary-grid > div b {
+      color: #fff;
+    }
+
+    #performance-curves,
+    #tape-reel,
+    #enquiry {
+      background-color: #f5f7fa;
+    }
+
+    #physical,
+    #environment,
+    #soldering,
+    #specifications {
+      background-color: #fff;
+    }
 
     .a4k-two-col > article:only-child { grid-column: 1 / -1; }
 

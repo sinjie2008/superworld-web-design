@@ -950,4 +950,151 @@
     }
   }
 
+  #main-content.sustainability-page .anchor-nav-track a.is-active,
+  #main-content.sustainability-page .anchor-nav-track a[aria-current="location"] {
+    background-color: #50c177;
+    color: #fff
+  }
+
+  #main-content.sustainability-page .esg-vision-section,
+  #main-content.sustainability-page .environmental-stewardship-section {
+    background-color: #fff
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars,
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_integrity_and_accountability {
+    background-color: #f5f7fa
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-card:first-child {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #50c177
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-card:nth-child(2),
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-card:nth-child(3) {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #4c77bb
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-card :is(h3, .esg-pillar-lead, .esg-pillar-copy, .esg-pillar-copy p) {
+    color: #fff
+  }
+
+  #main-content.sustainability-page .esg-pillar-tags span {
+    border-color: #111
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-tags span:first-child {
+    background-color: #061b3c;
+    color: #fff
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-card:first-child .esg-pillar-tags span:first-child {
+    background-color: #111
+  }
+
+  #main-content.sustainability-page #superworld_electronics_company_sustainability_esg_and_sustainability_pillars .esg-pillar-tags span:last-child {
+    background-color: #fff;
+    color: #111
+  }
+
+  #main-content.sustainability-page .esg-pillar-tags[aria-label="Environmental standards"] {
+    span:first-child {
+      border-color: #061b3c
+    }
+
+    span:last-child {
+      border-color: #fff
+    }
+  }
+
+  #main-content.sustainability-page .environmental-stewardship-section .grid-2 > .card:first-child {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #50c177
+  }
+
+  #main-content.sustainability-page .environmental-stewardship-section .grid-2 > .card:last-child {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #4c77bb
+  }
+
+  #main-content.sustainability-page .environmental-stewardship-section .grid-2 > .card :is(h3, p) {
+    color: #fff
+  }
+
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card {
+    background-color: #f5f7fa
+  }
+
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:first-child :is(strong, p) {
+    color: #50c177
+  }
+
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(2) :is(strong, p),
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(3) :is(strong, p),
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(4) :is(strong, p) {
+    color: #4c77bb
+  }
+
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:last-child :is(strong, p) {
+    color: #061b3c
+  }
+
+  #main-content.sustainability-page .misconduct-panel {
+    background-color: #50c177;
+    border-color: #50c177;
+    color: #fff
+  }
+
+  #main-content.sustainability-page .misconduct-panel .misconduct-copy :is(h3, p) {
+    color: #fff
+  }
+
+  #main-content.sustainability-page .misconduct-contact {
+    background-color: #061b3c;
+    border-color: #061b3c;
+    color: #fff
+  }
+
+  #main-content.sustainability-page .misconduct-contact :is(h3, p, span) {
+    color: #fff
+  }
+
+  @media (min-width: 1025px) {
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(1) {
+      border-left-color: #50c177
+    }
+
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(2),
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(3),
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(4) {
+      border-left-color: #4c77bb
+    }
+
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(5) {
+      border-left-color: #061b3c
+    }
+  }
+
+  @media (min-width: 561px) and (max-width: 1024px) {
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(1) p {
+      border-left-color: #50c177
+    }
+
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(2) p,
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(3) p,
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(4) p {
+      border-left-color: #4c77bb
+    }
+
+    #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(5) p {
+      border-left-color: #061b3c
+    }
+  }
+
 }

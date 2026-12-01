@@ -338,6 +338,23 @@
     color: #fff
   }
 
+  #main-content.company-page .button-group > .button.is-active[data-company-product-tab] {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .button-group > .button:not(.is-active)[data-company-product-tab] {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .button-group > .button:not(.is-active)[data-company-product-tab]:hover {
+    background-color: #111;
+    color: #fff
+  }
+
   .menu-caret {
     width: 9px;
     height: 9px;
@@ -561,6 +578,22 @@
         margin-top: 24px;
       }
     }
+  }
+
+  #main-content.company-page .milestone-section .timeline-circle {
+    background-color: #fff
+  }
+
+  #main-content.company-page .milestone-section .timeline-circle::before {
+    background-color: #4c77bb
+  }
+
+  #main-content.company-page .milestone-section .timeline-item.active .timeline-circle {
+    border-color: #50c177
+  }
+
+  #main-content.company-page .milestone-section .timeline-item.active .timeline-circle::before {
+    background-color: #50c177
   }
 
   #superworld_electronics_company_milestones .milestone-controls button:hover {
@@ -815,6 +848,139 @@
     @media (max-width: 560px) {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  #main-content.company-page #superworld_electronics_company_what_drives_us {
+    background-color: #fff
+  }
+
+  #main-content.company-page #superworld_electronics_company_who_we_are,
+  #main-content.company-page #superworld_electronics_company_product_lines,
+  #main-content.company-page #superworld_electronics_company_strengths_beyond_the_product {
+    background-color: #f5f7fa
+  }
+
+  #main-content.company-page #superworld_electronics_company_industries,
+  #main-content.company-page #superworld_electronics_company_global_presence,
+  #main-content.company-page #superworld_electronics_company_milestones {
+    background-color: #fff
+  }
+
+  #main-content.company-page .company-values-section .grid-3 > :first-child {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-profile-section .stat-grid > .stat:first-child {
+    background-color: #3ec272;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-profile-section .stat-grid > .stat:nth-child(n + 2),
+  #main-content.company-page .company-profile-section .company-stat-secondary > .stat:not(:last-child) {
+    background-color: #4077be;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-profile-section .company-stat-secondary > .stat:last-child {
+    background-color: #061b3c;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-profile-section .stat strong,
+  #main-content.company-page .company-profile-section .stat b,
+  #main-content.company-page .company-profile-section .stat span {
+    color: #fff
+  }
+
+  #main-content.company-page .company-regional-map {
+    background-color: #f5f7fa
+  }
+
+  #main-content.company-page #superworld_electronics_company_strengths_beyond_the_product > .container > .grid.grid-4 > .card:first-child {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page #superworld_electronics_company_strengths_beyond_the_product > .container > .grid.grid-4 > .card:not(:first-child) {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-contact-cta {
+    background-color: #f5f7fa;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-contact-cta .button-group > .button:first-child {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-contact-cta .button-group > .button:last-child {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.company-page .company-contact-cta .button-group > .button:hover {
+    background-color: #111;
+    color: #fff
+  }
+
+  #main-content.achievements-page .enterprise-awards-grid > .award-card.featured {
+    background-color: #50c177;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.achievements-page .enterprise-awards-grid > .award-card:not(.featured):not(:last-child) {
+    background-color: #4c77bb;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.achievements-page .enterprise-awards-grid > .award-card:last-child {
+    background-color: #061b3c;
+    color: #fff;
+    border-color: #1d1d1d
+  }
+
+  #main-content.achievements-page .enterprise-awards-grid > .award-card :is(span, strong, h3, p) {
+    color: #fff
+  }
+
+  #main-content.achievements-page .achievement-detail-section--distinguished {
+    background-color: #f5f7fa
+  }
+
+  #main-content.achievements-page .achievement-detail-section--customer {
+    background-color: #fff
+  }
+
+  #main-content.achievements-page .achievement-image-placeholder {
+    background-color: #fff
+  }
+
+  #main-content.company-page .anchor-nav-track a.is-active,
+  #main-content.company-page .anchor-nav-track a[aria-current="location"],
+  #main-content.achievements-page .anchor-nav-track a.is-active,
+  #main-content.achievements-page .anchor-nav-track a[aria-current="location"] {
+    background-color: #50c177;
+    color: #fff
+  }
+
+  #main-content.achievements-page .award-featured-image {
+    background-color: #50c177;
+    color: #50c177;
+    border-color: #1d1d1d
   }
 
   #main-content.company-page .company-values-section .grid-3 > :last-child {

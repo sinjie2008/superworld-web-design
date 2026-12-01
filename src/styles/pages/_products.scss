@@ -1,6 +1,10 @@
 @use "../base/scope";
 @use "../tokens" as *;
 @include scope.within {
+  :is(.product-index-page, .product-group-page) .hero-panel {
+    background-color: #fff;
+  }
+
   #main-content:is(.product-index-page, .product-group-page, .product-family-page) {
     .hero-panel {
       @media (max-width: 1024px) {
@@ -69,7 +73,19 @@
   }
 
   .product-index-page {
+    > section:has(.product-release-carousel) {
+      background-color: #f5f7fa;
+    }
+
     .product-release-carousel {
+      .media-card {
+        background-color: #f7f7f7;
+      }
+
+      .media-card > .ph {
+        background-color: #f7f7f7;
+      }
+
       .carousel-track {
         @media (max-width: 1024px) {
           gap: 16px;
@@ -161,6 +177,43 @@
         color: var(--color-brand-navy, #203362);
       }
     }
+  }
+
+  .product-group-page,
+  .product-family-page {
+    .anchor-nav .anchor-nav-track a.is-active,
+    .anchor-nav .anchor-nav-track a[aria-current="location"] {
+      background-color: #50c177;
+      color: #fff;
+    }
+  }
+
+  .product-family-page {
+    .table-wrap thead th {
+      background-color: #4c77bb;
+      color: #fff;
+    }
+
+    .table-wrap tbody tr:nth-child(even) {
+      background-color: #f5f7fa;
+    }
+
+    .table-wrap tbody td:last-child .button {
+      background-color: #50c177;
+      color: #fff;
+
+      &:hover {
+        background-color: #111;
+        color: #fff;
+      }
+    }
+  }
+
+  #main-content.product-group-page :is(
+    #superworld_electronics_products_general_magnetic_components,
+    #superworld_electronics_products_automotive_magnetic_components
+  ) {
+    background-color: #f5f7fa;
   }
 
   .product-group-page .section-heading h2 {

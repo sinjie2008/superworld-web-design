@@ -13,6 +13,7 @@
 - Inquiry resolves selected IDs against the live Public Product API search, resolve, and parts endpoints; generic series pages also pass the true API series path. It preserves query order and starts each selected part at quantity 1.
 - Removing a cart row also removes its `inquiry` parameter; decrementing quantity 1 removes the row.
 - Product root, group, and family pages hydrate from FECS. Every Series route discovered from the live Tree mounts the shared Series detail shell using the canonical API path and ID.
+- Series detail renders Specifications in the order supplied by the FECS single-series **specificationSummary** array. Keep the detail metadata and category batch aggregates for their existing consumers. Catalog Manager stores the original electrical test conditions and the API formats the compact frequency display.
 - Series selections use current API part IDs and persist across filtering and paging. Estimated loss uses paired, valid DCR and current values for each selected part with explicit unit conversion and the legacy defaults for bare catalog values.
 - A4K section navigation owns its vertical offset using the live sticky header and section-nav heights; horizontally center buttons by scrolling `.a4k-section-nav`, because button `scrollIntoView()` also moves the page vertically.
 - The shared Our Products menu links to both `/products/general` and `/products/automotive`.

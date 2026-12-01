@@ -744,4 +744,60 @@
       }
     }
   }
+
+  .inquiry-page {
+    .inquiry-summary-header {
+      background-color: #4c77bb;
+      color: #fff;
+      border-color: #202020;
+    }
+
+    .inquiry-summary-header h2 {
+      color: inherit;
+    }
+
+    .cart-row:nth-child(even) {
+      background-color: #f5f7fa;
+    }
+
+    .inquiry-summary,
+    .cart-row,
+    .inquiry-summary-header strong {
+      border-color: #202020;
+    }
+
+    .inquiry-title button,
+    .inquiry-form button[type="submit"] {
+      background-color: #50c177;
+      color: #fff;
+      border-color: #50c177;
+    }
+
+    .inquiry-form button[type="submit"]:hover,
+    .inquiry-title button:hover {
+      background-color: #111;
+      border-color: #111;
+      color: #fff;
+    }
+
+    .cart-remove {
+      background-color: #4c77bb;
+      color: #fff;
+      border-color: #4c77bb;
+    }
+
+    .cart-remove:hover {
+      background-color: #111;
+      border-color: #111;
+      color: #fff;
+    }
+
+    .inquiry-details {
+      background-color: #f5f7fa;
+    }
+
+    .form-columns > div {
+      background-color: #fff;
+    }
+  }
 }

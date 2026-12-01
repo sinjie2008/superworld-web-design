@@ -1382,4 +1382,99 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
       }
     }
   }
+
+  .section-block {
+    background-color: #f5f7fa;
+    border-color: #111;
+  }
+
+  .category-groups .facet-card,
+  .facet-grid .facet-card {
+    background-color: #fff;
+    border-color: #111;
+  }
+
+  #clear-filters,
+  #table-search-submit {
+    background-color: #50c177;
+    border-color: #50c177;
+    color: #fff;
+  }
+
+  #clear-filters:hover,
+  #table-search-submit:hover {
+    background-color: #fff;
+    border-color: #50c177;
+    color: inherit;
+  }
+
+  #inquiry-button:not(:disabled) {
+    background-color: #4c77bb;
+    border-color: #4c77bb;
+    color: #fff;
+  }
+
+  #inquiry-button:not(:disabled):hover {
+    background-color: #fff;
+    border-color: #4c77bb;
+    color: inherit;
+  }
+
+  #inquiry-button:disabled {
+    background-color: #f3f4f6;
+    border-color: #374151;
+    color: #6b7280;
+  }
+
+  #results-table th {
+    background-color: #4c77bb;
+    border-color: #111;
+    color: #fff;
+  }
+
+  #results-table td {
+    border-color: #111;
+  }
+
+  #results-table tbody tr {
+    background-color: #fff;
+  }
+
+  #results-table tbody tr:nth-child(even) {
+    background-color: #f5f7fa;
+  }
+
+  #results-table tbody tr:hover,
+  #results-table tbody tr.is-selected {
+    background-color: #f3f3f3;
+  }
+
+  #results-table td[data-column="pdfDownload"] .btn {
+    background-color: #50c177;
+    border-color: #50c177;
+    color: #fff;
+  }
+
+  #results-table td[data-column="pdfDownload"] .btn:hover {
+    background-color: #fff;
+    border-color: #50c177;
+    color: #111827;
+  }
+
+  .page-button {
+    background-color: #fff;
+    border-color: #111;
+    color: #111;
+  }
+
+  .page-button.active {
+    background-color: #50c177;
+    border-color: #50c177;
+    color: #fff;
+  }
+
+  .page-button:disabled {
+    background-color: #fff;
+    color: #6c757d;
+  }
 }

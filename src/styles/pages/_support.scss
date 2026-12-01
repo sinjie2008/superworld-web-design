@@ -62,7 +62,8 @@
       align-items: start;
       gap: 30px;
       border: 1px solid var(--line);
-      padding: 18px
+      padding: 18px;
+      background-color: #f5f7fa
     }
 
     &-inquiry-panel > .support-field {
@@ -87,7 +88,8 @@
     &-field-panel {
       flex: 1;
       border: 1px solid var(--line);
-      padding: 18px
+      padding: 18px;
+      background-color: #f5f7fa
     }
 
     &-two-fields {
@@ -363,7 +365,15 @@
 
     &-form-actions > button {
       min-width: 88px;
-      min-height: 48px
+      min-height: 48px;
+      border-color: #50c177;
+      color: #fff;
+      background-color: #50c177
+    }
+
+    &-form-actions > button:hover {
+      border-color: var(--line);
+      background-color: #111
     }
 
     &-consent {
@@ -383,7 +393,8 @@
     }
 
     &-locations {
-      margin-top: 92px
+      margin-top: 92px;
+      background-color: #f5f7fa
     }
 
     &-locations > h2 {
@@ -419,6 +430,19 @@
       padding: 24px;
       scroll-snap-align: start;
       scroll-snap-stop: always
+    }
+
+    &-location-card[aria-label="Head Office (Singapore)"] {
+      border-color: #50c177;
+      color: #fff;
+      background-color: #50c177
+    }
+
+    &-location-card[aria-label="Hong Kong"],
+    &-location-card[aria-label="Dongguan"] {
+      border-color: #4c77bb;
+      color: #fff;
+      background-color: #4c77bb
     }
 
     &-location-card h3 {
