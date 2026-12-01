@@ -109,19 +109,20 @@ export async function hydrateCategoryContent(api, route, main, { signal, isCurre
 
   if (route.type === "group") {
     const sections = [...main.querySelectorAll("section.product-family")];
-    children.forEach((family, index) => {
+    children.forEach((family) => {
       const response = responseFor(family);
       const content = response?.content || {};
-      const section = sections.find((candidate) =>
-        candidate.querySelector(".section-heading h2")?.textContent.trim() === family.name
-      ) || sections[index];
+      const section = sections.find((candidate) => candidate.dataset.catalogCategoryPath === family.path);
       if (!section) return;
-      setText(
-        section.querySelector(".section-heading p"),
-        textValue(content.category_banner_description),
-        family.path,
-        "category_banner_description",
-      );
+      const description = section.querySelector(".section-heading p");
+      const descriptionText = typeof content.category_banner_description === "string"
+        ? content.category_banner_description.trim()
+        : "";
+      if (description) {
+        description.textContent = descriptionText;
+        description.hidden = !descriptionText;
+        if (descriptionText) mark(description, family.path, "category_banner_description");
+      }
       setImage(
         section.querySelector(".product-family-visual img"),
         response?.media?.category_banner_image_media_id,

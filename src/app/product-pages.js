@@ -163,9 +163,18 @@ function renderGroup(main, index, route) {
     if (!sections[position]) main.append(section);
     const href = familyUrl(index, family.path);
     section.id = groupSectionAnchor(route.group, href.split("/").at(-1));
-    section.querySelector(".section-heading h2").textContent = family.name;
-    section.querySelector(".section-heading p").textContent =
-      `${countSeries(family)} current series`;
+    section.dataset.catalogCategoryPath = family.path;
+    const headingLink = document.createElement("a");
+    headingLink.dataset.link = "";
+    headingLink.href = href;
+    headingLink.textContent = family.name;
+    section.querySelector(".section-heading h2").replaceChildren(headingLink);
+    const description = section.querySelector(".section-heading p");
+    description.textContent = "";
+    description.hidden = true;
+    const seriesCount = section.querySelector("[data-catalog-series-count]");
+    seriesCount.textContent = `${countSeries(family)} current series`;
+    seriesCount.hidden = false;
     const defaultIcons = new Map(
       [...section.querySelectorAll(".family-icon")].map((icon) => [
         icon.querySelector("span")?.textContent.trim().toLowerCase(),

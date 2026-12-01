@@ -220,6 +220,7 @@
 ## FECS Series Summary (2026-11-25)
 
 - Product families load FECS Category Summaries, bind Series by canonical path and ID, and render engineering display strings and public media provided by FECS. The Tree still provides navigation and Category responses supply descriptions and banners. Series overview values use Single Series Summary. Keep per-part filtering, selection and loss comparison on the detail APIs.
+- Family headings on `/products/general` and `/products/automotive` link to their matching family route. `renderGroup()` uses the FECS family route registry so automotive links follow the canonical paths too.
 - Apply family table labels after replacing cloned rows. The mobile card styles read each cell's `data-label`. Verify those attributes and the rendered labels at the 1024px breakpoint when changing columns.
 
 - Application diagrams for Consumer, Healthcare, Industrial and Smart Home use original WebPs from the market asset folders. Canonical normalized anchors and asset hashes live in `src/data/applications/illustrations.json`. The image loads at its intrinsic ratio and its content box sets the SVG leader and button coordinate system.

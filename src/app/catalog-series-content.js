@@ -112,19 +112,16 @@ function miniDimensions(summary, fields) {
   return values;
 }
 
-function specificationSummary(summary, fields) {
-  const rows = metadataList(fields, ["series_product_type", "series_voltage", "series_test_frequency"]);
-  if (Number.isSafeInteger(summary?.partCount) && summary.partCount >= 0)
-    rows.push({ label: "Number of Parts", value: summary.partCount.toLocaleString("en-US") });
-  const dimensions = summaryDisplay(summary?.dimensions);
-  if (dimensions !== null) rows.push({ label: "Dimensions", value: dimensions });
-  for (const [key, specification] of Object.entries(summary?.specifications || {})) {
-    if (["acf.length", "acf.width", "acf.height"].includes(key)) continue;
+function specificationSummary(items) {
+  const rows = [];
+  const seen = new Set();
+  for (const specification of items) {
+    const key = meaningfulText(specification?.key);
     const value = summaryDisplay(specification);
     const label = meaningfulText(specification?.label);
-    if (label === null || value === null) continue;
-    const isRange = typeof specification.min === "number" && specification.min !== specification.max;
-    rows.push({ label: isRange ? label + " Range" : label, value, key });
+    if (key === null || label === null || value === null || seen.has(key)) continue;
+    seen.add(key);
+    rows.push({ label, value, key });
   }
   return rows;
 }
@@ -417,9 +414,11 @@ function buildOverview(name, familyName, categoryName, fields) {
   return overview;
 }
 
-function buildSpecifications(summary, fields, tableState, summaryState, retry) {
+function buildSpecifications(summary, tableState, summaryState, retry) {
   const region = section("specifications");
-  const summaryGrid = valueGrid("a4k-summary-grid", specificationSummary(summary, fields));
+  const items = summary?.specificationSummary;
+  const summaryUnavailable = summaryState === "error" || !Array.isArray(items);
+  const summaryGrid = summaryUnavailable ? null : valueGrid("a4k-summary-grid", specificationSummary(items));
   if (summaryGrid) region.append(summaryGrid);
   const table = tableState === "available" ? element("div") : null;
   if (table) {
@@ -428,9 +427,9 @@ function buildSpecifications(summary, fields, tableState, summaryState, retry) {
   } else if (tableState === "missing") {
     region.append(statusPanel("missing", "No parts are listed for this series."));
   }
-  if (tableState === "error" || summaryState === "error") {
+  if (tableState === "error" || summaryUnavailable) {
     const message = tableState === "error"
-      ? (summaryState === "error" ? "Could not load the series summary or electrical specifications." : "Could not load the electrical specifications.")
+      ? (summaryUnavailable ? "Could not load the series summary or electrical specifications." : "Could not load the electrical specifications.")
       : "Could not load the series summary.";
     region.append(statusPanel("error", message, retry));
   }
@@ -557,7 +556,7 @@ export function renderSeriesContent(main, {
   if (datasheet) sidebar.append(downloadLink("series_product_spec", "Download Datasheet", datasheet));
   if (sidebar.childElementCount) overview.append(sidebar);
 
-  const specs = buildSpecifications(summary, fields, tableState, summaryState, retry);
+  const specs = buildSpecifications(summary, tableState, summaryState, retry);
   const engineering = engineeringSections(detail, fields, { signal, onSectionChange: refreshNav });
   const assets = [
     ["series_product_spec", datasheet],

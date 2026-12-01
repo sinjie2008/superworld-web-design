@@ -173,6 +173,19 @@
     }
   }
 
+  .product-group-page .product-family .section-heading > p[data-catalog-content-bound] {
+    width: 70%;
+    padding-bottom: 20px;
+
+    @media (max-width: 1024px) {
+      width: 100%;
+    }
+  }
+
+  .product-group-page .product-family .section-heading > p[data-catalog-series-count] {
+    font-weight: 600;
+  }
+
   .product-group-page .product-family .product-family-visual {
     height: 420px;
 
