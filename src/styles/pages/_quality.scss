@@ -734,8 +734,8 @@
   }
 
   #main-content.quality-page .quality-qms-grid > .quality-step-card:first-child {
-    background-color: #3ec272;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -754,18 +754,18 @@
   }
 
   #main-content.quality-page .quality-qms-grid > .quality-step-card :is(span, h3, p) {
-    color: #fff
+    color: inherit
   }
 
   #main-content.quality-page .anchor-nav-track a.is-active,
   #main-content.quality-page .anchor-nav-track a[aria-current="location"] {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
   }
 
   #main-content.quality-page .quality-main-tabs > .quality-main-tab[aria-selected="true"] {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -778,8 +778,8 @@
   #main-content.quality-page .quality-slider-dot.active,
   #main-content.quality-page .quality-slider-dot.active:hover,
   #main-content.quality-page .quality-slider-dot.active:focus-visible {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -793,8 +793,8 @@
   #main-content.quality-page .quality-certificate-pagination button.is-active,
   #main-content.quality-page .quality-certificate-pagination button.is-active:hover,
   #main-content.quality-page .quality-certificate-pagination button.is-active:focus-visible {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 

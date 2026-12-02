@@ -102,7 +102,7 @@
       width: 240px;
       height: 7px;
       margin-top: 39px;
-      background: linear-gradient(90deg, #4c77bb 0 66%, #50c177 66% 100%);
+      background: linear-gradient(90deg, #4c77bb 0 66%, var(--color-brand-green) 66% 100%);
     }
 
     @media (max-width: 1024px) {
@@ -760,10 +760,10 @@
 
   #main-content.home-page h2 {
     @media (max-width: 820px) {
-      font-family: $font-body;
+      font-family: $font-heading;
       font-size: 24px;
-      font-weight: 400;
-      line-height: 1.2;
+      font-weight: 700;
+      line-height: var(--line-height-heading);
     }
   }
 
@@ -844,8 +844,8 @@
   }
 
   #main-content.home-page .achievement-strip .achievement:first-child {
-    color: #fff;
-    background-color: #50c177;
+    color: var(--color-on-green);
+    background-color: var(--color-green-surface);
   }
 
   #main-content.home-page .achievement-strip .achievement:not(:first-child) {
@@ -860,7 +860,8 @@
   }
 
   #main-content.home-page .company-values > .company-value:first-child {
-    background-color: #50c177;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
   }
 
   #main-content.home-page .release-product-card,
@@ -877,17 +878,14 @@
     border-color: transparent;
   }
 
-  #main-content.home-page [data-product-tab="general"] {
-    background-color: #50c177;
-  }
-
   #main-content.home-page [data-product-tab="automotive"],
   #main-content.home-page [data-product-tab][aria-pressed="false"] {
     background-color: #4c77bb;
   }
 
   #main-content.home-page [data-product-tab][aria-pressed="true"] {
-    background-color: #50c177;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
   }
 
   #main-content.home-page .industries-layout[data-industry-enhanced="true"] .industry-row {
@@ -902,14 +900,14 @@
   }
 
   #main-content.home-page .industries-layout[data-industry-enhanced="true"] .industry-row.is-active {
-    color: #fff;
-    background-color: #50c177;
+    color: var(--color-on-green);
+    background-color: var(--color-green-surface);
     box-shadow: inset 4px 0 0 #111;
   }
 
   #main-content.home-page .regions .region.is-active {
-    color: #fff;
-    background-color: #50c177;
+    color: var(--color-on-green);
+    background-color: var(--color-green-surface);
   }
 
   #main-content.home-page > section:has([data-carousel="home-certs"]) {

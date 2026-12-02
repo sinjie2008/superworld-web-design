@@ -10,8 +10,8 @@
   [data-market-application] {
     .communication-route-copy {
       border-color: #fff;
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .communication-route-metrics .stat {
@@ -26,8 +26,8 @@
 
     > .anchor-nav a.is-active,
     > .anchor-nav a[aria-current="location"] {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     > section:has(.design-cards) {
@@ -50,9 +50,9 @@
     }
 
     .design-cards > .design-card:first-child {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot[data-market-systems] .system-tab-btn {
@@ -62,9 +62,9 @@
     }
 
     #systemTabsRoot[data-market-systems] .system-tab-btn.active {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot[data-market-systems] .system-tab-btn:not(.active):hover {
@@ -74,9 +74,9 @@
     }
 
     #systemTabsRoot[data-market-systems] .accordion-toolbar .show-all-btn {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot[data-market-systems] .accordion-toolbar .collapse-all-btn {
@@ -98,9 +98,9 @@
     }
 
     #systemTabsRoot[data-market-systems] .bundle-btn {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot[data-market-systems] .bundle-btn:hover {
@@ -118,9 +118,9 @@
 
     > section:has(> .container > .grid-3) > .container > .grid-3 > .card:first-child,
     > section:has(> .container > .grid-4) > .container > .grid-4 > .card:first-child {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .market-hero-placeholder {

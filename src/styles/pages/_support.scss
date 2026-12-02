@@ -366,14 +366,15 @@
     &-form-actions > button {
       min-width: 88px;
       min-height: 48px;
-      border-color: #50c177;
-      color: #fff;
-      background-color: #50c177
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      background-color: var(--color-green-surface)
     }
 
     &-form-actions > button:hover {
       border-color: var(--line);
-      background-color: #111
+      background-color: var(--ink);
+      color: var(--paper)
     }
 
     &-consent {
@@ -433,9 +434,9 @@
     }
 
     &-location-card[aria-label="Head Office (Singapore)"] {
-      border-color: #50c177;
-      color: #fff;
-      background-color: #50c177
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      background-color: var(--color-green-surface)
     }
 
     &-location-card[aria-label="Hong Kong"],
@@ -678,8 +679,8 @@
     @media (max-width: 560px) {
       & .support-hero {
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-4);
-        padding: var(--space-5);
+        gap: var(--space-3);
+        padding: var(--space-4) var(--space-5);
         margin-bottom: 0;
         text-align: center
       }
@@ -690,7 +691,7 @@
 
       & .support-hero-logo img {
         display: block;
-        width: min(100%, 270px);
+        width: min(100%, 160px);
         margin-inline: auto
       }
 

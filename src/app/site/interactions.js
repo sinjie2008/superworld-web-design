@@ -695,7 +695,16 @@ class GeneralPageController {
         if (next) next.disabled = track.scrollLeft >= maximum - 1;
       };
       const advance = (direction) => {
-        track.scrollBy({ left: direction * Math.max(184, track.clientWidth * 0.8), behavior: "smooth" });
+        const current = track.scrollLeft;
+        const trackLeft = track.getBoundingClientRect().left;
+        const starts = [...track.querySelectorAll("a")].map(
+          (link) => current + link.getBoundingClientRect().left - trackLeft,
+        );
+        const target = direction > 0
+          ? starts.find((left) => left > current + 1)
+          : starts.reverse().find((left) => left < current - 1);
+        if (target !== undefined) track.scrollTo({ left: target, behavior: "instant" });
+        sync();
       };
       previous?.addEventListener("click", () => advance(-1), options);
       next?.addEventListener("click", () => advance(1), options);

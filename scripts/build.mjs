@@ -78,8 +78,8 @@ function documentVersionPlugin() {
           async ({ path }) => {
             let contents = readFileSync(path, "utf8");
             const productionVersions = [
-              ["/styles.css", "199"],
-              ["/app.js", "178"],
+              ["/styles.css", "201"],
+              ["/app.js", "179"],
             ];
 
             for (const [assetPath, version] of productionVersions) {

@@ -23,6 +23,52 @@
       padding-top: 0;
     }
 
+    [data-a4k-product-table] .a4k-table-wrap {
+      @media (max-width: 1024px) {
+        tr[data-a4k-row] {
+          row-gap: var(--space-2);
+        }
+
+        td:nth-child(2) {
+          grid-column: 1 / -1;
+          min-height: var(--touch-target);
+          padding-right: calc(var(--touch-target) + var(--space-2));
+
+          &:has(.a4k-part-image) {
+            min-height: 96px;
+          }
+        }
+
+        td.a4k-select-cell {
+          z-index: 1;
+          align-self: start;
+        }
+
+        tr[data-a4k-row] > td:nth-child(n + 3):not(.a4k-download-cell, [data-label="Download"]) {
+          display: grid;
+          grid-column: 1 / -1;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+          align-items: baseline;
+          column-gap: var(--space-3);
+          padding: 0 var(--space-2);
+          text-align: right;
+          overflow-wrap: break-word;
+
+          &::before {
+            content: attr(data-label);
+            color: #555;
+            font-size: var(--font-size-caption);
+            text-align: left;
+          }
+        }
+
+        td:is(.a4k-download-cell, [data-label="Download"]) {
+          grid-column: 1 / -1;
+          padding-top: var(--space-2);
+        }
+      }
+    }
+
     .news-detail-header {
       @media (max-width: 1024px) {
         display: grid;
@@ -85,6 +131,12 @@
     display: grid;
     grid-template-columns: 1.23fr 1fr;
     gap: 38px
+  }
+
+  @media (min-width: 1025px) {
+    .news-top {
+      align-items: start;
+    }
   }
 
   .page {
@@ -199,7 +251,12 @@
       height: 520px;
       flex-direction: column;
       border: 1px solid var(--line);
-      padding: 27px 55px
+      padding: 27px 55px;
+
+      @media (min-width: 1025px) {
+        height: auto;
+        min-height: 520px;
+      }
     }
 
     &-box h2 {
@@ -216,7 +273,13 @@
       scrollbar-gutter: stable;
       padding-right: 12px;
       scrollbar-color: #555 #eee;
-      scrollbar-width: thin
+      scrollbar-width: thin;
+
+      @media (min-width: 1025px) {
+        height: auto;
+        padding-right: 0;
+        overflow: visible;
+      }
     }
 
     &-list::-webkit-scrollbar {
@@ -1382,15 +1445,20 @@
     }
 
     .event-row:first-child .event-date {
-      background-color: #50c177;
-      color: #fff;
-      border-color: #50c177;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      border-color: var(--color-green-surface);
+    }
+
+    .event-row:first-child .event-date b,
+    .event-row:first-child .event-date span {
+      color: var(--color-on-green);
     }
 
     .event-box > .button {
-      background-color: #50c177;
-      border-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .event-box > .button:hover {
@@ -1401,8 +1469,8 @@
 
     .anchor-nav-track a.is-active,
     .anchor-nav-track a[aria-current="location"] {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .news-card .ph {
@@ -1410,8 +1478,8 @@
     }
 
     .news-card-visual .tag {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .news-list-item {
@@ -1428,14 +1496,14 @@
     }
 
     .news-list-meta .tag {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .pagination[data-news-pagination] button[aria-current="page"] {
-      background-color: #50c177;
-      border-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .news-event-table th {
@@ -1453,9 +1521,9 @@
     }
 
     .news-event-table td:nth-child(4) button {
-      background-color: #50c177;
-      border-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .news-event-table td:nth-child(5) button {
@@ -1477,9 +1545,9 @@
     }
 
     &.event-calendar-page .pagination button:first-child {
-      background-color: #50c177 !important;
-      border-color: #50c177;
-      color: #fff !important;
+      background-color: var(--color-green-surface) !important;
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green) !important;
     }
 
     &.event-calendar-page .pagination button[style*="background: rgb(255, 255, 255)"]:first-child {
@@ -1489,9 +1557,9 @@
     }
 
     &.event-calendar-page .pagination button[style*="background: rgb(17, 17, 17)"] {
-      background-color: #50c177 !important;
-      border-color: #50c177;
-      color: #fff !important;
+      background-color: var(--color-green-surface) !important;
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green) !important;
     }
 
   }
@@ -1512,9 +1580,9 @@
     }
 
     .news-article-actions > .button {
-      background-color: #50c177;
-      border-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .news-article-actions > .button-group button {

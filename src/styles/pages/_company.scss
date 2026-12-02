@@ -339,8 +339,8 @@
   }
 
   #main-content.company-page .button-group > .button.is-active[data-company-product-tab] {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -742,8 +742,8 @@
 
     @media (max-width: 560px) {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-      padding: 22px 20px;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
     }
   }
 
@@ -804,7 +804,7 @@
       @media (max-width: 560px) {
         grid-column: 1;
         grid-row: 1;
-        height: 100px;
+        height: var(--space-16);
       }
     }
 
@@ -867,14 +867,14 @@
   }
 
   #main-content.company-page .company-values-section .grid-3 > :first-child {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
   #main-content.company-page .company-profile-section .stat-grid > .stat:first-child {
-    background-color: #3ec272;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -894,7 +894,7 @@
   #main-content.company-page .company-profile-section .stat strong,
   #main-content.company-page .company-profile-section .stat b,
   #main-content.company-page .company-profile-section .stat span {
-    color: #fff
+    color: inherit
   }
 
   #main-content.company-page .company-regional-map {
@@ -902,8 +902,8 @@
   }
 
   #main-content.company-page #superworld_electronics_company_strengths_beyond_the_product > .container > .grid.grid-4 > .card:first-child {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -919,8 +919,8 @@
   }
 
   #main-content.company-page .company-contact-cta .button-group > .button:first-child {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -936,8 +936,8 @@
   }
 
   #main-content.achievements-page .enterprise-awards-grid > .award-card.featured {
-    background-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green);
     border-color: #1d1d1d
   }
 
@@ -954,7 +954,7 @@
   }
 
   #main-content.achievements-page .enterprise-awards-grid > .award-card :is(span, strong, h3, p) {
-    color: #fff
+    color: inherit
   }
 
   #main-content.achievements-page .achievement-detail-section--distinguished {
@@ -973,8 +973,8 @@
   #main-content.company-page .anchor-nav-track a[aria-current="location"],
   #main-content.achievements-page .anchor-nav-track a.is-active,
   #main-content.achievements-page .anchor-nav-track a[aria-current="location"] {
-    background-color: #50c177;
-    color: #fff
+    background-color: var(--color-green-surface);
+    color: var(--color-on-green)
   }
 
   #main-content.achievements-page .award-featured-image {
@@ -1155,6 +1155,13 @@
     @media (max-width: 820px) {
       font-size: 28px;
       line-height: 1.2;
+    }
+  }
+
+  #main-content.company-page h2 {
+    @media (max-width: 560px) {
+      font-size: var(--font-size-section-title);
+      line-height: var(--line-height-heading);
     }
   }
 

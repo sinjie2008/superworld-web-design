@@ -768,9 +768,9 @@
 
     .inquiry-title button,
     .inquiry-form button[type="submit"] {
-      background-color: #50c177;
-      color: #fff;
-      border-color: #50c177;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      border-color: var(--color-green-surface);
     }
 
     .inquiry-form button[type="submit"]:hover,

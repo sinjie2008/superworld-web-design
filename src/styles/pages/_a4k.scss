@@ -61,8 +61,8 @@
     }
 
     &-heading-row > .tag {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     &-intro {
@@ -283,8 +283,8 @@
 
     &-section-nav button.is-active {
       background: #111;
-      background-color: #50c177;
-      color: #fff
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green)
     }
 
     &-section {
@@ -367,8 +367,8 @@
     }
 
     &-table-tools [data-a4k-search-action] {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
 
       &:hover {
         background-color: #111;
@@ -457,8 +457,8 @@
     }
 
     &-download-cell .button {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
 
       &:hover {
         background-color: #111;
@@ -650,8 +650,8 @@
     &-selection-cta button,&-selection-cta .button {
       border-color: #fff;
       background: #111;
-      background-color: #50c177;
-      color: #fff
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green)
     }
 
     &-selection-cta button:hover,&-selection-cta .button:hover {
@@ -1181,8 +1181,8 @@
 
     .a4k-spec-mini > div:first-child,
     .a4k-summary-grid > div:first-child {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .a4k-spec-mini > div:not(:first-child),
@@ -1195,7 +1195,7 @@
     .a4k-spec-mini > div b,
     .a4k-summary-grid > div span,
     .a4k-summary-grid > div b {
-      color: #fff;
+      color: inherit;
     }
 
     #performance-curves,

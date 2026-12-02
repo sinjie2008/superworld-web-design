@@ -1424,9 +1424,9 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
 
   #clear-filters,
   #table-search-submit {
-    background-color: #50c177;
-    border-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    border-color: var(--color-green-surface);
+    color: var(--color-on-green);
   }
 
   #clear-filters:hover,
@@ -1478,9 +1478,9 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
   }
 
   #results-table td[data-column="pdfDownload"] .btn {
-    background-color: #50c177;
-    border-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    border-color: var(--color-green-surface);
+    color: var(--color-on-green);
   }
 
   #results-table td[data-column="pdfDownload"] .btn:hover {
@@ -1496,9 +1496,9 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
   }
 
   .page-button.active {
-    background-color: #50c177;
-    border-color: #50c177;
-    color: #fff;
+    background-color: var(--color-green-surface);
+    border-color: var(--color-green-surface);
+    color: var(--color-on-green);
   }
 
   .page-button:disabled {

@@ -46,6 +46,12 @@
     }
   }
 
+  #main-content:is(.company-page, .application-index-page, .support-page) > .crumb {
+    @media (max-width: 560px) {
+      padding-block: var(--space-3);
+    }
+  }
+
   .muted {
     color: var(--muted);
   }

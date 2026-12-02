@@ -72,9 +72,9 @@
 
     &-tabs button.is-active {
       background: #111;
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green)
     }
 
     &-tabs button:focus-visible {
@@ -125,7 +125,7 @@
     }
 
     &-card a {
-      color: #fff;
+      color: inherit;
       text-decoration: underline;
       text-underline-offset: 2px;
       overflow-wrap: anywhere
@@ -172,22 +172,22 @@
     }
 
     .locations-regional .regions[data-region-map-enhanced="true"] .region.is-active {
-      border-color: #50c177;
-      color: #fff;
-      background-color: #50c177
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      background-color: var(--color-green-surface)
     }
 
     .anchor-nav-track a.is-active,
     .anchor-nav-track a[aria-current="location"] {
-      border-color: #50c177;
-      color: #fff;
-      background-color: #50c177
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      background-color: var(--color-green-surface)
     }
 
     .location-group[data-location-type="office"] .location-grid > .location-card:first-child {
-      border-color: #50c177;
-      color: #fff;
-      background-color: #50c177
+      border-color: var(--color-green-surface);
+      color: var(--color-on-green);
+      background-color: var(--color-green-surface)
     }
 
     @media (max-width: 1024px) {

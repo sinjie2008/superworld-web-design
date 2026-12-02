@@ -184,7 +184,7 @@
       }
 
       @media (max-width: 560px) {
-        font-size: 28px;
+        font-size: var(--font-size-section-title);
       }
     }
 
@@ -203,8 +203,8 @@
   .product-family-page {
     .anchor-nav .anchor-nav-track a.is-active,
     .anchor-nav .anchor-nav-track a[aria-current="location"] {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
   }
 
@@ -219,8 +219,8 @@
     }
 
     .table-wrap tbody td:last-child .button {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
 
       &:hover {
         background-color: #111;

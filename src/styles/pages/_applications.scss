@@ -1043,8 +1043,8 @@
       @media (max-width: 560px) {
         grid-template-columns: minmax(0, 1fr);
         min-height: 0;
-        padding: 20px;
-        gap: 24px;
+        padding: var(--space-4) var(--space-5);
+        gap: var(--space-3);
       }
     }
 
@@ -1064,14 +1064,14 @@
 
       @media (max-width: 560px) {
         order: -1;
-        height: 96px;
+        height: var(--space-16);
         min-height: 0;
       }
     }
 
     .hero-panel .hero-brand img {
       @media (max-width: 560px) {
-        width: 240px;
+        width: min(160px, 100%);
         height: auto;
         object-fit: contain;
       }
@@ -1848,9 +1848,9 @@
     }
 
     [data-market-all] {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     [data-market-all]:hover {
@@ -1867,9 +1867,9 @@
 
     [data-product-tab].is-active,
     [data-product-tab][aria-pressed="true"] {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     [data-product-tab]:not(.is-active):not([aria-pressed="true"]):hover {
@@ -1880,8 +1880,8 @@
 
     .anchor-nav-track a.is-active,
     .anchor-nav-track a[aria-current="location"] {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .application-system-design {
@@ -1894,8 +1894,8 @@
     }
 
     .application-system-design .flow-card:first-of-type .flow-card-copy {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .application-benefits .media-card-body {
@@ -1904,16 +1904,16 @@
     }
 
     .application-benefits .media-card:first-of-type .media-card-body {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
   }
 
   #main-content:is(.application-detail-page, [data-market-application]) {
     .communication-route-copy {
       border-color: #fff;
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .communication-route-metrics .stat {
@@ -1928,8 +1928,8 @@
 
     > .anchor-nav a.is-active,
     > .anchor-nav a[aria-current="location"] {
-      background-color: #50c177;
-      color: #fff;
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     > section:has(.design-cards) {
@@ -1943,13 +1943,13 @@
     }
 
     .design-cards > .design-card:first-child {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .design-cards .design-card-number {
-      color: #fff;
+      color: inherit;
     }
 
     > section:has(#systemTabsRoot) {
@@ -1963,9 +1963,9 @@
     }
 
     #systemTabsRoot .system-tab-btn.active {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot .system-tab-btn:not(.active):hover {
@@ -1975,9 +1975,9 @@
     }
 
     #systemTabsRoot .accordion-toolbar .show-all-btn {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot .accordion-toolbar .collapse-all-btn {
@@ -1999,9 +1999,9 @@
     }
 
     #systemTabsRoot .bundle-btn {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     #systemTabsRoot .bundle-btn:hover {
@@ -2045,9 +2045,9 @@
 
     > section:has(> .container > .grid-3) > .container > .grid-3 > .card:first-child,
     > section:has(> .container > .grid-4) > .container > .grid-4 > .card:first-child {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     > section:has(> .container > .grid-4) {
@@ -2061,9 +2061,9 @@
     }
 
     .cta > .button-group > .button:first-child {
-      border-color: #50c177;
-      background-color: #50c177;
-      color: #fff;
+      border-color: var(--color-green-surface);
+      background-color: var(--color-green-surface);
+      color: var(--color-on-green);
     }
 
     .cta > .button-group > .button:last-child {
@@ -2088,15 +2088,15 @@
 
     .design-cards > .design-card:first-child {
       @media (max-width: 1024px) {
-        background-color: #50c177;
+        background-color: var(--color-green-surface);
       }
     }
 
     #systemTabsRoot .bundle-btn {
       @media (max-width: 1024px) {
-        border-color: #50c177;
-        background-color: #50c177;
-        color: #fff;
+        border-color: var(--color-green-surface);
+        background-color: var(--color-green-surface);
+        color: var(--color-on-green);
       }
 
       &:hover {
