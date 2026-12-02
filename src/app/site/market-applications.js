@@ -1,4 +1,14 @@
-import { exactSearchHref, MarketCatalog, specificationSearch } from "./market-catalog.js";
+import { customCoilsFamily, exactSearchHref, MarketCatalog } from "./market-catalog.js";
+
+const technicalSupport = "/support?type=Technical%20Support";
+
+function searchLink(label, href) {
+  const link = document.createElement("a");
+  link.dataset.link = "";
+  link.textContent = label;
+  link.href = href;
+  return link;
+}
 
 export class MarketApplicationController {
   constructor() {
@@ -98,32 +108,100 @@ export class MarketApplicationController {
       if (!bundle) continue;
       const chips = [...card.querySelectorAll("[data-series-path]")];
       const paths = [...new Set(chips.map((chip) => chip.dataset.seriesPath))];
-      const requests = new Map(
-        paths.map((path) => [path, this.catalog.read(path).catch(() => null)]),
-      );
+      const selections = this.catalog.selections();
+      void this.prepareBundle(bundle, selections.then(({ byPath }) => paths.map((path) => byPath.get(path))));
       for (const chip of chips) {
-        void requests.get(chip.dataset.seriesPath).then((series) => {
-          if (!chip.isConnected || !series) return;
-          chip.textContent = series.name;
-          const row = chip.closest(".mapping-row");
-          if (
-            chip === row.querySelector("[data-series-path]") &&
-            row.querySelector(".series-detail").hidden
-          ) {
-            this.setImage(row, series);
-          }
-        });
+        const row = chip.closest(".mapping-row");
+        const path = chip.dataset.seriesPath;
+        void selections.then(({ byPath }) => {
+          if (!chip.isConnected) return;
+          const selection = byPath.get(path);
+          if (selection) chip.textContent = selection.series;
+          if (chip === row.querySelector("[data-series-path]")) return this.catalog.read(path);
+        }).then((series) => {
+          if (series && chip.isConnected && row.querySelector(".series-detail").hidden) this.setImage(row, series);
+        }).catch(() => {});
       }
-      void Promise.all(requests.values()).then((series) => {
-        if (!bundle.isConnected) return;
-        const href = exactSearchHref(series.map((entry) => entry?.search));
-        bundle.href = href ?? specificationSearch;
-        bundle.textContent = href ? "View Bundle" : "Specification Search";
-        bundle.title = href
-          ? "Open the matching series in Specification Search"
-          : "Browse available categories in Specification Search";
-      });
     }
+  }
+
+  mountLegacy(root) {
+    for (const card of root.querySelectorAll("[data-subapp-card]")) {
+      const bundle = card.querySelector("[data-market-bundle]");
+      if (!bundle) continue;
+      const labels = new Set([...card.querySelectorAll(".series-chip")].map((chip) => chip.textContent.trim()));
+      labels.delete(customCoilsFamily);
+      void this.prepareBundle(bundle, this.catalog.selections().then(({ families }) =>
+        [...labels].flatMap((name) => families[name]?.length ? families[name] : [null]),
+      ));
+    }
+  }
+
+  async prepareBundle(bundle, selections) {
+    bundle.title = "Loading matching series";
+    const href = await selections.then(exactSearchHref).catch(() => null);
+    if (!bundle.isConnected) return;
+    if (href) {
+      bundle.href = href;
+      bundle.removeAttribute("aria-disabled");
+      bundle.title = "Open the matching series in Specification Search";
+    } else {
+      bundle.removeAttribute("href");
+      bundle.setAttribute("aria-disabled", "true");
+      bundle.title = "Matching series unavailable. Reload the page to retry.";
+    }
+  }
+
+  async showLegacySeries(row, chip) {
+    const detail = row.querySelector(".series-detail");
+    if (detail.hidden || detail.activeChip === chip) return;
+    detail.activeChip = chip;
+    const isCurrent = () => detail.isConnected && !detail.hidden && detail.activeChip === chip;
+    const family = chip.textContent.trim();
+    if (family === customCoilsFamily) {
+      const dimensions = this.renderDimensions(detail, searchLink("Technical Support", technicalSupport));
+      dimensions.textContent = "Catalog dimensions unavailable";
+      return;
+    }
+    const dimensions = this.renderDimensions(detail);
+    try {
+      const { families } = await this.catalog.selections();
+      if (isCurrent()) this.loadDimensions(detail, families[family] ?? [], isCurrent);
+    } catch {
+      if (isCurrent()) dimensions.textContent = "Catalog dimensions unavailable";
+    }
+  }
+
+  renderDimensions(detail, actions) {
+    detail.setAttribute("aria-label", "Series dimensions");
+    const heading = document.createElement("strong");
+    heading.textContent = "Dimensions Range : LWH(mm)";
+    const dimensions = document.createElement("span");
+    dimensions.dataset.dimensionRange = "";
+    dimensions.textContent = "Loading dimensions…";
+    dimensions.title = "Minimum and maximum for each dimension across catalog parts";
+    detail.replaceChildren(heading, dimensions);
+    if (actions) detail.append(actions);
+    return dimensions;
+  }
+
+  loadDimensions(detail, selections, isCurrent, series) {
+    const href = exactSearchHref(selections);
+    const actions = document.createElement("div");
+    if (href) actions.append(searchLink("Search compatible products", href));
+    if (series?.datasheet) {
+      if (href) actions.append(document.createElement("br"));
+      const datasheet = document.createElement("a");
+      datasheet.href = series.datasheet;
+      datasheet.target = "_blank";
+      datasheet.rel = "noopener";
+      datasheet.textContent = "Series datasheet";
+      actions.append(datasheet);
+    }
+    const dimensions = this.renderDimensions(detail, actions);
+    void this.catalog.range(selections).catch(() => null).then((range) => {
+      if (isCurrent()) dimensions.textContent = range || "Catalog dimensions unavailable";
+    });
   }
 
   setImage(row, series) {
@@ -183,26 +261,14 @@ export class MarketApplicationController {
       detail.isConnected && !detail.hidden && detail.dataset.activeSeries === path;
 
     try {
-      const [series, sample] = await Promise.all([
-        this.catalog.read(path),
-        this.catalog.read(path, "/parts").catch(() => null),
+      const [{ byPath }, series] = await Promise.all([
+        this.catalog.selections(),
+        this.catalog.read(path).catch(() => null),
       ]);
       if (!isCurrent()) return;
-      this.setImage(row, series);
-      const name = document.createElement("strong");
-      name.textContent = series.name;
-      const dimensions = document.createElement("span");
-      dimensions.textContent = sample?.dimensions
-        ? sample.sku + " dimensions: " + sample.dimensions.join(" × ") + " mm (L × W × H)"
-        : "Catalog dimensions unavailable";
-      const specification = document.createElement(series.datasheet ? "a" : "span");
-      if (series.datasheet) {
-        specification.href = series.datasheet;
-        specification.target = "_blank";
-        specification.rel = "noopener";
-        specification.textContent = "Series datasheet";
-      } else specification.textContent = "Series datasheet unavailable";
-      detail.replaceChildren(name, dimensions, specification);
+      if (series) this.setImage(row, series);
+      const selection = byPath.get(path);
+      this.loadDimensions(detail, selection ? [selection] : [], isCurrent, series);
     } catch {
       if (!isCurrent()) return;
       const retryButton = document.createElement("button");

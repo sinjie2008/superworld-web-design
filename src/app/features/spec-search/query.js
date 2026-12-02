@@ -1,6 +1,8 @@
 export function parseQuerySelection(search) {
   const params = new URLSearchParams(search);
-  const rootId = Number(params.get("root"));
+  const rootIds = [...new Set(params.getAll("root").map(Number))].filter(
+    (id) => Number.isInteger(id) && id > 0,
+  );
   const categoryIds = Array.from(
     new Set(
       params
@@ -30,7 +32,8 @@ export function parseQuerySelection(search) {
 
   return {
     query: params.get("q") ?? "",
-    rootId: Number.isInteger(rootId) && rootId > 0 ? rootId : null,
+    rootId: rootIds.length === 1 ? rootIds[0] : null,
+    crossRootIds: rootIds.length > 1 ? rootIds : [],
     categoryIds,
     filters: Object.fromEntries(filterValues),
     inquiryProductIds,
@@ -49,9 +52,12 @@ export function selectAvailableFilters(requestedFilters, facets) {
   );
 }
 
-export function buildQueryString(rootId, categoryIds, filters, inquiryProductIds = []) {
+export function buildQueryString(rootScope, categoryIds, filters, inquiryProductIds = []) {
   const params = new URLSearchParams();
-  if (Number.isInteger(rootId) && rootId > 0) params.set("root", String(rootId));
+  const rootIds = Array.isArray(rootScope) ? rootScope : [rootScope];
+  for (const id of new Set(rootIds)) {
+    if (Number.isInteger(id) && id > 0) params.append("root", String(id));
+  }
   categoryIds.forEach((categoryId) => params.append("category", String(categoryId)));
   Object.entries(filters).forEach(([key, values]) => {
     values.forEach((value) => params.append(`filter.${key}`, value));
@@ -72,9 +78,13 @@ export class SpecificationSearchQuery {
     this.state.table.query = this.initialSelection.query;
   }
 
+  rootScope() {
+    return this.state.crossRootIds.length ? this.state.crossRootIds : this.state.rootId;
+  }
+
   buildInquiryUrl() {
     const queryString = buildQueryString(
-      this.state.rootId,
+      this.rootScope(),
       this.state.categoryIds,
       this.state.filters,
       [...this.state.inquiryProductSkus.keys()],
@@ -104,7 +114,7 @@ export class SpecificationSearchQuery {
     });
     new URLSearchParams(
       buildQueryString(
-        this.state.rootId,
+        this.rootScope(),
         this.state.categoryIds,
         this.state.filters,
         Array.from(this.state.inquiryProductSkus.keys()),

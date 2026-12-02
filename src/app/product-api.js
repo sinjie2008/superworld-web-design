@@ -71,6 +71,10 @@ export class ProductApiClient {
     return this.request(`categories/${encodePath(path)}`, options);
   }
 
+  landing(options) {
+    return this.request("catalog/landing", options);
+  }
+
   series(path, options) {
     return this.request(`series/${encodePath(path)}`, options);
   }

@@ -202,6 +202,7 @@ export class SpecificationSearchRenderer {
     element.style.fontSize = "14px";
     element.textContent = message;
     container.append(element);
+    return element;
   }
 
   renderRoots() {
@@ -212,6 +213,11 @@ export class SpecificationSearchRenderer {
     if (this.state.roots.length === 0) {
       this.appendMutedMessage(container, "No roots available.");
       return;
+    }
+    let crossRootSummary;
+    if (this.state.crossRootIds.length) {
+      const names = this.state.roots.filter((root) => this.state.crossRootIds.includes(root.id));
+      crossRootSummary = this.appendMutedMessage(container, `Selected: ${names.map((root) => root.name).join(" + ")}`);
     }
 
     this.state.roots.forEach((root) => {
@@ -226,12 +232,14 @@ export class SpecificationSearchRenderer {
         "change",
         () => {
           this.state.rootId = root.id;
+          this.state.crossRootIds = [];
           this.state.categoryIds = [];
           this.state.filters = {};
           this.state.inquiryProductSkus.clear();
           this.state.pendingInquiryProductIds = [];
           this.state.table.page = 1;
           this.query.sync();
+          crossRootSummary?.remove();
           void this.actions.loadCategories(root.id);
         },
         { signal },

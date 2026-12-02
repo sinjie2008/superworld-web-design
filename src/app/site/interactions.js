@@ -214,6 +214,7 @@ class CommunicationController {
     const root = document.querySelector("#systemTabsRoot:not([data-market-systems])");
     if (!root || root.dataset.systemTabsReady === "true") return;
     root.dataset.systemTabsReady = "true";
+    this.marketApplications.mountLegacy(root);
     const hasSystemTabs = Boolean(root.querySelector(".system-tabs-nav"));
     const renderSeriesDetail = (row, activeChip) => {
       row.querySelectorAll(".series-chip").forEach((chip) => {
@@ -221,7 +222,10 @@ class CommunicationController {
         chip.setAttribute("aria-expanded", String(chip === activeChip));
       });
       const detail = row.querySelector(".series-detail");
-      if (detail) detail.hidden = !activeChip;
+      if (!detail) return;
+      detail.hidden = !activeChip;
+      if (activeChip) void this.marketApplications.showLegacySeries(row, activeChip);
+      else delete detail.activeChip;
     };
     const setCardState = (card, open) => {
       const panel = card.querySelector(".subapp-panel");

@@ -10,7 +10,6 @@ import {
 } from "./market-data.js";
 
 const supportHref = "/support?type=Technical%20Support";
-const searchHref = "/tools/spec-search";
 
 const marketCopy = {
   consumer: {
@@ -133,7 +132,7 @@ function mappingRow(mapping, id) {
     <div class="series-chips">
       ${mapping.series.map((path) => `<button class="series-chip" type="button" aria-expanded="false" aria-controls="${id}" data-series-path="${escapeHtml(path)}">${escapeHtml(seriesLabel(path))}</button>`).join("")}
     </div>
-    <div class="series-detail" id="${id}" aria-live="polite" hidden></div>
+    <div class="series-detail" id="${id}" aria-label="Series dimensions" aria-live="polite" hidden></div>
   </div>`;
 }
 
@@ -157,7 +156,7 @@ function subApplication(system, block, index) {
       </p>`
     : "";
   const action = block.mappings.length
-    ? `<a data-link class="system-action-btn bundle-btn" href="${searchHref}" data-market-bundle>Specification Search</a>`
+    ? `<a data-link class="system-action-btn bundle-btn" data-market-bundle aria-disabled="true">View Bundle</a>`
     : `<a data-link class="system-action-btn bundle-btn" href="${supportHref}">Technical Support</a>`;
   return `<article class="subapp-card${open ? " is-open" : ""}" id="${id}" data-subapp-card>
     <div class="subapp-summary">

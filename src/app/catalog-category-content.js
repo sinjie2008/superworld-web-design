@@ -33,6 +33,68 @@ function setImage(element, value, alt, path, field) {
   mark(element.closest(".hero-brand, .product-family-visual, .ph, .family-icon"), path, field);
 }
 
+function setProductHero(panel, value, alt, path, field) {
+  const url = catalogMediaUrl(value);
+  if (!panel || !url) return;
+
+  panel.style.setProperty("--product-hero-image", `url("${url}")`);
+  panel.dataset.productHero = "";
+  mark(panel, path, field);
+
+  let description = panel.querySelector(":scope > [data-product-hero-description]");
+  if (!description) {
+    description = document.createElement("span");
+    description.dataset.productHeroDescription = "";
+    panel.append(description);
+  }
+  description.textContent = "";
+  if (alt) {
+    description.setAttribute("role", "img");
+    description.setAttribute("aria-label", alt);
+  } else {
+    description.removeAttribute("role");
+    description.removeAttribute("aria-label");
+  }
+}
+
+function bindLandingHero(main, landing) {
+  const content = landing.content || {};
+  const panel = main.querySelector(".hero-panel");
+  if (Object.hasOwn(content, "products_landing_introduction")) {
+    const introduction = content.products_landing_introduction;
+    const paragraph = main.querySelector(".hero-panel p");
+    if (paragraph && (typeof introduction === "string" || introduction === null)) {
+      paragraph.textContent = typeof introduction === "string" ? introduction : "";
+      paragraph.hidden = paragraph.textContent.trim() === "";
+      mark(paragraph, "/products", "products_landing_introduction");
+    }
+  }
+  setProductHero(
+    panel,
+    landing.media?.products_landing_hero_image_media_id,
+    textValue(content.products_landing_hero_image_alt),
+    "/products",
+    "products_landing_hero_image_media_id",
+  );
+}
+
+function bindCategoryHero(main, root, rootResponse) {
+  const rootContent = rootResponse?.content || {};
+  setText(
+    main.querySelector(".hero-panel p"),
+    textValue(rootContent.category_introduction),
+    root.path,
+    "category_introduction",
+  );
+  setProductHero(
+    main.querySelector(".hero-panel"),
+    rootResponse?.media?.category_hero_image_media_id,
+    textValue(rootContent.category_hero_image_alt),
+    root.path,
+    "category_hero_image_media_id",
+  );
+}
+
 /** Hydrate category-owned copy and imagery for product routes. */
 export async function hydrateCategoryContent(api, route, main, { signal, isCurrent, cache } = {}) {
   const results = new Map();
@@ -53,6 +115,11 @@ export async function hydrateCategoryContent(api, route, main, { signal, isCurre
   if (route.type === "group") targets.push(...children.flatMap(categoryChildren));
 
   const uniqueTargets = [...new Map(targets.map((node) => [node.path, node])).values()];
+  const landingTask = route.type === "root"
+    ? api.landing({ signal }).then((landing) => {
+        if (landing && isActive()) bindLandingHero(main, landing);
+      }).catch(() => {})
+    : Promise.resolve(null);
   let nextTarget = 0;
   async function loadNext() {
     while (nextTarget < uniqueTargets.length && isActive()) {
@@ -69,6 +136,7 @@ export async function hydrateCategoryContent(api, route, main, { signal, isCurre
           if (cache.size > 64) cache.delete(cache.keys().next().value);
         }
         results.set(node.path, { status: "fulfilled", response });
+        if (node === root) bindCategoryHero(main, root, response);
         const icon = rootIcons.get(node.path);
         const url = catalogMediaUrl(response?.media?.category_icon_image_media_id);
         if (icon && url) {
@@ -87,25 +155,9 @@ export async function hydrateCategoryContent(api, route, main, { signal, isCurre
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.min(4, uniqueTargets.length) }, loadNext));
+  await Promise.all([landingTask, ...Array.from({ length: Math.min(4, uniqueTargets.length) }, loadNext)]);
   if (!isActive() || route.type === "root") return results;
   const responseFor = (node) => results.get(node.path)?.response;
-
-  const rootResponse = responseFor(root);
-  const rootContent = rootResponse?.content || {};
-  setText(
-    main.querySelector(".hero-panel p"),
-    textValue(rootContent.category_introduction),
-    root.path,
-    "category_introduction",
-  );
-  setImage(
-    main.querySelector(".hero-brand img"),
-    rootResponse?.media?.category_hero_image_media_id,
-    textValue(rootContent.category_hero_image_alt, `${root.name} hero image`),
-    root.path,
-    "category_hero_image_media_id",
-  );
 
   if (route.type === "group") {
     const sections = [...main.querySelectorAll("section.product-family")];

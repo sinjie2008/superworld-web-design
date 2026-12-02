@@ -1,3 +1,51 @@
+# SW-TYPE-20261202 · 全站排版、间距与响应式校准
+
+- 状态 / Owner · **VERIFIED** / Sol。
+- Scope · `C:/laragon/www/superworld-web-design` · `http://127.0.0.1:4173/`。调整现有 SCSS 的排版、间距、对齐和响应式值。按项目规范同步改过的 CSS 缓存版本，并重新生成 Worker。
+- 验收 · 审计所有独特模板，九种指定宽度下用 Ego Browser 记录实际渲染。Terra 独立完成前后对照，覆盖主要 UI 交互。构建、现有回归和只读 FECS 检查通过。
+- 前端 · `main` / `af1912cec5a703a46a35379fdbb2a9cbec44779a`。基线工作树干净，GitHub `refs/heads/main` 与检查点相同。
+- 后端（只读） · `main` / `37d187d7b320c54c09446cffd39868f961805715`，GitHub `refs/heads/main` 相同。基线已有 `.codex-attachments/`、`TASK_STATUS.md`、`tasks/` 未跟踪。
+- Jev · `mcp__jev__jev_classify` / TypeSafe `jev-latest`。三个 auto 路由，置信度均为 1。渲染审计及复核 → Terra，样式源审计 → Luna，整合实施与终验 → Sol。
+- 证据 · `C:/Users/sIn.jie/ego/superworld-visual-20261202/`。Ego Browser 2.2.1；Terra baseline task space 5。
+- 初始检查 · 4173 首页、直接 FECS health、4173 代理 health 和 tree 均 HTTP 200。基线 `npm run validate` 通过，覆盖 24 routes、HTML 及 Spec Search 生命周期。
+- 最后更新 · 2026-12-02 00:39:18 +08:00（Asia/Singapore）。
+
+| ID | 页面或组件 | Agent / Jev | Audit | 已识别问题 | Implementation | Desktop | Tablet | Mobile | Terra | Regression | Blocker |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BASE | Git、服务与现有测试 | Sol | VERIFIED | 基线记录见上 | — | — | — | — | — | VERIFIED | — |
+| SHELL | Header、移动导航、footer、breadcrumbs | Terra / Luna / Sol | VERIFIED | 手机面包屑行高 32→24，导航可访问 | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+| CORP | 首页、公司、成就、质量、可持续性、地点 | Terra / Luna / Sol | VERIFIED | 共享手机面包屑，保留各页标题及统计卡层级 | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+| PROD | Products、General、Automotive、分类/Family、Series | Terra / Luna / Sol | VERIFIED | 长路径行距，稀疏至密集数据；开发诊断缩略 EXCLUDED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+| APP | 应用总览、市场详情和系统、tabs/hotspots | Terra / Luna / Sol | VERIFIED | 1101–1350 px 应用三列卡片横向溢出 | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+| SPEC | Specification Search、筛选、表格 | Terra / Luna / Sol | VERIFIED | 共享手机面包屑，保留表格与内部滚动 | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+| NEWS | 新闻列表与变体、详情、活动日历 | Terra / Luna / Sol | VERIFIED | 共享手机面包屑，列表和单页布局保留 | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+| FORMS | Support 表单变体、询价车、确认、404 | Terra / Luna / Sol | VERIFIED | 详情分组间距、询价面包屑和确认标题断点 | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | VERIFIED | — |
+
+### 审计与实施
+
+- Unslop 方向 · 服务工程客户的电子元件目录和企业网站。维持技术信息的准确、紧凑和清晰。Poppins 与 Inter 继续承担标题、表单和参数表的既有角色。优先改善长标签和分组间距。保留批准的 19 张配色参考及实际图片、网格、导航和数据流程。
+- Jev 复评 · `mcp__jev__jev_decide` / TypeSafe `jev-latest` 选择 Astra 做针对性的独立技术审查（概率 .80、置信度 .75）。Sol 拥有 SCSS、版本和生成文件，Terra 独立做视觉复测，Luna 提供只读审计。
+- 路由 · 24 条注册/产物测试路由，产品 Group / Family / Series 由 FECS 树匹配。应用总览及六个市场覆盖专用 Automotive、Communication 与共用市场模板；用 system / application 参数覆盖子系统状态。新闻加空结果和有内容的过滤状态；Support 加普通、技术、RFQ、Quality、Appointment、Anonymous；询价覆盖空车、带实物行、确认页，并检查 404。
+
+| 优先级 | 页面/选择器 | 基线 → 实施 | 宽度 | 原因与验证 | 负责人 |
+| --- | --- | --- | --- | --- | --- |
+| P1 | 应用总览 `.market-grid > .market-card` | `min-inline-size: auto → 0` | 1101–1350 px 已复现 | 410 px 固有宽度使 1280 px 文档溢出 92 px，1101 px 溢出 264 px。浏览器临时测试保留三列、38 px 间距和原内边距。复查展开与收起。 | Terra / Sol |
+| P2 | 共享 `.crumb` 和 `.inquiry-page > .crumb` | `line-height: 32px → 24px`；共享手机内边距沿用 16 px token | ≤560 px | 缩短短标签和多行产品路径的行距，保留询价页既有间隔与平板专用值。复核长路径折行和高度。 | Luna / Terra / Sol |
+| P2 | Support `.support-details-columns` | `margin-top: 64px → 40px` | ≤1024 px | 收紧同一表单分组间空白；仍大于 16–20 px 组内间距。复核几个表单变体、必填提示及展开控件。 | Sol / Terra |
+| P2 | `.thanks-page .thanks h1` | 平板 72 px → 36 px，同一响应字号与原页面标题 token 衔接 | 561–1199 px 涉及新下限，≥1200 px 接原曲线 | 1024 px 不再出现大于桌面标题的字号跳变，保留 36 px 手机与 42 px 大桌面。复核边界、换行和继续浏览。 | Sol / Terra / Astra |
+
+### 实施后检查
+
+- 生产 `npm run build`、`npm run check:catalog-diagnostics`、`npm run validate` 全通过。开发 `npm run build:dev` 和 `npm run validate` 通过，前端目标预览继续使用开发构建并返回 `/styles.css?v=dev-196`。
+- Astra 技术独审 PASS，26 个 Worker 响应对照通过。生产和开发 CSS 差异一致，除五处预期样式值，其余声明值、顺序、选择器及媒体条件相同。应用脚本、规格搜索资源及模型查看器逐字节一致。详见证据目录 `astra-technical-review.md`。
+- FECS 直接访问与 4173 代理的 13 个只读接口状态、响应契约和数据摘要匹配；A4K 与 AQ4K 的发布 PDF 均返回 HTTP 200 且签名有效。见 `api-after.json`。19 张批准配色参考 SHA-256 不变；前端图片目录没有 Git diff；后端实际 HEAD 与工作树状态保持基线。
+- EXCLUDED · FECS 开发诊断标记 `.catalog-diagnostic-label` 在 78 px 容器中截短说明，发布版没有这些标记。现有 CTA 与成就页一次性展示间距、字号按其视觉语境保留。Event Calendar 的 `.sr-only` 标题由项目故意视觉隐藏。
+- Terra 在 Ego Browser 独立前后复测。39 个代表路由/查询状态 × 9 个指定宽度无页面级横向溢出。应用卡片展开、收起另测 14 个宽度，既有 3/2/1 列与 38/24/16 px 间距一致。保存 1440/768/390 px 及目标断点截图、检阅重点组件和状态；Sol 补拍数据加载完成的稀疏 Series 桌面图。
+- Sol 补核 44 个路由/查询状态 × 9 个宽度，共 396 项。无页面级横向溢出或同源资源 HTTP 4xx/5xx 或未捕获 JS 异常。开发诊断标签在狭窄容器内的截短已记 EXCLUDED。
+- 14 个浏览器交互及定向复核通过，验证桌面与移动导航、菜单下拉、地点及新闻搜索、产品列表与 Series 搜索/分页、Specification Search 的分类筛选和选择、应用 tabs 和图中热点、询价数量和移除、PDF、Support 原生表单校验与预约/匿名、感谢页入口。表单操作限于前端验证。
+- 证据总表 · [VERIFICATION.md](C:/Users/sIn.jie/ego/superworld-visual-20261202/VERIFICATION.md)。前端最后 HEAD 仍为 `af1912c`，预览保留 dev 模式，改动留在本地工作树。后端 HEAD 仍为 `37d187d`，tracked diff 为空且原有未跟踪项状态相同。无剩余阻碍。
+## 历史记录
+
 # Specification Search Series 图片与 SPQ
 
 | 项目 | 记录 |

@@ -68,9 +68,11 @@ export class SiteApplication {
     this.render = this.render.bind(this);
     this.handleDocumentClick = this.handleDocumentClick.bind(this);
     this.handleHistoryChange = this.handleHistoryChange.bind(this);
+    this.marketApplications = new MarketApplicationController();
     this.interactions = new SiteInteractions({
       app: this.root,
       navigate: this.navigate,
+      marketApplications: this.marketApplications,
       removeInquiryItem: this.removeInquiryItem,
       render: this.render,
       routes: this.routes,
@@ -78,7 +80,6 @@ export class SiteApplication {
       updateInquiryQuery: () => this.updateInquiryQuery(),
     });
     this.enhancements = new SiteEnhancements();
-    this.marketApplications = new MarketApplicationController();
     this.productPages = new ProductPages({
       navigate: this.navigate,
       onReady: (name) => this.setProductMetadata(name),

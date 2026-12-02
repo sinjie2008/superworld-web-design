@@ -11,10 +11,12 @@ export class SpecificationSearchState {
     this.resultTotal = 0;
     this.productResponseReady = false;
     this.scopeLoading = true;
+    this.scopeFailed = false;
     this.skipInitialFilters = false;
     this.inquiryProductSkus = new Map();
     this.pendingInquiryProductIds = [];
     this.rootId = null;
+    this.crossRootIds = [];
     this.categoryIds = [];
     this.filters = {};
     this.status = "idle";

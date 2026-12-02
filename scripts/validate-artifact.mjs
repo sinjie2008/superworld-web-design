@@ -312,10 +312,10 @@ assert.doesNotMatch(
   /@import\b/,
   "styles.scss must use Sass modules instead of deprecated @import",
 );
-assert.match(documentLayoutSource, /\/styles\.css\?v=195/);
-assert.match(documentLayoutSource, /\/spec-search\.css\?v=113/);
-assert.match(documentLayoutSource, /\/spec-search\.js\?v=109/);
-assert.match(documentLayoutSource, /\/app\.js\?v=175/);
+assert.match(documentLayoutSource, /\/styles\.css\?v=199/);
+assert.match(documentLayoutSource, /\/spec-search\.css\?v=114/);
+assert.match(documentLayoutSource, /\/spec-search\.js\?v=110/);
+assert.match(documentLayoutSource, /\/app\.js\?v=178/);
 
 const { stdout: lifecycleOutput } = await execFileAsync(process.execPath, [lifecycleCheckPath], {
   cwd: projectRoot,
@@ -402,10 +402,8 @@ assert.match(appSource, /data-market-systems/);
 assert.match(appSource, /APPLICATION_MARKET_CARDS/);
 assert.match(pageTemplateSource, /class="series-chip"\s+type="button"\s+aria-expanded="false"/);
 assert.match(pageTemplateSource, /Dimensions Range : LWH\(mm\)/);
-assert.match(
-  pageTemplateSource,
-  /href="\/tools\/spec-search"\s+data-link\s*>\s*Search compatible products<\/a\s*>/,
-);
+assert.doesNotMatch(pageTemplateSource, /xxxx\s*×/);
+assert.match(appSource, /Search compatible products/);
 assert.match(
   appModuleSource,
   /setAttribute\(\s*"aria-expanded",\s*String\(\s*chip\s*===\s*activeChip\s*\)\s*\)/,
@@ -447,10 +445,10 @@ for (const [route, metadata] of Object.entries(PAGE_METADATA)) {
   );
   assert.doesNotMatch(html, /<!--APP_SLOT:/, `${route} must not expose unresolved document slots`);
   if (route === "/") {
-    assert.match(html, new RegExp(`/styles\\.css\\?v=${buildMode === "dev" ? "dev-195" : "195"}`));
-    assert.match(html, /\/spec-search\.css\?v=113/);
-    assert.match(html, /\/spec-search\.js\?v=109/);
-    assert.match(html, new RegExp(`/app\\.js\\?v=${buildMode === "dev" ? "dev-175" : "175"}`));
+    assert.match(html, new RegExp(`/styles\\.css\\?v=${buildMode === "dev" ? "dev-199" : "199"}`));
+    assert.match(html, /\/spec-search\.css\?v=114/);
+    assert.match(html, /\/spec-search\.js\?v=110/);
+    assert.match(html, new RegExp(`/app\\.js\\?v=${buildMode === "dev" ? "dev-178" : "178"}`));
   }
   assert.equal(
     html.includes('content="noindex,follow"'),

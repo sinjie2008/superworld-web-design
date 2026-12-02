@@ -33,15 +33,14 @@
     }
 
     h1 {
+      font-size: max(36px, var(--font-size-page-title));
+
       @media (max-width: 1024px) {
         max-width: 548px;
         margin: 0;
-        font-size: 72px;
-        line-height: 1.08;
       }
 
       @media (max-width: 560px) {
-        font-size: 36px;
         line-height: 1.2;
       }
     }

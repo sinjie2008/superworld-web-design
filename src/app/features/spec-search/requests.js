@@ -64,6 +64,7 @@ export class SpecificationSearchRequests {
   }
 
   async loadRoots() {
+    this.state.scopeFailed = false;
     this.state.pendingInquiryProductIds = this.query.initialSelection.inquiryProductIds ?? [];
     const request = this.begin("Loading roots...");
     try {
@@ -81,13 +82,20 @@ export class SpecificationSearchRequests {
       const requestedRoot = this.state.roots.find(
         (root) => root.id === this.query.initialSelection.rootId,
       );
+      const crossRootIds = this.query.initialSelection.crossRootIds ?? [];
+      if (crossRootIds.some((id) => !this.state.roots.some((root) => root.id === id))) {
+        throw new Error("A selected root category is unavailable.");
+      }
+      this.state.crossRootIds = crossRootIds;
       this.state.rootId = requestedRoot ? requestedRoot.id : null;
       this.renderer.renderRoots();
       await this.loadCategories(this.state.rootId ?? this.state.roots[0]?.id, true);
     } catch (error) {
       if (!this.isCurrent(request.revision)) return;
+      this.state.scopeFailed = Boolean(this.query.initialSelection.crossRootIds?.length);
       this.state.roots = [];
       this.state.rootId = null;
+      this.state.crossRootIds = [];
       this.state.groups = [];
       this.state.categoryIds = [];
       this.state.filters = {};
@@ -108,6 +116,7 @@ export class SpecificationSearchRequests {
 
   async loadCategories(rootId, applyQuerySelection = false) {
     this.state.scopeLoading = true;
+    this.state.scopeFailed = false;
     this.state.table.page = 1;
     this.state.products = [];
     this.state.resultTotal = 0;
@@ -116,21 +125,29 @@ export class SpecificationSearchRequests {
     const request = this.begin("Loading categories...");
     this.renderer.renderCategories("Loading...");
     try {
-      const groups = rootId === undefined
-        ? []
-        : (await this.dataService.getProductCategories({ rootId, signal: request.signal })).data.groups;
+      const crossRootIds = this.state.crossRootIds;
+      const rootIds = crossRootIds.length ? crossRootIds : [rootId].filter(Number.isInteger);
+      const responses = await Promise.all(
+        rootIds.map((id) => this.dataService.getProductCategories({ rootId: id, signal: request.signal })),
+      );
       if (!this.isCurrent(request.revision)) return;
-      this.state.groups = groups;
+      this.state.groups = responses.flatMap((response) => response.data.groups);
       const availableCategoryIds = new Set(
         this.state.groups.flatMap((group) =>
           group.categories.map((category) => category.id),
         ),
       );
+      if (crossRootIds.length && !availableCategoryIds.size) {
+        throw new Error("No product categories are available in the selected roots.");
+      }
       this.state.categoryIds = applyQuerySelection
         ? this.query.initialSelection.categoryIds.filter((categoryId) =>
             availableCategoryIds.has(categoryId),
           )
         : [];
+      if (crossRootIds.length && this.state.categoryIds.length !== this.query.initialSelection.categoryIds.length) {
+        throw new Error("A selected product category is unavailable in the selected roots.");
+      }
       this.state.filters = {};
       this.state.facets = [];
       this.state.table.columns = defaultColumns();
@@ -142,6 +159,7 @@ export class SpecificationSearchRequests {
       await this.loadFacetsAndProducts(initialFilters);
     } catch (error) {
       if (!this.isCurrent(request.revision)) return;
+      this.state.scopeFailed = Boolean(this.state.crossRootIds.length);
       this.state.groups = [];
       this.state.scopeLoading = false;
       this.state.categoryIds = [];
@@ -160,8 +178,16 @@ export class SpecificationSearchRequests {
     }
   }
 
+  effectiveCategoryIds() {
+    if (this.state.categoryIds.length || !this.state.crossRootIds.length) {
+      return this.state.categoryIds.slice();
+    }
+    return this.state.groups.flatMap((group) => group.categories.map((category) => category.id));
+  }
+
   async loadFacetsAndProducts(requestedFilters = null) {
-    if (this.state.categoryIds.length === 0) {
+    const categoryIds = this.effectiveCategoryIds();
+    if (!categoryIds.length) {
       this.state.scopeLoading = false;
       this.state.facets = [];
       this.renderer.renderFacets();
@@ -169,9 +195,10 @@ export class SpecificationSearchRequests {
       return;
     }
     this.state.scopeLoading = true;
+    this.state.scopeFailed = false;
     const request = this.begin("Loading filters...");
     const input = {
-      categoryIds: this.state.categoryIds.slice(),
+      categoryIds,
       signal: request.signal,
     };
     try {
@@ -180,15 +207,15 @@ export class SpecificationSearchRequests {
       this.state.facets = facetResponse.data.facets;
       this.state.scopeLoading = false;
       if (requestedFilters && !this.state.skipInitialFilters)
-        this.state.filters = selectAvailableFilters(
-          requestedFilters,
-          this.state.facets,
-        );
+        this.state.filters = this.state.crossRootIds.length
+          ? requestedFilters
+          : selectAvailableFilters(requestedFilters, this.state.facets);
       this.renderer.renderFacets();
       this.renderer.renderSelectedFilters();
       return this.loadProducts();
     } catch (error) {
       if (!this.isCurrent(request.revision)) return;
+      this.state.scopeFailed = Boolean(this.state.crossRootIds.length);
       this.state.products = [];
       this.state.resultTotal = 0;
       this.state.productResponseReady = false;
@@ -201,14 +228,14 @@ export class SpecificationSearchRequests {
   }
 
   async loadProducts() {
-    if (this.state.scopeLoading) return;
+    if (this.state.scopeLoading || this.state.scopeFailed) return;
     const table = this.state.table;
     const inquiryIds = this.state.pendingInquiryProductIds;
     const request = this.begin("Loading products...");
     try {
       const response = await this.dataService.getProducts({
         rootId: this.state.rootId,
-        categoryIds: this.state.categoryIds.slice(),
+        categoryIds: this.effectiveCategoryIds(),
         filters: deepCopy(this.state.filters),
         pagination: { page: table.page, per_page: table.pageSize },
         search: table.query,

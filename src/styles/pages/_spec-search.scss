@@ -375,9 +375,12 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
   .selected-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    align-content: start;
+    gap: 4px 6px;
     min-height: 24px;
+    max-block-size: 7.5rem;
     margin: 16px 0;
+    overflow-y: auto;
   }
 
   .chip {
@@ -852,9 +855,34 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
     line-height: 1.4;
   }
 
-  .root-options,.category-groups,.facet-grid,.selected-filters {
+  .root-options,.category-groups,.facet-grid {
     gap: var(--space-3, 12px);
     margin-top: var(--space-4, 16px);
+  }
+
+  .selected-filters .chip {
+    gap: 2px;
+    max-inline-size: 100%;
+    padding: 0 2px 0 7px;
+    font-size: var(--font-size-caption, 12px);
+    line-height: 1.3;
+
+    > span {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    > button {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 24px;
+      block-size: 24px;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      font-size: 14px;
+      line-height: 1;
+    }
   }
 
   .form-check {

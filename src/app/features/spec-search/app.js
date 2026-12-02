@@ -100,6 +100,7 @@ export class SpecificationSearchApplication {
       products: this.state.products,
       resultTotal: this.state.resultTotal,
       rootId: this.state.rootId,
+      crossRootIds: this.state.crossRootIds,
       categoryIds: this.state.categoryIds,
       filters: this.state.filters,
       status: this.state.status,
