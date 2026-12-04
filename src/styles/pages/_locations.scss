@@ -27,7 +27,8 @@
       height: 54px;
       min-height: 54px;
       padding: 0 16px;
-      border: 0
+      border: 0;
+      background-color: transparent
     }
 
     &-controls .location-search-field svg {
@@ -58,7 +59,7 @@
       flex: 0 0 auto;
       border: 0;
       border-right: 1px solid var(--line);
-      background: #fff;
+      background-color: transparent;
       color: #111;
       font-size: 22px;
       padding: 8px 24px;
@@ -153,30 +154,6 @@
       min-height: 56px
     }
 
-    .locations-regional .regions {
-      margin-top: 52px
-    }
-
-    .locations-regional .regions[data-region-map-enhanced="true"] .region {
-      min-width: 0;
-      border: 0;
-      padding: 0;
-      outline: 1px solid transparent;
-      outline-offset: 8px;
-      box-shadow: none;
-      transition: outline-color .2s ease, background .2s ease
-    }
-
-    .locations-regional .regions[data-region-map-enhanced="true"] .region:is(:hover, .is-active) {
-      outline-color: #111
-    }
-
-    .locations-regional .regions[data-region-map-enhanced="true"] .region.is-active {
-      border-color: var(--color-green-surface);
-      color: var(--color-on-green);
-      background-color: var(--color-green-surface)
-    }
-
     .anchor-nav-track a.is-active,
     .anchor-nav-track a[aria-current="location"] {
       border-color: var(--color-green-surface);
@@ -228,47 +205,8 @@
         object-fit: contain
       }
 
-      & .locations-regional > .container,
       & .locations-directory > .container {
         width: calc(100% - 48px)
-      }
-
-      & .locations-regional .map {
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 720 / 280;
-        margin-top: var(--space-8)
-      }
-
-      & .locations-regional .regional-map {
-        height: auto;
-        aspect-ratio: 720 / 286;
-        margin-top: var(--space-6)
-      }
-
-      & .locations-regional .regions {
-        gap: var(--space-6) var(--space-4);
-        margin-top: var(--space-10)
-      }
-
-      & .locations-regional .region {
-        border: 0;
-        padding: 0;
-        background: transparent
-      }
-
-      & .locations-regional .region h3 {
-        margin-bottom: var(--space-2);
-        font-size: 18px;
-        font-weight: 600
-      }
-
-      & .locations-regional .region p {
-        font-size: 14px;
-        line-height: 1.4
-      }
-      & .regions {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
       }
 
       & .location-grid {
@@ -309,7 +247,7 @@
         min-height: 48px;
         padding: 0;
         border: 1px solid var(--line);
-        background: #fff;
+        background-color: transparent;
         color: #111;
         font-size: 28px
       }
@@ -357,7 +295,6 @@
       & .hero-panel .hero-brand { order: -1 }
       & .hero-brand picture { width: min(100%, 270px) }
 
-      & .locations-regional > .container,
       & .locations-directory > .container {
         width: calc(100% - 40px)
       }
@@ -368,38 +305,6 @@
 
       & .location-grid {
         grid-template-columns: minmax(0, 1fr)
-      }
-
-      & .locations-regional .regions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-8) var(--space-4);
-        margin-top: var(--space-12)
-      }
-
-      & .locations-regional .region {
-        padding: var(--space-3)
-      }
-
-      & .locations-regional .region h3 {
-        font-size: 14px;
-        line-height: 1.4
-      }
-
-      & .locations-regional .region p {
-        margin-bottom: 0;
-        line-height: 1.4
-      }
-
-      & .locations-regional .map {
-        aspect-ratio: 350 / 180
-      }
-
-      & .locations-regional .regional-map {
-        aspect-ratio: 350 / 180
-      }
-
-      & .region {
-        min-width: 0
       }
 
       & .location-controls {

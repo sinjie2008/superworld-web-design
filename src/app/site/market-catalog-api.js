@@ -125,7 +125,7 @@ export class MarketCatalogApi {
     }
     const mode = ["parts", "dimensions"].includes(segments.at(-1)) ? segments.pop() : null;
     const path = segments.join("/");
-    if (resourceType === "series" && !publishedSeriesPaths.has(path) && mode !== "dimensions") {
+    if (resourceType === "series" && !publishedSeriesPaths.has(path) && mode === "parts") {
       return unavailable(404);
     }
     if (!apiBase) return unavailable(503);
@@ -140,7 +140,7 @@ export class MarketCatalogApi {
         const { exact, families } = await this.indexFor(base);
         return request.method === "HEAD" ? new Response(null) : json({ success: true, data: { exact, families } });
       }
-      if (mode === "dimensions" && !publishedSeriesPaths.has(path)) {
+      if (resourceType === "series" && !publishedSeriesPaths.has(path)) {
         if (!(await this.indexFor(base)).byPath.has(path)) return unavailable(404);
       }
       const upstream = new URL("series/" + segments.map(encodeURIComponent).join("/"), base);

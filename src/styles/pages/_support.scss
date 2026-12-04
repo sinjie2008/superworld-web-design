@@ -3,7 +3,7 @@
 @include scope.within {
   .support {
     &-page {
-      padding-bottom: 58px
+      padding-bottom: 0
     }
 
     &-page .crumb {
@@ -171,7 +171,7 @@
       min-height: var(--form-control-height);
       border: 1px solid var(--line);
       padding: 0 48px 0 16px;
-      background: #fff;
+      background-color: transparent;
       text-align: left
     }
 
@@ -394,11 +394,12 @@
     }
 
     &-locations {
-      margin-top: 92px;
+      margin-top: 60px;
+      padding-block: 32px 58px;
       background-color: #f5f7fa
     }
 
-    &-locations > h2 {
+    &-locations > .container > h2 {
       text-align: center;
       font-size: 27px
     }
@@ -470,7 +471,7 @@
     &-location-controls button {
       border: 0;
       padding: 8px 0;
-      background: #fff;
+      background: transparent;
       font-size: 19px
     }
 
@@ -494,7 +495,8 @@
   .support-page {
     @media (max-width: 1024px) {
       & .support-locations {
-        margin-top: var(--space-20)
+        margin-top: var(--space-12);
+        padding-block: var(--space-8) var(--space-12)
       }
 
       & .support-location-grid {
@@ -566,6 +568,7 @@
       }
 
       & > .container,
+      & .support-locations > .container,
       & > .crumb {
         width: calc(100% - 40px)
       }

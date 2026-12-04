@@ -258,9 +258,9 @@
 
   #superworld_electronics_company_global_presence {
     & .container.split {
-      grid-template-columns: minmax(240px,.75fr) minmax(0,1.25fr);
+      grid-template-columns: minmax(258px, .57fr) minmax(0, 1.43fr);
       align-items: start;
-      gap: clamp(40px,5vw,72px)
+      gap: clamp(26px, 2.3vw, 36px)
     }
 
     & .container.split > div:first-child {
@@ -276,12 +276,20 @@
       margin-bottom: 0
     }
 
-    & .company-regional-map {
+    & :is(.company-regional-map, .ph.map) {
       width: 100%;
       height: auto;
       min-height: 0;
-      aspect-ratio: 16/9;
-      align-self: start
+      aspect-ratio: 1240 / 530;
+      align-self: start;
+      border: 0;
+      background: transparent;
+
+      @media (max-width: 1024px) {
+        --map-side-bleed: clamp(10px, 2.4vw, 16px);
+        width: calc(100% + 2 * var(--map-side-bleed));
+        margin-inline: calc(-1 * var(--map-side-bleed));
+      }
     }
   }
 
@@ -303,7 +311,9 @@
   #superworld_electronics_company_industries {
     & .slide.card {
       position: relative;
-      aspect-ratio: 1/1;
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column;
       height: auto;
       min-height: 0;
       padding: 0;
@@ -313,14 +323,16 @@
     }
 
     & .slide.card .ph {
-      display: none
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 440 / 585;
+      border: 0
     }
 
     & .slide.card h3 {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      position: relative;
       z-index: 1;
       width: 100%;
       margin: 0!important;
@@ -897,10 +909,6 @@
     color: inherit
   }
 
-  #main-content.company-page .company-regional-map {
-    background-color: #f5f7fa
-  }
-
   #main-content.company-page #superworld_electronics_company_strengths_beyond_the_product > .container > .grid.grid-4 > .card:first-child {
     background-color: var(--color-green-surface);
     color: var(--color-on-green);
@@ -935,22 +943,24 @@
     color: #fff
   }
 
+  #main-content.achievements-page .enterprise-awards-grid > .award-card,
+  #main-content.achievements-page .enterprise-awards-grid .award-featured-image {
+    border: 0
+  }
+
   #main-content.achievements-page .enterprise-awards-grid > .award-card.featured {
     background-color: var(--color-green-surface);
-    color: var(--color-on-green);
-    border-color: #1d1d1d
+    color: var(--color-on-green)
   }
 
   #main-content.achievements-page .enterprise-awards-grid > .award-card:not(.featured):not(:last-child) {
     background-color: #4c77bb;
-    color: #fff;
-    border-color: #1d1d1d
+    color: #fff
   }
 
   #main-content.achievements-page .enterprise-awards-grid > .award-card:last-child {
     background-color: #061b3c;
-    color: #fff;
-    border-color: #1d1d1d
+    color: #fff
   }
 
   #main-content.achievements-page .enterprise-awards-grid > .award-card :is(span, strong, h3, p) {
@@ -966,7 +976,7 @@
   }
 
   #main-content.achievements-page .achievement-image-placeholder {
-    background-color: #fff
+    background-color: transparent
   }
 
   #main-content.company-page .anchor-nav-track a.is-active,
@@ -979,8 +989,7 @@
 
   #main-content.achievements-page .award-featured-image {
     background-color: #50c177;
-    color: #50c177;
-    border-color: #1d1d1d
+    color: #50c177
   }
 
   #main-content.company-page .company-values-section .grid-3 > :last-child {
@@ -1419,10 +1428,9 @@
 
       .company-regional-map, .ph.map {
         grid-row: 2;
-        width: 100%;
         height: auto;
         min-height: 0;
-        aspect-ratio: 704 / 389.2;
+        aspect-ratio: 1240 / 530;
       }
 
       .company-presence-details {

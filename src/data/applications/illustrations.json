@@ -8,45 +8,29 @@
       {
         "blockId": "wifi-bluetooth",
         "label": "WiFi / Bluetooth",
-        "x": 42.812,
-        "y": 30.696,
-        "labelPosition": {
-          "x": 13.426,
-          "y": 22.75
-        }
+        "x": 79.87,
+        "y": 33.53
       },
       {
         "blockId": "dc-dc-converter",
         "label": "DC-DC Converter",
-        "x": 50.075,
-        "y": 34.224,
-        "labelPosition": {
-          "x": 86.574,
-          "y": 22.75
-        }
+        "x": 80.71,
+        "y": 55.19
       },
       {
         "blockId": "power-conditioning",
         "label": "Power Conditioning",
-        "x": 58.379,
-        "y": 44.313,
-        "labelPosition": {
-          "x": 13.426,
-          "y": 77.5
-        }
+        "x": 79.46,
+        "y": 82.26
       },
       {
         "blockId": "speaker-headphone-microphone",
         "label": "Speaker, Headphone and Microphone",
-        "x": 60.796,
-        "y": 48.511,
-        "labelPosition": {
-          "x": 86.574,
-          "y": 77.5
-        }
+        "x": 16.37,
+        "y": 57.44
       }
     ],
-    "revision": "479f43aff718"
+    "revision": "96a0a26b0a74"
   },
   "hearables": {
     "path": "/assets/applications/consumer/hearables-technical-exploded.webp",
@@ -57,35 +41,23 @@
       {
         "blockId": "connectivity",
         "label": "Connectivity",
-        "x": 70.248,
-        "y": 40.794,
-        "labelPosition": {
-          "x": 86.574,
-          "y": 22.75
-        }
+        "x": 79.04,
+        "y": 38.5
       },
       {
         "blockId": "dc-dc-converter",
         "label": "DC-DC Converter",
-        "x": 65.172,
-        "y": 39.449,
-        "labelPosition": {
-          "x": 13.889,
-          "y": 22.75
-        }
+        "x": 78.41,
+        "y": 70.98
       },
       {
         "blockId": "battery",
         "label": "Battery",
-        "x": 19.324,
-        "y": 70.927,
-        "labelPosition": {
-          "x": 13.889,
-          "y": 77.5
-        }
+        "x": 18.46,
+        "y": 68.27
       }
     ],
-    "revision": "33278e44a896"
+    "revision": "9fe637ff59e1"
   },
   "uav": {
     "path": "/assets/applications/consumer/uav-technical-exploded.webp",
@@ -96,45 +68,29 @@
       {
         "blockId": "remote-control",
         "label": "Remote Control",
-        "x": 19.529,
-        "y": 50.462,
-        "labelPosition": {
-          "x": 12.963,
-          "y": 23.25
-        }
+        "x": 79.08,
+        "y": 67.99
       },
       {
         "blockId": "charger",
         "label": "Charger",
-        "x": 91.947,
-        "y": 75.754,
-        "labelPosition": {
-          "x": 86.806,
-          "y": 22.75
-        }
+        "x": 60.75,
+        "y": 81.65
       },
       {
         "blockId": "camera",
         "label": "Camera",
-        "x": 58.531,
-        "y": 63.524,
-        "labelPosition": {
-          "x": 12.963,
-          "y": 77.5
-        }
+        "x": 37.78,
+        "y": 76.19
       },
       {
         "blockId": "vehicle-control-module",
         "label": "Vehicle Control Module",
-        "x": 64.236,
-        "y": 43.47,
-        "labelPosition": {
-          "x": 71.296,
-          "y": 80.25
-        }
+        "x": 51.05,
+        "y": 31.1
       }
     ],
-    "revision": "b5df92fc4932"
+    "revision": "495ec59205d4"
   },
   "robotic-cleaner": {
     "path": "/assets/applications/consumer/robotic-cleaner-technical-exploded.webp",
@@ -145,65 +101,49 @@
       {
         "blockId": "cpu",
         "label": "CPU",
-        "x": 63.386,
-        "y": 56.482,
+        "x": 77.82,
+        "y": 35.65,
         "labelPosition": {
-          "x": 85.069,
-          "y": 21.25
+          "x": 77.82,
+          "y": 23.65
         }
       },
       {
         "blockId": "wireless-connectivity",
         "label": "Wireless Connectivity",
-        "x": 60.924,
-        "y": 50.863,
+        "x": 85.19,
+        "y": 34.74,
         "labelPosition": {
-          "x": 52.083,
-          "y": 20.75
+          "x": 85.19,
+          "y": 46.74
         }
       },
       {
         "blockId": "sensor",
         "label": "Sensor",
-        "x": 68.45,
-        "y": 71.216,
-        "labelPosition": {
-          "x": 54.398,
-          "y": 81.5
-        }
+        "x": 67.28,
+        "y": 76.19
       },
       {
         "blockId": "ac-dc-converter",
         "label": "AC-DC Converter",
-        "x": 19.097,
-        "y": 57.11,
-        "labelPosition": {
-          "x": 16.667,
-          "y": 21.0
-        }
+        "x": 87.09,
+        "y": 68.44
       },
       {
         "blockId": "dc-dc-converter",
         "label": "DC-DC Converter",
-        "x": 68.517,
-        "y": 55.507,
-        "labelPosition": {
-          "x": 34.722,
-          "y": 64.5
-        }
+        "x": 75.08,
+        "y": 55.69
       },
       {
         "blockId": "display-panel",
         "label": "Display Panel",
-        "x": 69.074,
-        "y": 48.365,
-        "labelPosition": {
-          "x": 86.574,
-          "y": 57.5
-        }
+        "x": 71.7,
+        "y": 14.71
       }
     ],
-    "revision": "b5c38505b397"
+    "revision": "be37066684e6"
   },
   "air-purifier": {
     "path": "/assets/applications/consumer/air-purifier-technical-exploded.webp",
@@ -214,45 +154,37 @@
       {
         "blockId": "cpu",
         "label": "CPU",
-        "x": 44.951,
-        "y": 51.252,
+        "x": 80.14,
+        "y": 63.19,
         "labelPosition": {
-          "x": 12.963,
-          "y": 22.75
+          "x": 80.14,
+          "y": 51.19
         }
       },
       {
         "blockId": "driver-board",
         "label": "Driver Board",
-        "x": 54.921,
-        "y": 42.2,
+        "x": 74.03,
+        "y": 59.79,
         "labelPosition": {
-          "x": 86.806,
-          "y": 22.75
+          "x": 74.03,
+          "y": 71.79
         }
       },
       {
         "blockId": "dc-dc-converter",
         "label": "DC-DC Converter",
-        "x": 55.843,
-        "y": 55.737,
-        "labelPosition": {
-          "x": 12.963,
-          "y": 77.5
-        }
+        "x": 82.89,
+        "y": 32.56
       },
       {
         "blockId": "power-supply",
         "label": "Power Supply",
-        "x": 53.602,
-        "y": 69.782,
-        "labelPosition": {
-          "x": 86.806,
-          "y": 77.5
-        }
+        "x": 75.41,
+        "y": 31.71
       }
     ],
-    "revision": "970166ea6848"
+    "revision": "b00d99b69c5b"
   },
   "blood-pressure": {
     "path": "/assets/applications/healthcare/blood-pressure-technical-exploded.webp",
@@ -264,55 +196,35 @@
       {
         "blockId": "power-supply-unit",
         "label": "Power Supply Unit",
-        "x": 47.454,
-        "y": 50.5,
-        "labelPosition": {
-          "x": 12.153,
-          "y": 20.5
-        }
+        "x": 65.17,
+        "y": 75.53
       },
       {
         "blockId": "display-panel",
         "label": "Display Panel",
-        "x": 59.028,
-        "y": 38.75,
-        "labelPosition": {
-          "x": 50.347,
-          "y": 20.5
-        }
+        "x": 76.59,
+        "y": 27.45
       },
       {
         "blockId": "wireless-connectivity",
         "label": "Wireless Connectivity",
-        "x": 63.426,
-        "y": 50.25,
-        "labelPosition": {
-          "x": 69.444,
-          "y": 20.5
-        }
+        "x": 84.86,
+        "y": 55.11
       },
       {
         "blockId": "wireless-charging",
         "label": "Wireless Charging",
-        "x": 65.972,
-        "y": 71.0,
-        "labelPosition": {
-          "x": 87.963,
-          "y": 20.5
-        }
+        "x": 80.73,
+        "y": 78.08
       },
       {
         "blockId": "cpu",
         "label": "CPU",
-        "x": 53.472,
-        "y": 50.75,
-        "labelPosition": {
-          "x": 31.25,
-          "y": 20.5
-        }
+        "x": 75.21,
+        "y": 52.98
       }
     ],
-    "revision": "8aebcb91a7d6"
+    "revision": "3a509c6a26c3"
   },
   "thermometer": {
     "path": "/assets/applications/healthcare/thermometer-technical-exploded.webp",
@@ -324,55 +236,35 @@
       {
         "blockId": "wireless-connectivity",
         "label": "Wireless Connectivity",
-        "x": 60.88,
-        "y": 51.25,
-        "labelPosition": {
-          "x": 69.444,
-          "y": 20.5
-        }
+        "x": 62.82,
+        "y": 58.83
       },
       {
         "blockId": "temperature-detection",
         "label": "Temperature Detection",
-        "x": 14.005,
-        "y": 57.25,
-        "labelPosition": {
-          "x": 12.153,
-          "y": 20.5
-        }
+        "x": 18.6,
+        "y": 58.83
       },
       {
         "blockId": "cpu",
         "label": "CPU",
-        "x": 48.727,
-        "y": 50.0,
-        "labelPosition": {
-          "x": 50.347,
-          "y": 20.5
-        }
+        "x": 55.31,
+        "y": 57.88
       },
       {
         "blockId": "display-panel",
         "label": "Display Panel",
-        "x": 44.676,
-        "y": 39.5,
-        "labelPosition": {
-          "x": 31.25,
-          "y": 20.5
-        }
+        "x": 84.49,
+        "y": 32.58
       },
       {
         "blockId": "wireless-charging",
         "label": "Wireless Charging",
-        "x": 66.435,
-        "y": 63.5,
-        "labelPosition": {
-          "x": 87.963,
-          "y": 20.5
-        }
+        "x": 84.71,
+        "y": 56.44
       }
     ],
-    "revision": "4de2dfe2641a"
+    "revision": "8ad6f9d424af"
   },
   "hearing-aid": {
     "path": "/assets/applications/healthcare/hearing-aid-technical-exploded.webp",
@@ -383,15 +275,11 @@
       {
         "blockId": "wireless-charging",
         "label": "Wireless Charging",
-        "x": 32.176,
-        "y": 40.5,
-        "labelPosition": {
-          "x": 49.769,
-          "y": 20.5
-        }
+        "x": 78.96,
+        "y": 34.97
       }
     ],
-    "revision": "4481a891a85c"
+    "revision": "00a8542364f4"
   },
   "industrial-robots": {
     "path": "/assets/applications/industrial/industrial-robots-technical-exploded.webp",
@@ -402,15 +290,11 @@
       {
         "blockId": "controller-board",
         "label": "Controller Board",
-        "x": 37.847,
-        "y": 42.5,
-        "labelPosition": {
-          "x": 15.856,
-          "y": 26.0
-        }
+        "x": 47.46,
+        "y": 73.47
       }
     ],
-    "revision": "f577ae7dc742"
+    "revision": "cf89fe0b699b"
   },
   "3d-printers": {
     "path": "/assets/applications/industrial/3d-printers-technical-exploded.webp",
@@ -421,45 +305,29 @@
       {
         "blockId": "interface",
         "label": "Interface",
-        "x": 62.616,
-        "y": 54.0,
-        "labelPosition": {
-          "x": 12.963,
-          "y": 23.5
-        }
+        "x": 49.64,
+        "y": 42.96
       },
       {
         "blockId": "wifi-connection",
         "label": "WiFi Connection",
-        "x": 67.94,
-        "y": 40.75,
-        "labelPosition": {
-          "x": 87.037,
-          "y": 23.5
-        }
+        "x": 77.53,
+        "y": 41.0
       },
       {
         "blockId": "motor-driver",
         "label": "Motor Driver",
-        "x": 44.213,
-        "y": 76.0,
-        "labelPosition": {
-          "x": 12.963,
-          "y": 81.5
-        }
+        "x": 51.99,
+        "y": 68.77
       },
       {
         "blockId": "power-supply",
         "label": "Power Supply",
-        "x": 54.167,
-        "y": 75.25,
-        "labelPosition": {
-          "x": 87.037,
-          "y": 81.5
-        }
+        "x": 75.0,
+        "y": 76.21
       }
     ],
-    "revision": "38088452cf0c"
+    "revision": "9515b93df087"
   },
   "security-products": {
     "path": "/assets/applications/industrial/security-products-technical-exploded.webp",
@@ -471,45 +339,29 @@
       {
         "blockId": "camera-module",
         "label": "Camera Module",
-        "x": 20.139,
-        "y": 49.5,
-        "labelPosition": {
-          "x": 11.574,
-          "y": 22.5
-        }
+        "x": 31.34,
+        "y": 31.74
       },
       {
         "blockId": "dc-dc-converter",
         "label": "DC-DC Converter",
-        "x": 73.958,
-        "y": 55.0,
-        "labelPosition": {
-          "x": 87.847,
-          "y": 23.25
-        }
+        "x": 50.48,
+        "y": 85.59
       },
       {
         "blockId": "wifi",
         "label": "WiFi",
-        "x": 66.782,
-        "y": 59.5,
-        "labelPosition": {
-          "x": 14.699,
-          "y": 82.25
-        }
+        "x": 67.4,
+        "y": 42.07
       },
       {
         "blockId": "usb-hdmi",
         "label": "USB / HDMI",
-        "x": 82.176,
-        "y": 53.5,
-        "labelPosition": {
-          "x": 85.648,
-          "y": 82.25
-        }
+        "x": 55.61,
+        "y": 47.23
       }
     ],
-    "revision": "65b34d70d8ae"
+    "revision": "e569509558d1"
   },
   "smart-meter": {
     "path": "/assets/applications/industrial/smart-meter-technical-exploded.webp",
@@ -520,35 +372,23 @@
       {
         "blockId": "power-supply-circuit",
         "label": "Power Supply Circuit",
-        "x": 78.009,
-        "y": 49.5,
-        "labelPosition": {
-          "x": 90.046,
-          "y": 23.75
-        }
+        "x": 70.14,
+        "y": 46.5
       },
       {
         "blockId": "ac-dc-converter",
         "label": "AC-DC Converter",
-        "x": 69.907,
-        "y": 55.0,
-        "labelPosition": {
-          "x": 15.972,
-          "y": 26.25
-        }
+        "x": 69.28,
+        "y": 22.15
       },
       {
         "blockId": "wireless-module",
         "label": "Wireless Module",
-        "x": 82.176,
-        "y": 60.5,
-        "labelPosition": {
-          "x": 90.046,
-          "y": 82.25
-        }
+        "x": 68.94,
+        "y": 72.31
       }
     ],
-    "revision": "acf707da91e0"
+    "revision": "b4b079e7e642"
   },
   "led-lighting": {
     "path": "/assets/applications/industrial/led-lighting-technical-exploded.webp",
@@ -559,25 +399,17 @@
       {
         "blockId": "ac-power",
         "label": "AC Power",
-        "x": 17.708,
-        "y": 57.0,
-        "labelPosition": {
-          "x": 13.31,
-          "y": 25.75
-        }
+        "x": 11.97,
+        "y": 49.52
       },
       {
         "blockId": "ac-dc-converter",
         "label": "AC-DC Converter",
-        "x": 51.852,
-        "y": 41.25,
-        "labelPosition": {
-          "x": 88.426,
-          "y": 25.5
-        }
+        "x": 37.4,
+        "y": 50.0
       }
     ],
-    "revision": "6184b7aac73a"
+    "revision": "680556d9d794"
   },
   "thermostat": {
     "path": "/assets/applications/smart-home/thermostat-technical-exploded.webp",
@@ -588,35 +420,23 @@
       {
         "blockId": "display-panel",
         "label": "Display Panel",
-        "x": 41.591,
-        "y": 40.945,
-        "labelPosition": {
-          "x": 17.824,
-          "y": 22.25
-        }
+        "x": 13.3,
+        "y": 48.09
       },
       {
         "blockId": "interface",
         "label": "Interface",
-        "x": 51.968,
-        "y": 53.75,
-        "labelPosition": {
-          "x": 49.884,
-          "y": 20.75
-        }
+        "x": 62.38,
+        "y": 49.52
       },
       {
         "blockId": "power-management",
         "label": "Power Management",
-        "x": 55.813,
-        "y": 57.293,
-        "labelPosition": {
-          "x": 81.944,
-          "y": 22.75
-        }
+        "x": 84.93,
+        "y": 47.14
       }
     ],
-    "revision": "aad441a9b217"
+    "revision": "85daf80e48ec"
   },
   "coffee-machine": {
     "path": "/assets/applications/smart-home/coffee-machine-technical-exploded.webp",
@@ -628,45 +448,29 @@
       {
         "blockId": "power-board",
         "label": "Power Board",
-        "x": 69.364,
-        "y": 69.318,
-        "labelPosition": {
-          "x": 90.972,
-          "y": 55.0
-        }
+        "x": 72.39,
+        "y": 46.1
       },
       {
         "blockId": "connectivity",
         "label": "Connectivity",
-        "x": 63.488,
-        "y": 60.64,
-        "labelPosition": {
-          "x": 82.06,
-          "y": 19.5
-        }
+        "x": 59.38,
+        "y": 38.31
       },
       {
         "blockId": "nfc-module",
         "label": "NFC Module",
-        "x": 53.938,
-        "y": 47.176,
-        "labelPosition": {
-          "x": 49.653,
-          "y": 19.5
-        }
+        "x": 45.57,
+        "y": 41.34
       },
       {
         "blockId": "intelligent-control-board",
         "label": "Intelligent Control Board",
-        "x": 59.94,
-        "y": 61.232,
-        "labelPosition": {
-          "x": 67.13,
-          "y": 80.0
-        }
+        "x": 55.58,
+        "y": 48.7
       }
     ],
-    "revision": "a99a6076b6e1"
+    "revision": "ae080a5229d3"
   },
   "door-lock": {
     "path": "/assets/applications/smart-home/door-lock-technical-exploded.webp",
@@ -677,34 +481,22 @@
       {
         "blockId": "wireless-communication",
         "label": "Wireless Communication",
-        "x": 62.425,
-        "y": 59.476,
-        "labelPosition": {
-          "x": 74.074,
-          "y": 20.0
-        }
+        "x": 45.97,
+        "y": 43.5
       },
       {
         "blockId": "main-control-board",
         "label": "Main Control Board",
-        "x": 50.424,
-        "y": 68.594,
-        "labelPosition": {
-          "x": 9.028,
-          "y": 20.0
-        }
+        "x": 47.77,
+        "y": 56.93
       },
       {
         "blockId": "dc-dc-converter",
         "label": "DC-DC Converter",
-        "x": 60.297,
-        "y": 67.979,
-        "labelPosition": {
-          "x": 90.972,
-          "y": 20.0
-        }
+        "x": 56.38,
+        "y": 49.13
       }
     ],
-    "revision": "dba0392d1cda"
+    "revision": "038051670801"
   }
 }

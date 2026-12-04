@@ -1,0 +1,573 @@
+@use "../tokens" as *;
+
+// One image-on-background shell for both editorial and catalog routes.
+$site-hero-themes:
+  contact, company, quality, sustainability, achievements, global, news, events, radial-news,
+  applications, app-auto, app-communication, app-consumer, app-healthcare, app-industrial,
+  app-smart-home, product-general, product-auto, product-emc, product-magnetic, product-transformer,
+  product-wireless, tools, inquiry;
+
+#app #main-content [data-background-hero] {
+  --site-hero-art: none;
+  --site-hero-mobile-art: var(--site-hero-art);
+  @each $theme in $site-hero-themes {
+    &[data-background-hero="#{$theme}"] {
+      --site-hero-art: url("/assets/site-heroes/#{$theme}-wide.webp");
+      --site-hero-mobile-art: url("/assets/site-heroes/#{$theme}-mobile.webp");
+    }
+  }
+
+  &[data-background-hero="product-auto"] {
+    --site-hero-art: url("/assets/site-heroes/product-auto-molded-inductor-wide.webp");
+    --site-hero-mobile-art: url("/assets/site-heroes/product-auto-molded-inductor-mobile.webp");
+  }
+
+  // Use complete application artwork, not the previously trimmed banner exports.
+  $uncropped-art: (
+    applications: "applications/illustrative/overview-hero-components.webp",
+    app-auto: "applications/illustrative/automotive-hero.webp",
+    app-communication: "applications/illustrative/communication-hero.webp",
+    app-consumer: "applications/illustrative/consumer-hero.webp",
+    app-healthcare: "applications/illustrative/healthcare-hero.webp",
+    app-industrial: "home/industry-industrial.webp",
+    app-smart-home: "applications/illustrative/smart-home-hero.webp"
+  );
+  @each $theme, $asset in $uncropped-art {
+    &[data-background-hero="#{$theme}"] {
+      --uncropped-hero-art: url("/assets/#{$asset}");
+      --site-hero-mobile-art: var(--uncropped-hero-art);
+    }
+  }
+
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  gap: 14px;
+  width: 100%;
+  height: auto;
+  min-height: 396px;
+  margin-bottom: 24px;
+  padding: clamp(28px, 4.1vw, 54px);
+  border: 1px solid var(--line, #d5dce5);
+  background-color: #f7fafc;
+  isolation: isolate;
+  background-image: none;
+  text-align: left;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--product-hero-image, var(--uncropped-hero-art, var(--site-hero-art))) center / contain no-repeat;
+  }
+
+  &[data-background-hero^="app"]::before {
+    inset-inline-start: 49%;
+    mix-blend-mode: multiply;
+  }
+
+  &[data-product-hero]::before {
+    background-position: right center;
+  }
+
+  &[data-background-hero="company"] {
+    --site-hero-art: url("/assets/home/facility-concept.webp");
+  }
+
+  &[data-background-hero="contact"] {
+    --site-hero-art: url("/assets/site-heroes/inquiry-wide.webp");
+    --site-hero-mobile-art: url("/assets/site-heroes/inquiry-mobile.webp");
+  }
+
+
+  > :is(div:not(.site-hero-controls), h1, p, section) {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    width: min(100%, 46%);
+    max-width: 46%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  > .quality-hero-copy {
+    display: block;
+  }
+
+  h1 {
+    color: #152540;
+    text-align: left;
+    font-family: $font-heading;
+    font-size: clamp(26px, 3.3vw, 46px);
+    line-height: 1.1;
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  p {
+    line-height: 1.55;
+    margin-top: 12px;
+    text-align: left;
+  }
+
+  .tag-row, .quality-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quality-hero-tags {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 16px;
+    width: 100%;
+
+    > span:nth-child(n) {
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      height: auto;
+      grid-column: auto;
+      padding: 7px;
+      white-space: normal;
+      background: #f7fafc;
+    }
+
+    strong { font-size: 11px; }
+    small { font-size: 11px; }
+  }
+
+  &[data-hero-variant="compact"] {
+    min-height: 224px;
+    margin-bottom: 24px;
+  }
+
+  &[data-hero-variant="series"] {
+    min-height: 144px;
+    margin-bottom: 20px;
+    padding: 24px;
+    gap: 10px;
+
+    h1, > :is(div:not(.site-hero-controls), h1, p) {
+      width: 70%;
+      max-width: 70%;
+    }
+  }
+
+  &.thanks {
+    width: var(--container-width);
+  }
+
+  .site-hero-controls {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    right: auto;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    margin: 0;
+    translate: -50% 0;
+    transform: none;
+  }
+
+  @media (max-width: 1024px) {
+    min-height: 300px;
+    padding: 32px;
+
+    > :is(div:not(.site-hero-controls), h1, p, section) {
+      width: 50%;
+      max-width: 50%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    display: grid;
+    > :is(div:not(.site-hero-controls), h1, p, section) {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(22px, 6.6vw, 30px);
+    }
+
+    p {
+      font-size: 15px;
+      margin-block: 10px;
+    }
+
+    .tag-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-block: 12px 0;
+    }
+
+    .tag-row > .tag {
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 38px;
+      padding: 5px 7px;
+      white-space: normal;
+    }
+
+    &[data-hero-variant="compact"]:not(.thanks) {
+      align-content: center;
+    }
+
+    &.thanks p { margin-block: 7px; }
+
+    &[data-hero-variant="series"] {
+      min-height: 144px;
+      padding: 20px;
+
+      &::before {
+        inset: 12px;
+        inline-size: auto;
+        block-size: auto;
+        background-position: right center;
+        background-size: contain;
+        opacity: .22;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      h1 { width: 100%; max-width: 100%; }
+    }
+  }
+
+  // Backdrop images meet all four edges. Only fade the edge shared with copy;
+  // don't use an inset photo layer or let contain introduce a letterbox.
+  &:not([data-hero-variant="series"]):not([data-background-hero^="app"]):not([data-background-hero="company"]) {
+    background-color: #f5f7f9;
+
+    @media (min-width: 561px) {
+      &::before {
+        inset: 0;
+        background-size: var(--site-hero-wide-fit, cover);
+        background-position: right center;
+      }
+    }
+
+    @media (min-width: 561px) and (max-width: 719px) {
+      // Keep text legible at intermediate widths without putting a mat around the photo.
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(to right, #f5f7f9 22%, rgba(245, 247, 249, .88) 42%, transparent 63%);
+      }
+    }
+
+
+  }
+
+  // Compact headers are substantially wider than their photos. Fit by height,
+  // keeping all the equipment in view; the right edge still meets the frame and
+  // the source's pale left backdrop blends into the copy area.
+  &[data-hero-variant="compact"]:not(.thanks) {
+    --site-hero-wide-fit: auto 100%;
+    @media (min-width: 561px) {
+      &::before {
+        inset: 0;
+        background-size: auto 100%;
+        background-position: right center;
+        -webkit-mask-image: linear-gradient(to right, transparent 32%, #000 52%);
+        mask-image: linear-gradient(to right, transparent 32%, #000 52%);
+      }
+    }
+
+    @media (min-width: 1025px) {
+      &::before {
+        -webkit-mask-image: linear-gradient(to right, transparent 51%, #000 65%);
+        mask-image: linear-gradient(to right, transparent 51%, #000 65%);
+      }
+    }
+
+
+  }
+
+  // Authentic catalogue artwork may be supplied with an arbitrary aspect ratio.
+  // Keep the component whole, but allow the image layer itself to reach the frame.
+  @media (min-width: 561px) {
+    &[data-product-hero][style*="--product-hero-image"]:not([data-hero-variant="series"])::before {
+      inset-inline: 0;
+      background-size: contain;
+      mask-image: none;
+    }
+  }
+
+  &[data-background-hero="company"]::before {
+    inset: 0 0 0 45%;
+    background-size: cover;
+    background-position: center;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 23%);
+    mask-image: linear-gradient(to right, transparent, #000 23%);
+  }
+
+  // Device drawings remain whole against a continuous background: the drawing
+  // should not be cropped merely to imitate a full-bleed photograph.
+  &[data-background-hero^="app"]::before {
+    inset: 0 0 0 49%;
+    background-size: contain;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  &[data-background-hero="applications"]::before {
+    // Slightly lift the near-white illustration backdrop so its edges blend
+    // with the frame without enlarging or masking the component subjects.
+    filter: brightness(1.04);
+  }
+
+
+}
+
+// Keep the full automotive artwork to the right of the tablet copy.
+@media (min-width: 561px) and (max-width: 1024px) {
+  #app #main-content.product-group-page .hero-panel[data-background-hero="product-auto"]:not([data-hero-variant="series"]) {
+    > div {
+      width: 46%;
+      max-width: 46%;
+    }
+
+    &::before {
+      inset: 0 0 0 48%;
+      background-image: var(--site-hero-mobile-art);
+      background-size: contain;
+      background-position: right center;
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+// Mobile page banners share one copy-and-art frame. Preserve each illustration's
+// composition by sizing the bottom panel from the artwork's native ratio.
+#app #main-content [data-background-hero]:not([data-hero-variant="series"]) {
+  @media (max-width: 560px) {
+    --mobile-banner-ratio: 1.925;
+    --mobile-banner-inline-inset: 20px;
+    &,
+    &[data-product-hero].hero-panel {
+      display: grid;
+      height: auto;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      align-items: start;
+      gap: 12px;
+      padding: 20px var(--mobile-banner-inline-inset) 0;
+      background-image: none;
+    }
+
+    &[data-hero-variant="compact"]:not(.thanks) {
+      align-content: start;
+    }
+
+    > :is(div:not(.site-hero-controls), h1, p, section) {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    &::before {
+      position: relative;
+      inset: auto;
+      order: 1;
+      justify-self: start;
+      inline-size: calc(100% + 2 * var(--mobile-banner-inline-inset));
+      block-size: auto;
+      max-block-size: 246px;
+      margin-inline: calc(-1 * var(--mobile-banner-inline-inset));
+      aspect-ratio: var(--mobile-banner-ratio);
+      background-image: var(--site-hero-mobile-art);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      mix-blend-mode: normal;
+      filter: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 19%);
+      mask-image: linear-gradient(to bottom, transparent, #000 19%);
+    }
+
+    // The original application art keeps the components intact and avoids
+    // reintroducing the obsolete mobile image with a phone.
+    &[data-background-hero="applications"] {
+      --mobile-banner-ratio: 1.5;
+    }
+
+    &[data-background-hero^="app-"] {
+      --mobile-banner-ratio: 1.6923;
+    }
+
+    &[data-background-hero="app-industrial"] {
+      --mobile-banner-ratio: 1.9091;
+    }
+
+    &[data-background-hero="company"] {
+      --mobile-banner-ratio: 1.5;
+    }
+
+    &[data-background-hero="company"]::before {
+      --site-hero-mobile-art: url("/assets/home/facility-concept.webp");
+    }
+
+    &[data-background-hero="quality"]::before {
+      --site-hero-mobile-art: url("/assets/site-heroes/quality-mobile.webp");
+    }
+
+    &[data-background-hero="contact"]::before {
+      --site-hero-mobile-art: url("/assets/site-heroes/inquiry-mobile.webp");
+    }
+
+    &[data-background-hero^="app"]::before {
+      // The lower band fills the frame. Scale the illustration inside it
+      // so that no device or component is clipped on wide phones.
+      box-sizing: border-box;
+      padding: clamp(8px, 2.2vw, 12px) clamp(12px, 3vw, 18px);
+      background-origin: content-box;
+      background-size: contain;
+      background-position: center;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .site-hero-controls {
+      bottom: 8px;
+    }
+  }
+
+}
+
+// A product-series label is a compact heading, not a marketing banner.
+#app #main-content [data-background-hero][data-hero-variant="series"] {
+  @media (max-width: 560px) {
+    min-height: 176px;
+    padding: 16px 18px;
+    gap: 8px;
+
+    h1 {
+      width: 100%;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+
+      span { font-size: 23px; line-height: 1.12; }
+      small { font-size: 15px; line-height: 1.3; margin-top: 5px; }
+    }
+
+    > .tag {
+      white-space: normal;
+      margin: 0;
+      max-width: 100%;
+    }
+
+    &::before {
+      inset: 0;
+      opacity: .18;
+      background-size: cover;
+      background-position: center;
+      -webkit-mask-image: linear-gradient(to right, transparent 12%, #000 88%);
+      mask-image: linear-gradient(to right, transparent 12%, #000 88%);
+    }
+  }
+}
+
+// Banner labels use the first-item brand accent, not an extra outline.
+// Other tag types (catalog tables, news cards and filters) are unaffected.
+#app #main-content [data-background-hero] {
+  :is(.tag-row > .tag, .quality-hero-tags > span),
+  > .tag {
+    border: 0;
+    background-color: var(--color-brand-blue);
+    color: #fff;
+  }
+
+  :is(.tag-row > .tag, .quality-hero-tags > span):first-child,
+  > .tag {
+    background-color: var(--color-brand-green);
+  }
+
+  .quality-hero-tags > span :is(strong, small) { color: inherit; }
+}
+
+#app #main-content [data-background-hero] .quality-hero-tags > span:nth-child(n) {
+  border: 0;
+  background-color: var(--color-brand-blue);
+  color: #fff;
+
+  &:first-child { background-color: var(--color-brand-green); }
+}
+
+// Keep the Specification Search artwork visible on phones, without
+// bringing back the fixed-height banner that delayed the filters.
+@media (max-width: 560px) {
+  #app #main-content #superworld_electronics_tools_spec_search_specification_search .page-header[data-background-hero] {
+    --mobile-banner-inline-inset: 18px;
+    gap: 6px;
+    margin: 0 0 16px;
+    padding-top: 16px;
+
+    &::before {
+      max-block-size: 180px;
+      background-position: center 48%;
+      mask-image: linear-gradient(to bottom, transparent, #000 14%);
+    }
+
+    h1 {
+      font-size: clamp(22px, 6.5vw, 28px);
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+  }
+}
+
+// Keep foreground artwork away from the frame on every Applications route,
+// while preserving the shared hero background edge to edge.
+#app #main-content:is(.application-index-page, .application-detail-page, [data-market-application]) {
+  --application-hero-clearance: clamp(28px, 3vw, 40px);
+
+  [data-background-hero^="app"] {
+    margin-bottom: 0;
+
+    &::before {
+      @media (min-width: 561px) {
+        inset-block: clamp(22px, 2.1vw, 30px);
+        inset-inline: 50% clamp(18px, 2.4vw, 34px);
+        background-size: contain;
+        background-position: right center;
+      }
+    }
+  }
+
+  > .communication-route-section {
+    margin-top: 0;
+    padding-top: var(--application-hero-clearance);
+  }
+
+  &.application-index-page > .anchor-nav {
+    margin-top: var(--application-hero-clearance);
+  }
+}

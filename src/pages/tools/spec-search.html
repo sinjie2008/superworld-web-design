@@ -10,9 +10,13 @@
   >
     <div class="app-shell">
       <div class="content-column">
-        <header class="page-header">
+        <header class="page-header" data-background-hero="tools" data-hero-variant="compact">
           <div>
             <h1>SPECIFICATION SEARCH</h1>
+            <p>
+              Filter the product catalog by category and electrical specifications to find parts for
+              your design.
+            </p>
           </div>
         </header>
 
@@ -84,12 +88,6 @@
                 </svg>
               </span>
             </label>
-            <button class="btn results-search-button" id="table-search-submit" type="button">
-              Search
-            </button>
-            <button class="btn results-inquiry-button" id="inquiry-button" type="button" disabled>
-              Inquiry
-            </button>
             <label class="results-page-size">
               <span>Show</span>
               <select class="form-select" id="page-size" aria-label="Entries per page">
@@ -100,6 +98,12 @@
               </select>
               <span>entries</span>
             </label>
+            <button class="btn results-search-button" id="table-search-submit" type="button">
+              Search
+            </button>
+            <button class="btn results-inquiry-button" id="inquiry-button" type="button" disabled>
+              Inquiry
+            </button>
           </div>
 
           <div class="results-instructions">

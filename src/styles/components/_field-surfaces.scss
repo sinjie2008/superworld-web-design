@@ -1,0 +1,7 @@
+// Labels and icon areas that are part of a compound field share its white fill.
+#app #main-content {
+  :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="range"], [type="color"]), textarea, select),
+  :is(.location-search-field, .news-search, .quality-certificate-search, .market-search, .support-category-trigger) {
+    background-color: #fff;
+  }
+}

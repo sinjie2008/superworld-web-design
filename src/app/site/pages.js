@@ -129,22 +129,33 @@ export function renderNewsYearOptions(state) {
   ).join("");
 }
 
+const NEWS_CARD_ARTWORK = {
+  "johor-bahru-facility-progress": ["/assets/home/facility-concept.webp", "Concept illustration, not a photo of the Johor Bahru facility"],
+  "radial-leaded-inductor-production-overview": ["/assets/home/catalog-radial-wound.webp", "Radial-leaded inductor"],
+  "new-a4k-series-release": ["/assets/a4k-product.webp", "Superworld A4K Series product"],
+  "molded-power-inductor-pha0301s": ["/assets/home/release-pha0301s.webp", "Superworld PHA0301S Series product"],
+};
+
 export function renderNewsResults({ state, items, total, totalPages }) {
   const categoryLabel = (item) => NEWS_CATEGORIES.find((category) => category.id === item.categoryId)?.label || "";
   const content = items.map((item) => {
     const title = escapeHtml(item.title);
+    const artwork = NEWS_CARD_ARTWORK[item.id];
+    const newsImage = (width, height, alt) => artwork
+      ? `<img src="${artwork[0]}" alt="${escapeHtml(artwork[1])}" width="${width}" height="${height}"/>`
+      : placeholderImage(width, height, alt);
     const attributes = `data-news-search-item data-news-id="${escapeHtml(item.id)}" data-news-category="${item.categoryId}" data-news-year="${item.publishedAt.slice(0, 4)}"`;
     if (state.group === "product") {
       const specifications = item.sku
         ? `<div class="news-list-specifications"><h3>${escapeHtml(item.sku)}</h3><p>Dimension Range : ${escapeHtml(item.dimensions)}</p></div>`
         : "";
       const date = item.publishedAt.split("-").reverse().join("/");
-      return `<article class="news-list-item" ${attributes}><div class="ph news-list-image image-cover"><picture><source media="(max-width: 560px)" srcset="https://placehold.co/310x168" width="310" height="168"/>${placeholderImage(248, 134, item.imageAlt || `${item.title}\nNews`)}</picture></div><div class="news-list-copy"><h3>${title}</h3><p>${escapeHtml(item.summary || "")}</p></div><div class="news-list-meta"><span class="tag">${escapeHtml(item.productCategory || categoryLabel(item))}</span>${specifications}<small>${item.categoryId === "eol" ? "End-of-Life" : "Release Date"} : ${date}</small></div>${link(item.href, `<span class="news-list-arrow" aria-hidden="true"></span><span class="sr-only">View ${title}</span>`, "news-list-arrow-link")}</article>`;
+      return `<article class="news-list-item" ${attributes}><div class="ph news-list-image image-cover${artwork ? " news-list-product-image" : ""}"><picture>${artwork ? "" : '<source media="(max-width: 560px)" srcset="https://placehold.co/310x168" width="310" height="168"/>'}${newsImage(248, 134, item.imageAlt || `${item.title}\nNews`)}</picture></div><div class="news-list-copy"><h3>${title}</h3><p>${escapeHtml(item.summary || "")}</p></div><div class="news-list-meta"><span class="tag">${escapeHtml(item.productCategory || categoryLabel(item))}</span>${specifications}<small>${item.categoryId === "eol" ? "End-of-Life" : "Release Date"} : ${date}</small></div>${link(item.href, `<span class="news-list-arrow" aria-hidden="true"></span><span class="sr-only">View ${title}</span>`, "news-list-arrow-link")}</article>`;
     }
     const date = new Intl.DateTimeFormat("en-GB", {
       day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
     }).format(new Date(`${item.publishedAt}T00:00:00Z`));
-    return `<article class="news-card" ${attributes}><div class="ph news-card-visual image-cover">${placeholderImage(300, 220, `${item.title}\nNews`)}<span class="tag">${escapeHtml(categoryLabel(item))}</span></div><div class="news-card-body"><h3>${title}</h3><div class="news-card-footer">${link(item.href, `View More<span class="sr-only">: ${title}</span>`, "link-arrow")}<span>${date}</span></div></div></article>`;
+    return `<article class="news-card${artwork && item.categoryId !== "business" ? " news-card--product-media" : ""}" ${attributes}><div class="ph news-card-visual image-cover">${newsImage(300, 220, `${item.title}\nNews`)}<span class="tag">${escapeHtml(categoryLabel(item))}</span></div><div class="news-card-body"><h3>${title}</h3><div class="news-card-footer">${link(item.href, `View More<span class="sr-only">: ${title}</span>`, "link-arrow")}<span>${date}</span></div></div></article>`;
   }).join("");
   const firstPage = Math.max(1, Math.min(state.page - 2, totalPages - 4));
   const pageButtons = Array.from({ length: Math.min(5, totalPages) }, (_, index) => {
@@ -578,13 +589,15 @@ function supportOfficeCards() {
     })
     .join("");
   return `<section id="superworld_electronics_support_superworld_electronics_locations" class="support-locations" aria-labelledby="support-locations-heading">
-      <h2 id="support-locations-heading">SUPERWORLD ELECTRONICS LOCATIONS</h2>
-      <div id="support-location-slider" class="support-location-grid" data-support-location-grid tabindex="0" aria-label="Superworld Electronics locations slider">
-        ${cards}
-      </div>
-      <div class="support-location-controls">
-        <button type="button" data-support-location-prev aria-controls="support-location-slider" aria-label="Previous location"><span aria-hidden="true">‹</span> Prev</button>
-        <button type="button" data-support-location-next aria-controls="support-location-slider" aria-label="Next location">Next <span aria-hidden="true">›</span></button>
+      <div class="container">
+        <h2 id="support-locations-heading">SUPERWORLD ELECTRONICS LOCATIONS</h2>
+        <div id="support-location-slider" class="support-location-grid" data-support-location-grid tabindex="0" aria-label="Superworld Electronics locations slider">
+          ${cards}
+        </div>
+        <div class="support-location-controls">
+          <button type="button" data-support-location-prev aria-controls="support-location-slider" aria-label="Previous location"><span aria-hidden="true">‹</span> Prev</button>
+          <button type="button" data-support-location-next aria-controls="support-location-slider" aria-label="Next location">Next <span aria-hidden="true">›</span></button>
+        </div>
       </div>
     </section>`;
 }
@@ -659,6 +672,36 @@ export class PageRegistry {
     }
     if (!markup)
       return `<main id="main-content" class="page-main"><section class="section"><div class="container"><h1>Page not found</h1><a data-link class="button " href="/">Return Home</a></div></section></main>`;
+    const productRoute = matchProductRoute(path);
+    if (productRoute && productRoute.type !== "series") {
+      const fallback = {
+        emc: ["product-emc", "EMC Components"],
+        magnetic: ["product-magnetic", "Magnetic Components"],
+        transformer: ["product-transformer", "Transformers"],
+        "wireless-power-transfer": ["product-wireless", "Wireless Power Transfer"],
+      }[productRoute.family];
+      const theme = fallback?.[0] || (productRoute.group === "automotive" ? "product-auto" : "product-general");
+      markup = markup.replace(/(<div class="hero-panel[^"]*")>/, '$1 data-background-hero="' + theme + '">');
+      // Leave actual catalog-backed names in charge after hydration.
+      const initialName = productRoute.type === "group"
+        ? (productRoute.group === "automotive" ? "AUTOMOTIVE COMPONENTS" : "GENERAL COMPONENTS")
+        : fallback?.[1];
+      if (initialName) markup = markup.replace(/<h1>[^<]*<\/h1>/, '<h1>' + initialName + '</h1>');
+      const familyHeroCopy = {
+        magnetic: "Explore inductors and chokes for power conversion, energy storage, and noise control in electronic circuits.",
+        transformer: "Compare transformer series for power conversion, signal coupling, and electrical isolation in your circuit design.",
+        "wireless-power-transfer": "Explore transmitter and receiver coils for inductive power transfer in compatible charging systems and devices.",
+      };
+      const initialCopy = productRoute.type === "family"
+        ? familyHeroCopy[productRoute.family]
+        : productRoute.group === "automotive"
+          ? "Explore automotive EMC, magnetic, and wireless power components for vehicle power, control, and connectivity systems."
+          : null;
+      if (initialCopy) {
+        markup = markup.replace(/(<h1>[^<]*<\/h1>\s*)<p>[\s\S]*?<\/p>/,
+          "$1<p>" + initialCopy + "</p>");
+      }
+    }
     Object.entries(slots).forEach(([name, value]) => {
       markup = replaceSlot(markup, name, value);
     });

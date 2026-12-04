@@ -196,7 +196,7 @@
       border: 0;
       border-right: 1px solid var(--line);
       padding: 8px 20px;
-      background: #fff;
+      background-color: transparent;
     }
 
     .anchor-nav-track a.is-active,
@@ -368,5 +368,27 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 28px;
+  }
+}
+
+// Push the sticky bar's background to both viewport edges while keeping the
+// links centered and preserving the swipe track on smaller screens.
+#app #main-content > .anchor-nav {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+#app #main-content:has(.container .anchor-nav) {
+  container-type: inline-size;
+
+  .container .anchor-nav {
+    width: 100cqw;
+    max-width: none;
+    margin-inline: calc((100% - 100cqw) / 2);
+  }
+}
+#app #main-content .anchor-nav:has(> .anchor-nav-track) {
+  @media (max-width: 1024px) {
+    padding-inline: max(8px, calc((100% - var(--container-width)) / 2));
   }
 }

@@ -342,7 +342,7 @@
 
     .component-image-placeholder {
       overflow: hidden;
-      padding: 3px;
+      padding: var(--application-photo-inset, 3px);
       color: var(--muted);
       font-size: 11px;
       text-align: center;

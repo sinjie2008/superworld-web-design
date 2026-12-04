@@ -10,7 +10,7 @@ const valueAfter = (flag, fallback) => {
 
 const host = valueAfter("--host", "127.0.0.1");
 const port = Number(valueAfter("--port", "4173"));
-const productApiBase = "http://localhost/Foundational-Electronics-Core-Systems/api/";
+const productApiBase = process.env.FECS_PUBLIC_API_BASE ?? "http://localhost/Foundational-Electronics-Core-Systems/api/";
 const productRoot = new URL("../", productApiBase);
 const publicStorageRoutes = [
   {

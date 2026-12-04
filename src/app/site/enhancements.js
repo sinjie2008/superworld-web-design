@@ -1,3 +1,5 @@
+import { regionalMapCountryPaths } from "./regional-map-geography.js";
+
 const escapeHtml = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -12,8 +14,6 @@ const escapeHtml = (value) =>
   );
 const placeholderImage = (imageName, width, height, altText = imageName) =>
   `<img src="https://placehold.co/${width}x${height}" alt="${escapeHtml(altText)}" width="${width}" height="${height}"/>`;
-const heroBrandImage = (altText) =>
-  `<picture><source media="(max-width: 1024px)" srcset="/assets/brand-responsive.png"/><img src="https://placehold.co/560x320" srcset="https://placehold.co/280x160 280w, https://placehold.co/560x320 560w, https://placehold.co/840x480 840w, https://placehold.co/1120x640 1120w" sizes="(max-width: 820px) calc(100vw - 72px), 470px" alt="${escapeHtml(altText)}" width="560" height="320"/></picture>`;
 const ph = (className, imageName, width, height, label = imageName) =>
   `<div class="ph${className ? ` ${className}` : ""}">${placeholderImage(imageName, width, height, label)}</div>`;
 
@@ -293,17 +293,61 @@ const REGIONAL_MAP_POINTS = [
   ["Israel", 57, 48],
 ];
 
-const HERO_BRAND_SLIDES = [
-  "Company feature image 1",
-  "Company feature image 2",
-  "Company feature image 3",
+const BRAND_REGIONAL_MAP_POINTS = [
+  ["Singapore (HQ)", 76.938, 54.126, "SGP"],
+  ["USA", 26.626, 27.279, "USA"],
+  ["UK", 49.686, 19.062, "GBR"],
+  ["France", 50.528, 22.506, "FRA"],
+  ["Italy", 52.823, 24.85, "ITA"],
+  ["North China", 76.789, 26.696, "CHN"],
+  ["South China", 78.269, 38.161, "CHN"],
+  ["Taiwan", 80.117, 37.734, "TWN"],
+  ["Malaysia", 76.373, 52.8, "MYS"],
+  ["Israel", 58.392, 32.354, "ISR"],
 ];
 
+const COMPANY_HERO_THEMES = ["company", "quality", "sustainability"];
 
-const cardMarkup = ([title, copy, href]) => {
+
+const homeArtwork = "/assets/home/";
+const coreProductArtwork = {
+  general: ["emc", "magnetic", "transformers", "wireless", "general"],
+  automotive: ["auto-emc", "auto-magnetic", "auto-beads", "auto-transformers", "wireless"],
+};
+const companyProductArtwork = {
+  general: [
+    "/assets/a4k-product.webp",
+    homeArtwork + "release-pha0301s.webp",
+    homeArtwork + "release-efdb5hsf.webp",
+    homeArtwork + "catalog-wireless-tx.webp",
+    homeArtwork + "release-pia0603s.webp",
+  ],
+  automotive: coreProductArtwork.automotive.map((name) => homeArtwork + "family-" + name + ".webp"),
+};
+const industryArtwork = ["automotive", "communication", "consumer", "healthcare", "industrial", "smart-home"];
+const industryAlt = [
+  "Passenger vehicle and an electronic control module",
+  "Network server rack and router",
+  "Portable speaker and wireless earbuds",
+  "Blood pressure monitor, cuff and digital thermometer",
+  "Industrial robotic arm and automation controller",
+  "Thermostat, smart door lock and home sensor"
+];
+
+const homeImage = (path, alt, width, height) =>
+  '<img src="' + path + '" alt="' + escapeHtml(alt) + '" width="' + width
+  + '" height="' + height + '" loading="lazy" decoding="async">';
+
+const cardMarkup = ([title, copy, href], artwork, companyAsset = false) => {
   return (
     '<article class="media-card slide">' +
-    ph("soft image-cover", title + " Image", 320, 220, title + "\nImage") +
+    (artwork && companyAsset
+      ? '<div class="ph company-product-visual image-cover">' +
+        homeImage(artwork, "Representative " + title, 480, 330) + '</div>'
+      : artwork
+      ? '<div class="ph soft image-cover">' +
+        homeImage(homeArtwork + "family-" + artwork + ".webp", "Representative illustration of " + title, 480, 330) + '</div>'
+      : ph("soft image-cover", title + " Image", 320, 220, title + "\nImage")) +
     '<div class="media-card-body"><h3>' +
     title +
     "</h3><p>" +
@@ -322,7 +366,9 @@ const selectProductSet = (type, carouselId) => {
   if (!root || !items) return;
   const track = root.querySelector(".carousel-track");
   if (track) {
-    track.innerHTML = items.map((item) => cardMarkup(item)).join("");
+    track.innerHTML = items
+      .map((item, index) => cardMarkup(item, coreProductArtwork[type][index]))
+      .join("");
     track.style.transform = "translateX(0px)";
   }
   root
@@ -335,27 +381,6 @@ const selectProductSet = (type, carouselId) => {
     });
 };
 
-const prepareReleaseCards = () => {
-  const root = document.querySelector('[data-carousel="home-releases"]');
-  if (!root || root.dataset.releaseCardsEnhanced === "true") return;
-  const track = root.querySelector(".carousel-track");
-  if (!track) return;
-  root.dataset.releaseCardsEnhanced = "true";
-  track.innerHTML = Array.from(
-    { length: 6 },
-    () =>
-      '<a class="release-product-card slide" href="/products/general/emc/a4k" data-link aria-label="View A4K Series Chip Array Ferrite Bead"><div class="ph image-cover" aria-hidden="true">' +
-      placeholderImage(
-        "A4K Series Product",
-        250,
-        194,
-        "A4K Series\nProduct",
-      ) +
-      '</div><div class="release-product-copy"><div><h3>A4K Series</h3><p>Chip Array Ferrite Bead</p></div><span class="release-product-arrow" aria-hidden="true"></span></div></a>',
-  ).join("");
-  track.style.transform = "translateX(0px)";
-};
-
 const prepareCertificationCards = () => {
   const root = document.querySelector('[data-carousel="home-certs"]');
   if (!root || root.dataset.certificationCardsEnhanced === "true") return;
@@ -366,12 +391,7 @@ const prepareCertificationCards = () => {
     { length: 6 },
     () =>
       '<article class="certification-card slide"><div class="certification-visual"><div class="ph image-cover">' +
-      placeholderImage(
-        "IATF 16949 Certification",
-        300,
-        220,
-        "IATF 16949\nCertification",
-      ) +
+      homeImage(homeArtwork + "quality-illustration.webp", "Illustration of quality management", 480, 330) +
       '<span class="certification-tag">Certification</span></div></div><div class="certification-content"><h3>IATF 16949</h3><p>Quality management certification.</p><div class="certification-footer"><a class="certification-download" href="/company/quality" data-link>View More<span class="sr-only">: IATF 16949 certificate details</span></a><span>17 December 2025</span></div></div></article>',
   ).join("");
   track.style.transform = "translateX(0px)";
@@ -467,12 +487,7 @@ const prepareNewsCards = () => {
     { length: 6 },
     () =>
       '<article class="media-card home-news-card slide"><div class="ph home-news-visual image-cover">' +
-      placeholderImage(
-        "Johor Bahru Facility News",
-        300,
-        220,
-        "Johor Bahru Facility\nNews",
-      ) +
+      homeImage(homeArtwork + "facility-concept.webp", "Concept illustration, not a photo of the Johor Bahru facility", 600, 400) +
       '<span class="home-news-tag">Business Updates</span></div><div class="home-news-content"><h3>Our Johor Bahru facility is progressing</h3><div class="home-news-footer"><a class="home-news-more" href="/news/radial-leaded-inductor" data-link>View More<span class="sr-only">: Our Johor Bahru facility is progressing</span></a><span>17 December 2025</span></div></div></article>',
   ).join("");
   track.style.transform = "translateX(0px)";
@@ -612,7 +627,6 @@ const prepareStaticEnhancements = () => {
   const releaseCarousel = document.querySelector(
     '[data-carousel="home-releases"]',
   );
-  prepareReleaseCards();
   prepareCertificationCards();
   prepareNewsCards();
   const releaseLink = releaseCarousel
@@ -757,7 +771,7 @@ class ProductCarouselController {
       this.productType = nextType;
       this.activeIndex = 0;
       track.innerHTML = PRODUCT_SETS[this.productType]
-        .map((item) => cardMarkup(item))
+        .map((item, index) => cardMarkup(item, companyProductArtwork[this.productType][index], true))
         .join("");
       tabs.forEach((tab) => {
         const active = tab.dataset.companyProductTab === this.productType;
@@ -1306,14 +1320,9 @@ class IndustrySelectorController {
     layout.innerHTML =
       '<div class="industry-slider" aria-live="polite"><div class="industry-slides">' +
       INDUSTRY_SELECTOR_DATA.map(
-        (item) =>
+        (item, index) =>
           '<div class="industry-slide"><div class="ph industry-image-ph image-cover">' +
-          placeholderImage(
-            item[0] + " Industry",
-            560,
-            292,
-            item[0] + "\nIndustry",
-          ) +
+          homeImage(homeArtwork + "industry-" + industryArtwork[index] + "-studio.webp", industryAlt[index], 718, 356) +
           "</div></div>",
       ).join("") +
       '</div></div><div class="industry-list">' +
@@ -1347,8 +1356,9 @@ class IndustrySelectorController {
     };
     const restart = () => {
       clearInterval(this.timer);
-      if (!this.mounted) return;
+      if (!this.mounted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       this.timer = setInterval(() => {
+        if (layout.matches(":hover, :focus-within") || document.hidden) return;
         this.activeIndex = (this.activeIndex + 1) % INDUSTRY_SELECTOR_DATA.length;
         render();
       }, 4500);
@@ -1370,11 +1380,49 @@ class IndustrySelectorController {
   }
 }
 
+
+const regionalMapMarkup = (company = false) => {
+  const attribute = company ? "data-company-region-pin" : "data-region-pin";
+  const alt = company
+    ? "World map showing Superworld Electronics global presence"
+    : "World map showing Superworld Electronics regional support locations";
+  return '<div class="regional-map-stage">' +
+    homeImage(homeArtwork + "regional-support-world.webp", alt, 1240, 530) +
+    '<svg class="regional-map-country-layer" viewBox="0 27.8 1240 530" aria-hidden="true" focusable="false">' +
+      Object.entries(regionalMapCountryPaths).map(([code, path]) =>
+        `<path data-map-country="${code}" fill-rule="evenodd" d="${path}"></path>`,
+      ).join("") +
+    '</svg>' +
+    BRAND_REGIONAL_MAP_POINTS.map(([name, x, y], index) => {
+      const hq = name === "Singapore (HQ)";
+      const label = escapeHtml(name);
+      return `<button class="regional-map-pin${hq ? " regional-map-pin--hq" : ""}" type="button"
+        style="--x:${x}%;--y:${y}%" ${attribute}="${index}" title="${label}"
+        aria-label="Highlight ${label} on the map" aria-pressed="false">
+        <svg class="regional-map-pin-shape" viewBox="0 0 28 37" aria-hidden="true">
+          <path d="M14 35C10 30 2 21 2 14a12 12 0 0 1 24 0c0 7-8 16-12 21Z"/>
+          <circle cx="14" cy="14" r="${hq ? 8.7 : 4.5}"/>
+        </svg>
+        ${hq ? '<img class="regional-map-pin-logo" src="/assets/home/regional-hq-mark.webp" alt="" width="160" height="168">' : ""}
+      </button>`;
+    }).join("") +
+    '</div><div class="regional-map-selection sr-only"><span>Selected location</span><strong aria-live="polite" aria-atomic="true"></strong></div>';
+};
+
+const showRegionalMapCountry = (layer, index) => {
+  const code = BRAND_REGIONAL_MAP_POINTS[index][3];
+  if (layer.getAttribute("data-country") === code) return;
+  layer.setAttribute("data-country", code);
+  layer.querySelectorAll("[data-map-country]").forEach((country) =>
+    country.classList.toggle("is-active", country.getAttribute("data-map-country") === code),
+  );
+};
+
 class RegionalMapController {
   constructor() {
     this.mounted = false;
     this.cleanup = null;
-    this.activeIndex = 0;
+    this.activeIndex = -1;
     this.timer = 0;
     this.stageVisible = false;
     this.observer = null;
@@ -1396,11 +1444,7 @@ class RegionalMapController {
   }
 
   prepareRegionalMap() {
-    const heading = [...document.querySelectorAll("h2")].find(
-      (item) =>
-        item.textContent.trim() === "REGIONAL SUPPORT FOR GLOBAL CUSTOMERS",
-    );
-    const section = heading?.closest("section");
+    const section = document.querySelector("#main-content .regional-support");
     const placeholder = section?.querySelector(".ph.map");
     const regions = section?.querySelector(".regions");
     if (!section || !regions) {
@@ -1412,38 +1456,30 @@ class RegionalMapController {
     if (!placeholder) return;
 
     const cards = [...regions.querySelectorAll(".region")];
-    if (cards.length !== REGIONAL_MAP_POINTS.length) return;
+    const points = BRAND_REGIONAL_MAP_POINTS;
+    if (cards.length !== points.length) return;
     if (this.cleanup) this.cleanup();
     regions.dataset.regionMapEnhanced = "true";
 
     const map = document.createElement("div");
     map.className = "regional-map";
     map.setAttribute("aria-label", "Interactive regional support world map");
-    map.innerHTML =
-      '<div class="regional-map-stage"><img src="/assets/world-map.webp" alt="World map showing Superworld Electronics regional support locations" width="800" height="400">' +
-      REGIONAL_MAP_POINTS.map(
-        (point, index) =>
-          '<button class="regional-map-pin" type="button" style="--x:' +
-          point[1] +
-          "%;--y:" +
-          point[2] +
-          '%" data-region-pin="' +
-          index +
-          '" aria-label="Highlight ' +
-          point[0] +
-          ' regional support" aria-pressed="false"></button>',
-      ).join("") +
-      "</div>";
+    map.innerHTML = regionalMapMarkup();
     placeholder.replaceWith(map);
 
     const stage = map.querySelector(".regional-map-stage");
     const pins = [...map.querySelectorAll("[data-region-pin]")];
-    this.activeIndex = 0;
+    const selected = map.querySelector(".regional-map-selection strong");
+    const countryLayer = map.querySelector(".regional-map-country-layer");
+    let manualSelection = false;
+    this.activeIndex = -1;
     this.timer = 0;
     this.stageVisible = false;
     const activate = (index) => {
       if (!this.mounted || !map.isConnected) return;
       this.activeIndex = index;
+      showRegionalMapCountry(countryLayer, index);
+      selected.textContent = points[index][0];
       pins.forEach((pin, pinIndex) => {
         const active = pinIndex === index;
         pin.classList.toggle("is-active", active);
@@ -1462,6 +1498,7 @@ class RegionalMapController {
       if (
         !this.mounted ||
         !this.stageVisible ||
+        manualSelection ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.hidden
       )
@@ -1474,6 +1511,7 @@ class RegionalMapController {
 
     pins.forEach((pin) =>
       pin.addEventListener("click", () => {
+        manualSelection = true;
         activate(Number(pin.dataset.regionPin));
         startAutoPlay();
       }),
@@ -1481,17 +1519,20 @@ class RegionalMapController {
     cards.forEach((card, index) => {
       card.tabIndex = 0;
       card.setAttribute("role", "button");
+      card.setAttribute("aria-pressed", "false");
       card.setAttribute(
         "aria-label",
-        "Highlight " + REGIONAL_MAP_POINTS[index][0] + " on the map",
+        "Highlight " + points[index][0] + " on the map",
       );
       card.addEventListener("click", () => {
+        manualSelection = true;
         activate(index);
         startAutoPlay();
       });
       card.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
+          manualSelection = true;
           activate(index);
           startAutoPlay();
         }
@@ -1514,7 +1555,6 @@ class RegionalMapController {
       this.observer.disconnect();
       document.removeEventListener("visibilitychange", visibilityHandler);
     };
-    activate(0);
   }
 }
 
@@ -1522,7 +1562,7 @@ class CompanyGlobalMapController {
   constructor() {
     this.mounted = false;
     this.cleanup = null;
-    this.activeIndex = 0;
+    this.activeIndex = -1;
     this.timer = 0;
   }
 
@@ -1560,29 +1600,21 @@ class CompanyGlobalMapController {
     const map = document.createElement("div");
     map.className = "regional-map company-regional-map";
     map.setAttribute("aria-label", "Interactive global presence world map");
-    map.innerHTML =
-      '<div class="regional-map-stage"><img src="/assets/world-map.webp" alt="World map showing Superworld Electronics global presence" width="800" height="400">' +
-      REGIONAL_MAP_POINTS.map(
-        (point, index) =>
-          '<button class="regional-map-pin" type="button" style="--x:' +
-          point[1] +
-          "%;--y:" +
-          point[2] +
-          '%" data-company-region-pin="' +
-          index +
-          '" aria-label="Highlight ' +
-          point[0] +
-          ' global presence" aria-pressed="false"></button>',
-      ).join("") +
-      "</div>";
+    map.innerHTML = regionalMapMarkup(true);
     placeholder.replaceWith(map);
 
     const pins = [...map.querySelectorAll("[data-company-region-pin]")];
-    this.activeIndex = 0;
+    const selected = map.querySelector(".regional-map-selection strong");
+    const countryLayer = map.querySelector(".regional-map-country-layer");
+    let manualSelection = false;
+    let stageVisible = false;
+    this.activeIndex = -1;
     this.timer = 0;
     const activate = (index) => {
       if (!this.mounted || !map.isConnected) return;
       this.activeIndex = index;
+      showRegionalMapCountry(countryLayer, index);
+      selected.textContent = BRAND_REGIONAL_MAP_POINTS[index][0];
       pins.forEach((pin, pinIndex) => {
         const active = pinIndex === index;
         pin.classList.toggle("is-active", active);
@@ -1593,6 +1625,8 @@ class CompanyGlobalMapController {
       window.clearInterval(this.timer);
       if (
         !this.mounted ||
+        !stageVisible ||
+        manualSelection ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.hidden
       )
@@ -1604,18 +1638,26 @@ class CompanyGlobalMapController {
     };
     pins.forEach((pin) =>
       pin.addEventListener("click", () => {
+        manualSelection = true;
         activate(Number(pin.dataset.companyRegionPin));
         startAutoPlay();
       }),
     );
     const visibilityHandler = () => startAutoPlay();
     document.addEventListener("visibilitychange", visibilityHandler);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        stageVisible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+        startAutoPlay();
+      },
+      { threshold: [0, 0.2] },
+    );
+    observer.observe(map.querySelector(".regional-map-stage"));
     this.cleanup = () => {
       window.clearInterval(this.timer);
+      observer.disconnect();
       document.removeEventListener("visibilitychange", visibilityHandler);
     };
-    activate(0);
-    startAutoPlay();
   }
 }
 
@@ -1648,55 +1690,26 @@ class HeroSliderController {
       this.cleanup = null;
       return;
     }
-    const brand = document.querySelector(".hero-panel .hero-brand");
-    if (!brand) {
-      if (this.cleanup) this.cleanup();
-      this.cleanup = null;
-      return;
-    }
-    if (brand.dataset.heroSliderEnhanced === "true") return;
+    const hero = document.querySelector(".company-page [data-background-hero]");
+    if (!hero || hero.dataset.heroSliderEnhanced === "true") return;
     if (this.cleanup) this.cleanup();
-    brand.dataset.heroSliderEnhanced = "true";
-    brand.setAttribute("aria-label", "Company feature image slider");
-    brand.innerHTML =
-      '<div class="hero-brand-slides">' +
-      HERO_BRAND_SLIDES.map(
-        (slide, index) =>
-          '<div class="hero-brand-slide' +
-          (index === 0 ? " is-active" : "") +
-          '" aria-hidden="' +
-          (index === 0 ? "false" : "true") +
-          '">' +
-          heroBrandImage(slide) +
-          "</div>",
-      ).join("") +
-      '</div><div class="hero-brand-dots" role="group" aria-label="Choose company feature image">' +
-      HERO_BRAND_SLIDES.map(
-        (slide, index) =>
-          '<button class="hero-brand-dot' +
-          (index === 0 ? " is-active" : "") +
-          '" type="button" data-hero-brand-dot="' +
-          index +
-          '" aria-label="Show slide ' +
-          (index + 1) +
-          '" aria-pressed="' +
-          (index === 0 ? "true" : "false") +
-          '"></button>',
-      ).join("") +
-      "</div>";
-
-    const slides = [...brand.querySelectorAll(".hero-brand-slide")];
-    const dots = [...brand.querySelectorAll("[data-hero-brand-dot]")];
+    hero.dataset.heroSliderEnhanced = "true";
+    const controls = document.createElement("div");
+    controls.className = "site-hero-controls hero-brand-dots";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Choose company feature image");
+    controls.innerHTML = COMPANY_HERO_THEMES.map((theme, index) =>
+      '<button class="hero-brand-dot" type="button" data-hero-brand-dot="' +
+      index + '" aria-label="Show company feature ' + theme + '" aria-pressed="false"></button>',
+    ).join("");
+    hero.append(controls);
+    const dots = [...controls.querySelectorAll("[data-hero-brand-dot]")];
     this.activeIndex = 0;
     this.timer = 0;
     const activate = (index) => {
-      if (!this.mounted || !brand.isConnected) return;
-      this.activeIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const active = slideIndex === this.activeIndex;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", String(!active));
-      });
+      if (!this.mounted || !hero.isConnected) return;
+      this.activeIndex = (index + COMPANY_HERO_THEMES.length) % COMPANY_HERO_THEMES.length;
+      hero.dataset.backgroundHero = COMPANY_HERO_THEMES[this.activeIndex];
       dots.forEach((dot, dotIndex) => {
         const active = dotIndex === this.activeIndex;
         dot.classList.toggle("is-active", active);
@@ -1721,6 +1734,7 @@ class HeroSliderController {
     );
     const visibilityHandler = () => startAutoPlay();
     document.addEventListener("visibilitychange", visibilityHandler);
+    activate(0);
     startAutoPlay();
     this.cleanup = () => {
       window.clearInterval(this.timer);

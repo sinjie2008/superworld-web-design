@@ -57,7 +57,7 @@ const mode = parseMode(process.argv.slice(2));
 const isDevelopment = mode === "dev";
 
 function run(script, args = []) {
-  const result = spawnSync(process.execPath, [script, ...args], {
+  const result = script === esbuildCli ? spawnSync(script, args, { stdio: "inherit", cwd: projectRoot }) : spawnSync(process.execPath, [script, ...args], {
     stdio: "inherit",
     cwd: projectRoot,
   });
@@ -78,8 +78,8 @@ function documentVersionPlugin() {
           async ({ path }) => {
             let contents = readFileSync(path, "utf8");
             const productionVersions = [
-              ["/styles.css", "201"],
-              ["/app.js", "179"],
+              ["/styles.css", "245"],
+              ["/app.js", "199"],
             ];
 
             for (const [assetPath, version] of productionVersions) {

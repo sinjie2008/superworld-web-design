@@ -790,6 +790,10 @@
     border-color: #1d1d1d
   }
 
+  #main-content.quality-page .quality-certificate-pagination button:not(.is-active):not(:hover) {
+    background-color: transparent
+  }
+
   #main-content.quality-page .quality-certificate-pagination button.is-active,
   #main-content.quality-page .quality-certificate-pagination button.is-active:hover,
   #main-content.quality-page .quality-certificate-pagination button.is-active:focus-visible {
@@ -1122,6 +1126,7 @@
     flex: 1 1 auto;
     min-width: 0;
     border: 0;
+    background-color: transparent;
 
     @media (max-width: 560px) {
       height: 54px;
@@ -1139,7 +1144,7 @@
     padding: 0;
     border: 0;
     border-left: 1px solid var(--line);
-    background: #fff;
+    background-color: transparent;
     color: inherit;
 
     @media (max-width: 560px) {

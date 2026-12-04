@@ -15,6 +15,7 @@ export class MarketApplicationController {
     this.catalog = new MarketCatalog();
     this.listeners = null;
     this.root = null;
+    this.legacyDefaultPhotos = new WeakMap();
   }
 
   initialize() {
@@ -117,7 +118,7 @@ export class MarketApplicationController {
           if (!chip.isConnected) return;
           const selection = byPath.get(path);
           if (selection) chip.textContent = selection.series;
-          if (chip === row.querySelector("[data-series-path]")) return this.catalog.read(path);
+          if (selection && chip === row.querySelector("[data-series-path]")) return this.catalog.read(path);
         }).then((series) => {
           if (series && chip.isConnected && row.querySelector(".series-detail").hidden) this.setImage(row, series);
         }).catch(() => {});
@@ -135,6 +136,46 @@ export class MarketApplicationController {
         [...labels].flatMap((name) => families[name]?.length ? families[name] : [null]),
       ));
     }
+    const rows = root.querySelectorAll(".mapping-row");
+    const load = async (row) => {
+      const chips = [...row.querySelectorAll(".series-chip")];
+      try {
+        const { families } = await this.catalog.selections();
+        for (const chip of chips) {
+          const candidates = families[chip.textContent.trim()]?.slice(0, 3) ?? [];
+          const series = await this.firstCatalogPhoto(candidates);
+          if (!row.isConnected) return null;
+          if (series) return series;
+        }
+      } catch {
+        // The page stays usable without a configured catalog.
+      }
+      return null;
+    };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        this.legacyDefaultPhotos.set(entry.target, load(entry.target));
+        this.restoreLegacyPhoto(entry.target);
+      }
+    }, { rootMargin: "120px" });
+    rows.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }
+
+  restoreLegacyPhoto(row) {
+    void this.legacyDefaultPhotos.get(row)?.then((series) => {
+      if (row.isConnected && row.querySelector(".series-detail").hidden) this.setImage(row, series);
+    });
+  }
+
+  async firstCatalogPhoto(candidates) {
+    for (const { path } of candidates) {
+      const series = await this.catalog.read(path).catch(() => null);
+      if (series?.image) return series;
+    }
+    return null;
   }
 
   async prepareBundle(bundle, selections) {
@@ -159,6 +200,7 @@ export class MarketApplicationController {
     const isCurrent = () => detail.isConnected && !detail.hidden && detail.activeChip === chip;
     const family = chip.textContent.trim();
     if (family === customCoilsFamily) {
+      this.setImage(row, null);
       const dimensions = this.renderDimensions(detail, searchLink("Technical Support", technicalSupport));
       dimensions.textContent = "Catalog dimensions unavailable";
       return;
@@ -166,7 +208,11 @@ export class MarketApplicationController {
     const dimensions = this.renderDimensions(detail);
     try {
       const { families } = await this.catalog.selections();
-      if (isCurrent()) this.loadDimensions(detail, families[family] ?? [], isCurrent);
+      if (!isCurrent()) return;
+      const candidates = families[family] ?? [];
+      this.loadDimensions(detail, candidates, isCurrent);
+      const photo = await this.firstCatalogPhoto(candidates.slice(0, 3));
+      if (isCurrent()) this.setImage(row, photo);
     } catch {
       if (isCurrent()) dimensions.textContent = "Catalog dimensions unavailable";
     }
@@ -206,32 +252,46 @@ export class MarketApplicationController {
 
   setImage(row, series) {
     const container = row.querySelector("[data-market-series-image]");
-    if (container.dataset.image === (series.image ?? "")) return;
-    const label = document.createElement("span");
-    label.textContent = "Product image unavailable";
-    container.dataset.image = series.image ?? "";
-    if (!series.image) {
-      container.replaceChildren(label);
+    if (!container) return;
+    const source = typeof series?.image === "string"
+      && series.image.startsWith("/api/media/public.php?") ? series.image : "";
+    if (container.dataset.image === source) return;
+    const fallback = () => {
+      container.dataset.image = "";
+      container.classList.remove("has-catalog-photo");
+      container.textContent = "Product image unavailable";
+    };
+    if (!source) {
+      fallback();
       return;
     }
     const image = document.createElement("img");
-    image.alt = series.name;
+    image.alt = series.name ? series.name + " product photo" : "Catalog product photo";
     image.loading = "lazy";
     image.addEventListener(
       "error",
       () => {
-        if (container.firstElementChild === image) container.replaceChildren(label);
+        if (container.firstElementChild === image) fallback();
       },
       { once: true },
     );
-    image.src = series.image;
+    container.dataset.image = source;
+    container.classList.add("has-catalog-photo");
+    image.src = source;
     container.replaceChildren(image);
   }
 
   restoreSeries(row) {
     const pinned = row.querySelector("[data-series-path].is-selected");
     if (pinned) void this.showSeries(pinned);
-    else this.hideSeries(row);
+    else {
+      this.hideSeries(row);
+      const chip = row.querySelector("[data-series-path]");
+      if (!chip) return;
+      void this.catalog.read(chip.dataset.seriesPath).catch(() => null).then((series) => {
+        if (row.isConnected && row.querySelector(".series-detail").hidden) this.setImage(row, series);
+      });
+    }
   }
 
   hideSeries(row) {
@@ -266,7 +326,7 @@ export class MarketApplicationController {
         this.catalog.read(path).catch(() => null),
       ]);
       if (!isCurrent()) return;
-      if (series) this.setImage(row, series);
+      this.setImage(row, series);
       const selection = byPath.get(path);
       this.loadDimensions(detail, selection ? [selection] : [], isCurrent, series);
     } catch {

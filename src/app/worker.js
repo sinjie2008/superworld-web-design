@@ -31,8 +31,439 @@ import homeHeroMobileImageDataUrl from "../../public/assets/home-hero-mobile-v2.
 import { MarketCatalogApi, marketCatalogPrefix } from "./site/market-catalog-api.js";
 import { marketIllustrations } from "./site/market-data.js";
 
+import applicationArtwork0 from "../../public/assets/applications/illustrative/acdc.webp";
+import applicationArtwork1 from "../../public/assets/applications/illustrative/adas.webp";
+import applicationArtwork2 from "../../public/assets/applications/illustrative/application-breadth-single.webp";
+import applicationArtwork3 from "../../public/assets/applications/illustrative/automotive-hero.webp";
+import applicationArtwork4 from "../../public/assets/applications/illustrative/automotive-market.webp";
+import applicationArtwork5 from "../../public/assets/applications/illustrative/communication-hero.webp";
+import applicationArtwork6 from "../../public/assets/applications/illustrative/communication-market.webp";
+import applicationArtwork7 from "../../public/assets/applications/illustrative/connectivity.webp";
+import applicationArtwork8 from "../../public/assets/applications/illustrative/consumer-hero.webp";
+import applicationArtwork9 from "../../public/assets/applications/illustrative/control-board.webp";
+import applicationArtwork10 from "../../public/assets/applications/illustrative/dcdc.webp";
+import applicationArtwork11 from "../../public/assets/applications/illustrative/emc.webp";
+import applicationArtwork12 from "../../public/assets/applications/illustrative/end-device.webp";
+import applicationArtwork13 from "../../public/assets/applications/illustrative/ethernet.webp";
+import applicationArtwork14 from "../../public/assets/applications/illustrative/general-components.webp";
+import applicationArtwork15 from "../../public/assets/applications/illustrative/headlamp.webp";
+import applicationArtwork16 from "../../public/assets/applications/illustrative/healthcare-hero.webp";
+import applicationArtwork17 from "../../public/assets/applications/illustrative/infotainment.webp";
+import applicationArtwork18 from "../../public/assets/applications/illustrative/input-interface.webp";
+import applicationArtwork19 from "../../public/assets/applications/illustrative/integrated-manufacturing-single.webp";
+import applicationArtwork20 from "../../public/assets/applications/illustrative/interface.webp";
+import applicationArtwork21 from "../../public/assets/applications/illustrative/keyless-entry.webp";
+import applicationArtwork22 from "../../public/assets/applications/illustrative/magnetic.webp";
+import applicationArtwork23 from "../../public/assets/applications/illustrative/overview-hero-components.webp";
+import applicationArtwork24 from "../../public/assets/applications/illustrative/power-conversion.webp";
+import applicationArtwork25 from "../../public/assets/applications/illustrative/processor.webp";
+import applicationArtwork26 from "../../public/assets/applications/illustrative/project-support-single.webp";
+import applicationArtwork27 from "../../public/assets/applications/illustrative/quality-reliability-single.webp";
+import applicationArtwork28 from "../../public/assets/applications/illustrative/rf.webp";
+import applicationArtwork29 from "../../public/assets/applications/illustrative/router-map.webp";
+import applicationArtwork30 from "../../public/assets/applications/illustrative/sensing-camera.webp";
+import applicationArtwork31 from "../../public/assets/applications/illustrative/set-top-box-map.webp";
+import applicationArtwork32 from "../../public/assets/applications/illustrative/smart-home-hero.webp";
+import applicationArtwork33 from "../../public/assets/applications/illustrative/ssd.webp";
+import applicationArtwork34 from "../../public/assets/applications/illustrative/tcu.webp";
+import applicationArtwork35 from "../../public/assets/applications/illustrative/tpms.webp";
+import applicationArtwork36 from "../../public/assets/applications/illustrative/transformers.webp";
+import applicationArtwork37 from "../../public/assets/applications/illustrative/wifi.webp";
+import applicationArtwork38 from "../../public/assets/applications/illustrative/wireless-charging.webp";
+import applicationArtwork39 from "../../public/assets/applications/illustrative/wireless-power.webp";
+
+import automotiveColorMap from "../../public/assets/applications/illustrative/automotive-color-map.webp";
+
+import serverColorMap from "../../public/assets/applications/illustrative/server-color-map.webp";
+
+import accordionArtwork0 from "../../public/assets/applications/accordion/block-accelerator.webp";
+import accordionArtwork1 from "../../public/assets/applications/accordion/block-acdc.webp";
+import accordionArtwork2 from "../../public/assets/applications/accordion/block-audio.webp";
+import accordionArtwork3 from "../../public/assets/applications/accordion/block-battery.webp";
+import accordionArtwork4 from "../../public/assets/applications/accordion/block-camera.webp";
+import accordionArtwork5 from "../../public/assets/applications/accordion/block-charging.webp";
+import accordionArtwork6 from "../../public/assets/applications/accordion/block-conditioning.webp";
+import accordionArtwork7 from "../../public/assets/applications/accordion/block-connectivity.webp";
+import accordionArtwork8 from "../../public/assets/applications/accordion/block-controls.webp";
+import accordionArtwork9 from "../../public/assets/applications/accordion/block-cpu.webp";
+import accordionArtwork10 from "../../public/assets/applications/accordion/block-dcdc.webp";
+import accordionArtwork11 from "../../public/assets/applications/accordion/block-display.webp";
+import accordionArtwork12 from "../../public/assets/applications/accordion/block-driver.webp";
+import accordionArtwork13 from "../../public/assets/applications/accordion/block-ethernet.webp";
+import accordionArtwork14 from "../../public/assets/applications/accordion/block-interface.webp";
+import accordionArtwork15 from "../../public/assets/applications/accordion/block-motion.webp";
+import accordionArtwork16 from "../../public/assets/applications/accordion/block-motor.webp";
+import accordionArtwork17 from "../../public/assets/applications/accordion/block-nfc.webp";
+import accordionArtwork18 from "../../public/assets/applications/accordion/block-nic.webp";
+import accordionArtwork19 from "../../public/assets/applications/accordion/block-rf.webp";
+import accordionArtwork20 from "../../public/assets/applications/accordion/block-sensor.webp";
+import accordionArtwork21 from "../../public/assets/applications/accordion/block-ssd.webp";
+import accordionArtwork22 from "../../public/assets/applications/accordion/block-temperature.webp";
+import accordionArtwork23 from "../../public/assets/applications/accordion/block-vrm.webp";
+import accordionArtwork24 from "../../public/assets/applications/accordion/system-3d-printers.webp";
+import accordionArtwork25 from "../../public/assets/applications/accordion/system-adas.webp";
+import accordionArtwork26 from "../../public/assets/applications/accordion/system-air-purifier.webp";
+import accordionArtwork27 from "../../public/assets/applications/accordion/system-blood-pressure.webp";
+import accordionArtwork28 from "../../public/assets/applications/accordion/system-coffee-machine.webp";
+import accordionArtwork29 from "../../public/assets/applications/accordion/system-door-lock.webp";
+import accordionArtwork30 from "../../public/assets/applications/accordion/system-headlamp.webp";
+import accordionArtwork31 from "../../public/assets/applications/accordion/system-hearables.webp";
+import accordionArtwork32 from "../../public/assets/applications/accordion/system-hearing-aid.webp";
+import accordionArtwork33 from "../../public/assets/applications/accordion/system-industrial-robots.webp";
+import accordionArtwork34 from "../../public/assets/applications/accordion/system-infotainment.webp";
+import accordionArtwork35 from "../../public/assets/applications/accordion/system-keyless-entry.webp";
+import accordionArtwork36 from "../../public/assets/applications/accordion/system-led-lighting.webp";
+import accordionArtwork37 from "../../public/assets/applications/accordion/system-robotic-cleaner.webp";
+import accordionArtwork38 from "../../public/assets/applications/accordion/system-router.webp";
+import accordionArtwork39 from "../../public/assets/applications/accordion/system-security-products.webp";
+import accordionArtwork40 from "../../public/assets/applications/accordion/system-sensing-camera.webp";
+import accordionArtwork41 from "../../public/assets/applications/accordion/system-server.webp";
+import accordionArtwork42 from "../../public/assets/applications/accordion/system-set-top-box.webp";
+import accordionArtwork43 from "../../public/assets/applications/accordion/system-smart-meter.webp";
+import accordionArtwork44 from "../../public/assets/applications/accordion/system-speakers.webp";
+import accordionArtwork45 from "../../public/assets/applications/accordion/system-tcu.webp";
+import accordionArtwork46 from "../../public/assets/applications/accordion/system-thermometer.webp";
+import accordionArtwork47 from "../../public/assets/applications/accordion/system-thermostat.webp";
+import accordionArtwork48 from "../../public/assets/applications/accordion/system-tpms.webp";
+import accordionArtwork49 from "../../public/assets/applications/accordion/system-uav.webp";
+import accordionArtwork50 from "../../public/assets/applications/accordion/system-wireless-charging.webp";
+
+import homePageArtwork0 from "../../public/assets/home/company-overview.webp";
+import homePageArtwork1 from "../../public/assets/home/company-portrait.webp";
+import homePageArtwork2 from "../../public/assets/home/facility-concept.webp";
+import homePageArtwork3 from "../../public/assets/home/family-auto-beads.webp";
+import homePageArtwork4 from "../../public/assets/home/family-auto-emc.webp";
+import homePageArtwork5 from "../../public/assets/home/family-auto-magnetic.webp";
+import homePageArtwork6 from "../../public/assets/home/family-auto-transformers.webp";
+import homePageArtwork7 from "../../public/assets/home/family-emc.webp";
+import homePageArtwork8 from "../../public/assets/home/family-general.webp";
+import homePageArtwork9 from "../../public/assets/home/family-magnetic.webp";
+import homePageArtwork10 from "../../public/assets/home/family-transformers.webp";
+import homePageArtwork11 from "../../public/assets/home/family-wireless.webp";
+import homePageArtwork12 from "../../public/assets/home/industries-overview.webp";
+import homePageArtwork13 from "../../public/assets/home/industry-automotive.webp";
+import homePageArtwork14 from "../../public/assets/home/industry-communication.webp";
+import homePageArtwork15 from "../../public/assets/home/industry-consumer.webp";
+import homePageArtwork16 from "../../public/assets/home/industry-healthcare.webp";
+import homePageArtwork17 from "../../public/assets/home/industry-industrial.webp";
+import homePageArtwork18 from "../../public/assets/home/industry-smart-home.webp";
+import companyRelatedArtwork0 from "../../public/assets/company/industry-automotive-portrait.webp";
+import companyRelatedArtwork1 from "../../public/assets/company/industry-healthcare-portrait.webp";
+import companyRelatedArtwork2 from "../../public/assets/company/industry-consumer-portrait.webp";
+import companyRelatedArtwork3 from "../../public/assets/company/industry-industrial-portrait.webp";
+import companyRelatedArtwork4 from "../../public/assets/company/industry-communication-portrait.webp";
+import companyRelatedArtwork5 from "../../public/assets/home/catalog-wireless-tx.webp";
+import homePageArtwork25 from "../../public/assets/home/quality-illustration.webp";
+import demoReleaseArtwork0 from "../../public/assets/home/release-pia0603s.webp";
+import demoReleaseArtwork1 from "../../public/assets/home/release-pbp105010p4.webp";
+import demoReleaseArtwork2 from "../../public/assets/home/release-rcs0807.webp";
+import demoReleaseArtwork3 from "../../public/assets/home/release-etdd4htf.webp";
+import homeSeriesArtwork0 from "../../public/assets/home/release-pha0301s.webp";
+import homeSeriesArtwork1 from "../../public/assets/home/release-pbp050406s.webp";
+import homeSeriesArtwork2 from "../../public/assets/home/release-rcc0605.webp";
+import homeSeriesArtwork3 from "../../public/assets/home/release-efdb5hsf.webp";
+import homeLatestArtwork0 from "../../public/assets/home/catalog-molded-main.webp";
+import homeLatestArtwork1 from "../../public/assets/home/release-pbp-series.webp";
+import homeLatestArtwork2 from "../../public/assets/home/catalog-radial-wound.webp";
+import homeLatestArtwork3 from "../../public/assets/home/release-transformers.webp";
+import homeRefresh0 from "../../public/assets/home/industry-automotive-studio.webp";
+import homeRefresh1 from "../../public/assets/home/industry-communication-studio.webp";
+import homeRefresh2 from "../../public/assets/home/industry-consumer-studio.webp";
+import homeRefresh3 from "../../public/assets/home/industry-healthcare-studio.webp";
+import homeRefresh4 from "../../public/assets/home/industry-industrial-studio.webp";
+import homeRefresh5 from "../../public/assets/home/industry-smart-home-studio.webp";
+import regionalWorldMap from "../../public/assets/home/regional-support-world.webp";
+import regionalHqMark from "../../public/assets/home/regional-hq-mark.webp";
+import homePageArtwork26 from "../../public/assets/home/regional-support-map.webp";
+
+
+
+
+import featuredHero0 from "../../public/assets/home/showroom-radial-desktop.webp";
+import compactRadialDesktopHero from "../../public/assets/home/showroom-radial-desktop-compact.webp";
+import featuredHero1 from "../../public/assets/home/showroom-radial-tablet.webp";
+import featuredHero2 from "../../public/assets/home/showroom-radial-mobile.webp";
+import featuredHero3 from "../../public/assets/home/showroom-molded-desktop.webp";
+import featuredHero4 from "../../public/assets/home/showroom-molded-tablet.webp";
+import featuredHero5 from "../../public/assets/home/showroom-molded-mobile.webp";
+import featuredHero6 from "../../public/assets/home/featured-transformers-desktop.webp";
+import featuredHero7 from "../../public/assets/home/featured-transformers-tablet.webp";
+import featuredHero8 from "../../public/assets/home/featured-transformers-mobile.webp";
+
+import lineupHero0 from "../../public/assets/home/lineup-mpp-coils-desktop.webp";
+import lineupHero1 from "../../public/assets/home/lineup-mpp-coils-tablet.webp";
+import lineupHero2 from "../../public/assets/home/lineup-mpp-coils-mobile.webp";
+import lineupHero3 from "../../public/assets/home/wireless-module-receiver-desktop.webp";
+import lineupHero4 from "../../public/assets/home/wireless-module-receiver-tablet.webp";
+import lineupHero5 from "../../public/assets/home/wireless-module-receiver-mobile.webp";
+import lineupHero6 from "../../public/assets/home/lineup-ki-coils-desktop.webp";
+import lineupHero7 from "../../public/assets/home/lineup-ki-coils-tablet.webp";
+import lineupHero8 from "../../public/assets/home/lineup-ki-coils-mobile.webp";
+import lineupHero9 from "../../public/assets/home/lineup-pbp-series-desktop.webp";
+import lineupHero10 from "../../public/assets/home/lineup-pbp-series-tablet.webp";
+import lineupHero11 from "../../public/assets/home/lineup-pbp-series-mobile.webp";
+
+import siteHeroArt0 from "../../public/assets/site-heroes/achievements-mobile.webp";
+import siteHeroArt1 from "../../public/assets/site-heroes/achievements-wide.webp";
+import siteHeroArt2 from "../../public/assets/site-heroes/app-auto-mobile.webp";
+import siteHeroArt3 from "../../public/assets/site-heroes/app-auto-wide.webp";
+import siteHeroArt4 from "../../public/assets/site-heroes/app-communication-mobile.webp";
+import siteHeroArt5 from "../../public/assets/site-heroes/app-communication-wide.webp";
+import siteHeroArt6 from "../../public/assets/site-heroes/app-consumer-mobile.webp";
+import siteHeroArt7 from "../../public/assets/site-heroes/app-consumer-wide.webp";
+import siteHeroArt8 from "../../public/assets/site-heroes/app-healthcare-mobile.webp";
+import siteHeroArt9 from "../../public/assets/site-heroes/app-healthcare-wide.webp";
+import siteHeroArt10 from "../../public/assets/site-heroes/app-industrial-mobile.webp";
+import siteHeroArt11 from "../../public/assets/site-heroes/app-industrial-wide.webp";
+import siteHeroArt12 from "../../public/assets/site-heroes/app-smart-home-mobile.webp";
+import siteHeroArt13 from "../../public/assets/site-heroes/app-smart-home-wide.webp";
+import siteHeroArt14 from "../../public/assets/site-heroes/applications-mobile.webp";
+import siteHeroArt15 from "../../public/assets/site-heroes/applications-wide.webp";
+import siteHeroArt16 from "../../public/assets/site-heroes/company-mobile.webp";
+import siteHeroArt17 from "../../public/assets/site-heroes/company-wide.webp";
+import siteHeroArt18 from "../../public/assets/site-heroes/contact-mobile.webp";
+import siteHeroArt19 from "../../public/assets/site-heroes/contact-wide.webp";
+import siteHeroArt20 from "../../public/assets/site-heroes/events-mobile.webp";
+import siteHeroArt21 from "../../public/assets/site-heroes/events-wide.webp";
+import siteHeroArt22 from "../../public/assets/site-heroes/global-mobile.webp";
+import siteHeroArt23 from "../../public/assets/site-heroes/global-wide.webp";
+import siteHeroArt24 from "../../public/assets/site-heroes/inquiry-mobile.webp";
+import siteHeroArt25 from "../../public/assets/site-heroes/inquiry-wide.webp";
+import siteHeroArt26 from "../../public/assets/site-heroes/news-mobile.webp";
+import siteHeroArt27 from "../../public/assets/site-heroes/news-wide.webp";
+import siteHeroArt28 from "../../public/assets/site-heroes/product-auto-molded-inductor-mobile.webp";
+import siteHeroArt29 from "../../public/assets/site-heroes/product-auto-molded-inductor-wide.webp";
+import siteHeroArt30 from "../../public/assets/site-heroes/product-emc-mobile.webp";
+import siteHeroArt31 from "../../public/assets/site-heroes/product-emc-wide.webp";
+import siteHeroArt32 from "../../public/assets/site-heroes/product-general-mobile.webp";
+import siteHeroArt33 from "../../public/assets/site-heroes/product-general-wide.webp";
+import siteHeroArt34 from "../../public/assets/site-heroes/product-magnetic-mobile.webp";
+import siteHeroArt35 from "../../public/assets/site-heroes/product-magnetic-wide.webp";
+import siteHeroArt36 from "../../public/assets/site-heroes/product-transformer-mobile.webp";
+import siteHeroArt37 from "../../public/assets/site-heroes/product-transformer-wide.webp";
+import siteHeroArt38 from "../../public/assets/site-heroes/product-wireless-mobile.webp";
+import siteHeroArt39 from "../../public/assets/site-heroes/product-wireless-wide.webp";
+import siteHeroArt40 from "../../public/assets/site-heroes/quality-mobile.webp";
+import siteHeroArt41 from "../../public/assets/site-heroes/quality-wide.webp";
+import siteHeroArt42 from "../../public/assets/site-heroes/radial-news-mobile.webp";
+import siteHeroArt43 from "../../public/assets/site-heroes/radial-news-wide.webp";
+import siteHeroArt44 from "../../public/assets/site-heroes/sustainability-mobile.webp";
+import siteHeroArt45 from "../../public/assets/site-heroes/sustainability-wide.webp";
+import siteHeroArt46 from "../../public/assets/site-heroes/tools-mobile.webp";
+import siteHeroArt47 from "../../public/assets/site-heroes/tools-wide.webp";
+
 const marketCatalogApi = new MarketCatalogApi();
 const marketImages = new Map([
+  ["/assets/site-heroes/achievements-mobile.webp", siteHeroArt0],
+  ["/assets/site-heroes/achievements-wide.webp", siteHeroArt1],
+  ["/assets/site-heroes/app-auto-mobile.webp", siteHeroArt2],
+  ["/assets/site-heroes/app-auto-wide.webp", siteHeroArt3],
+  ["/assets/site-heroes/app-communication-mobile.webp", siteHeroArt4],
+  ["/assets/site-heroes/app-communication-wide.webp", siteHeroArt5],
+  ["/assets/site-heroes/app-consumer-mobile.webp", siteHeroArt6],
+  ["/assets/site-heroes/app-consumer-wide.webp", siteHeroArt7],
+  ["/assets/site-heroes/app-healthcare-mobile.webp", siteHeroArt8],
+  ["/assets/site-heroes/app-healthcare-wide.webp", siteHeroArt9],
+  ["/assets/site-heroes/app-industrial-mobile.webp", siteHeroArt10],
+  ["/assets/site-heroes/app-industrial-wide.webp", siteHeroArt11],
+  ["/assets/site-heroes/app-smart-home-mobile.webp", siteHeroArt12],
+  ["/assets/site-heroes/app-smart-home-wide.webp", siteHeroArt13],
+  ["/assets/site-heroes/applications-mobile.webp", siteHeroArt14],
+  ["/assets/site-heroes/applications-wide.webp", siteHeroArt15],
+  ["/assets/site-heroes/company-mobile.webp", siteHeroArt16],
+  ["/assets/site-heroes/company-wide.webp", siteHeroArt17],
+  ["/assets/site-heroes/contact-mobile.webp", siteHeroArt18],
+  ["/assets/site-heroes/contact-wide.webp", siteHeroArt19],
+  ["/assets/site-heroes/events-mobile.webp", siteHeroArt20],
+  ["/assets/site-heroes/events-wide.webp", siteHeroArt21],
+  ["/assets/site-heroes/global-mobile.webp", siteHeroArt22],
+  ["/assets/site-heroes/global-wide.webp", siteHeroArt23],
+  ["/assets/site-heroes/inquiry-mobile.webp", siteHeroArt24],
+  ["/assets/site-heroes/inquiry-wide.webp", siteHeroArt25],
+  ["/assets/site-heroes/news-mobile.webp", siteHeroArt26],
+  ["/assets/site-heroes/news-wide.webp", siteHeroArt27],
+  ["/assets/site-heroes/product-auto-molded-inductor-mobile.webp", siteHeroArt28],
+  ["/assets/site-heroes/product-auto-molded-inductor-wide.webp", siteHeroArt29],
+  ["/assets/site-heroes/product-emc-mobile.webp", siteHeroArt30],
+  ["/assets/site-heroes/product-emc-wide.webp", siteHeroArt31],
+  ["/assets/site-heroes/product-general-mobile.webp", siteHeroArt32],
+  ["/assets/site-heroes/product-general-wide.webp", siteHeroArt33],
+  ["/assets/site-heroes/product-magnetic-mobile.webp", siteHeroArt34],
+  ["/assets/site-heroes/product-magnetic-wide.webp", siteHeroArt35],
+  ["/assets/site-heroes/product-transformer-mobile.webp", siteHeroArt36],
+  ["/assets/site-heroes/product-transformer-wide.webp", siteHeroArt37],
+  ["/assets/site-heroes/product-wireless-mobile.webp", siteHeroArt38],
+  ["/assets/site-heroes/product-wireless-wide.webp", siteHeroArt39],
+  ["/assets/site-heroes/quality-mobile.webp", siteHeroArt40],
+  ["/assets/site-heroes/quality-wide.webp", siteHeroArt41],
+  ["/assets/site-heroes/radial-news-mobile.webp", siteHeroArt42],
+  ["/assets/site-heroes/radial-news-wide.webp", siteHeroArt43],
+  ["/assets/site-heroes/sustainability-mobile.webp", siteHeroArt44],
+  ["/assets/site-heroes/sustainability-wide.webp", siteHeroArt45],
+  ["/assets/site-heroes/tools-mobile.webp", siteHeroArt46],
+  ["/assets/site-heroes/tools-wide.webp", siteHeroArt47],
+  ["/assets/home/lineup-mpp-coils-desktop.webp", lineupHero0],
+  ["/assets/home/lineup-mpp-coils-tablet.webp", lineupHero1],
+  ["/assets/home/lineup-mpp-coils-mobile.webp", lineupHero2],
+  ["/assets/home/wireless-module-receiver-desktop.webp", lineupHero3],
+  ["/assets/home/wireless-module-receiver-tablet.webp", lineupHero4],
+  ["/assets/home/wireless-module-receiver-mobile.webp", lineupHero5],
+  ["/assets/home/lineup-ki-coils-desktop.webp", lineupHero6],
+  ["/assets/home/lineup-ki-coils-tablet.webp", lineupHero7],
+  ["/assets/home/lineup-ki-coils-mobile.webp", lineupHero8],
+  ["/assets/home/lineup-pbp-series-desktop.webp", lineupHero9],
+  ["/assets/home/lineup-pbp-series-tablet.webp", lineupHero10],
+  ["/assets/home/lineup-pbp-series-mobile.webp", lineupHero11],
+  ["/assets/home/showroom-radial-desktop.webp", featuredHero0],
+  ["/assets/home/showroom-radial-desktop-compact.webp", compactRadialDesktopHero],
+  ["/assets/home/showroom-radial-tablet.webp", featuredHero1],
+  ["/assets/home/showroom-radial-mobile.webp", featuredHero2],
+  ["/assets/home/showroom-molded-desktop.webp", featuredHero3],
+  ["/assets/home/showroom-molded-tablet.webp", featuredHero4],
+  ["/assets/home/showroom-molded-mobile.webp", featuredHero5],
+  ["/assets/home/featured-transformers-desktop.webp", featuredHero6],
+  ["/assets/home/featured-transformers-tablet.webp", featuredHero7],
+  ["/assets/home/featured-transformers-mobile.webp", featuredHero8],
+  ["/assets/home/company-overview.webp", homePageArtwork0],
+  ["/assets/home/company-portrait.webp", homePageArtwork1],
+  ["/assets/home/facility-concept.webp", homePageArtwork2],
+  ["/assets/home/family-auto-beads.webp", homePageArtwork3],
+  ["/assets/home/family-auto-emc.webp", homePageArtwork4],
+  ["/assets/home/family-auto-magnetic.webp", homePageArtwork5],
+  ["/assets/home/family-auto-transformers.webp", homePageArtwork6],
+  ["/assets/home/family-emc.webp", homePageArtwork7],
+  ["/assets/home/family-general.webp", homePageArtwork8],
+  ["/assets/home/family-magnetic.webp", homePageArtwork9],
+  ["/assets/home/family-transformers.webp", homePageArtwork10],
+  ["/assets/home/family-wireless.webp", homePageArtwork11],
+  ["/assets/home/industries-overview.webp", homePageArtwork12],
+  ["/assets/home/industry-automotive.webp", homePageArtwork13],
+  ["/assets/home/industry-communication.webp", homePageArtwork14],
+  ["/assets/home/industry-consumer.webp", homePageArtwork15],
+  ["/assets/home/industry-healthcare.webp", homePageArtwork16],
+  ["/assets/home/industry-industrial.webp", homePageArtwork17],
+  ["/assets/home/industry-smart-home.webp", homePageArtwork18],
+  ["/assets/company/industry-automotive-portrait.webp", companyRelatedArtwork0],
+  ["/assets/company/industry-healthcare-portrait.webp", companyRelatedArtwork1],
+  ["/assets/company/industry-consumer-portrait.webp", companyRelatedArtwork2],
+  ["/assets/company/industry-industrial-portrait.webp", companyRelatedArtwork3],
+  ["/assets/company/industry-communication-portrait.webp", companyRelatedArtwork4],
+  ["/assets/home/catalog-wireless-tx.webp", companyRelatedArtwork5],
+  ["/assets/home/quality-illustration.webp", homePageArtwork25],
+  ["/assets/home/release-pia0603s.webp", demoReleaseArtwork0],
+  ["/assets/home/release-pbp105010p4.webp", demoReleaseArtwork1],
+  ["/assets/home/release-rcs0807.webp", demoReleaseArtwork2],
+  ["/assets/home/release-etdd4htf.webp", demoReleaseArtwork3],
+  ["/assets/home/release-pha0301s.webp", homeSeriesArtwork0],
+  ["/assets/home/release-pbp050406s.webp", homeSeriesArtwork1],
+  ["/assets/home/release-rcc0605.webp", homeSeriesArtwork2],
+  ["/assets/home/release-efdb5hsf.webp", homeSeriesArtwork3],
+  ["/assets/home/catalog-molded-main.webp", homeLatestArtwork0],
+  ["/assets/home/release-pbp-series.webp", homeLatestArtwork1],
+  ["/assets/home/catalog-radial-wound.webp", homeLatestArtwork2],
+  ["/assets/home/release-transformers.webp", homeLatestArtwork3],
+  ["/assets/home/industry-automotive-studio.webp", homeRefresh0],
+  ["/assets/home/industry-communication-studio.webp", homeRefresh1],
+  ["/assets/home/industry-consumer-studio.webp", homeRefresh2],
+  ["/assets/home/industry-healthcare-studio.webp", homeRefresh3],
+  ["/assets/home/industry-industrial-studio.webp", homeRefresh4],
+  ["/assets/home/industry-smart-home-studio.webp", homeRefresh5],
+  ["/assets/home/regional-support-world.webp", regionalWorldMap],
+  ["/assets/home/regional-hq-mark.webp", regionalHqMark],
+  ["/assets/home/regional-support-map.webp", homePageArtwork26],
+  ["/assets/applications/accordion/block-accelerator.webp", accordionArtwork0],
+  ["/assets/applications/accordion/block-acdc.webp", accordionArtwork1],
+  ["/assets/applications/accordion/block-audio.webp", accordionArtwork2],
+  ["/assets/applications/accordion/block-battery.webp", accordionArtwork3],
+  ["/assets/applications/accordion/block-camera.webp", accordionArtwork4],
+  ["/assets/applications/accordion/block-charging.webp", accordionArtwork5],
+  ["/assets/applications/accordion/block-conditioning.webp", accordionArtwork6],
+  ["/assets/applications/accordion/block-connectivity.webp", accordionArtwork7],
+  ["/assets/applications/accordion/block-controls.webp", accordionArtwork8],
+  ["/assets/applications/accordion/block-cpu.webp", accordionArtwork9],
+  ["/assets/applications/accordion/block-dcdc.webp", accordionArtwork10],
+  ["/assets/applications/accordion/block-display.webp", accordionArtwork11],
+  ["/assets/applications/accordion/block-driver.webp", accordionArtwork12],
+  ["/assets/applications/accordion/block-ethernet.webp", accordionArtwork13],
+  ["/assets/applications/accordion/block-interface.webp", accordionArtwork14],
+  ["/assets/applications/accordion/block-motion.webp", accordionArtwork15],
+  ["/assets/applications/accordion/block-motor.webp", accordionArtwork16],
+  ["/assets/applications/accordion/block-nfc.webp", accordionArtwork17],
+  ["/assets/applications/accordion/block-nic.webp", accordionArtwork18],
+  ["/assets/applications/accordion/block-rf.webp", accordionArtwork19],
+  ["/assets/applications/accordion/block-sensor.webp", accordionArtwork20],
+  ["/assets/applications/accordion/block-ssd.webp", accordionArtwork21],
+  ["/assets/applications/accordion/block-temperature.webp", accordionArtwork22],
+  ["/assets/applications/accordion/block-vrm.webp", accordionArtwork23],
+  ["/assets/applications/accordion/system-3d-printers.webp", accordionArtwork24],
+  ["/assets/applications/accordion/system-adas.webp", accordionArtwork25],
+  ["/assets/applications/accordion/system-air-purifier.webp", accordionArtwork26],
+  ["/assets/applications/accordion/system-blood-pressure.webp", accordionArtwork27],
+  ["/assets/applications/accordion/system-coffee-machine.webp", accordionArtwork28],
+  ["/assets/applications/accordion/system-door-lock.webp", accordionArtwork29],
+  ["/assets/applications/accordion/system-headlamp.webp", accordionArtwork30],
+  ["/assets/applications/accordion/system-hearables.webp", accordionArtwork31],
+  ["/assets/applications/accordion/system-hearing-aid.webp", accordionArtwork32],
+  ["/assets/applications/accordion/system-industrial-robots.webp", accordionArtwork33],
+  ["/assets/applications/accordion/system-infotainment.webp", accordionArtwork34],
+  ["/assets/applications/accordion/system-keyless-entry.webp", accordionArtwork35],
+  ["/assets/applications/accordion/system-led-lighting.webp", accordionArtwork36],
+  ["/assets/applications/accordion/system-robotic-cleaner.webp", accordionArtwork37],
+  ["/assets/applications/accordion/system-router.webp", accordionArtwork38],
+  ["/assets/applications/accordion/system-security-products.webp", accordionArtwork39],
+  ["/assets/applications/accordion/system-sensing-camera.webp", accordionArtwork40],
+  ["/assets/applications/accordion/system-server.webp", accordionArtwork41],
+  ["/assets/applications/accordion/system-set-top-box.webp", accordionArtwork42],
+  ["/assets/applications/accordion/system-smart-meter.webp", accordionArtwork43],
+  ["/assets/applications/accordion/system-speakers.webp", accordionArtwork44],
+  ["/assets/applications/accordion/system-tcu.webp", accordionArtwork45],
+  ["/assets/applications/accordion/system-thermometer.webp", accordionArtwork46],
+  ["/assets/applications/accordion/system-thermostat.webp", accordionArtwork47],
+  ["/assets/applications/accordion/system-tpms.webp", accordionArtwork48],
+  ["/assets/applications/accordion/system-uav.webp", accordionArtwork49],
+  ["/assets/applications/accordion/system-wireless-charging.webp", accordionArtwork50],
+  ["/assets/applications/illustrative/server-color-map.webp", serverColorMap],
+  ["/assets/applications/illustrative/automotive-color-map.webp", automotiveColorMap],
+  ["/assets/applications/illustrative/acdc.webp", applicationArtwork0],
+  ["/assets/applications/illustrative/adas.webp", applicationArtwork1],
+  ["/assets/applications/illustrative/application-breadth-single.webp", applicationArtwork2],
+  ["/assets/applications/illustrative/automotive-hero.webp", applicationArtwork3],
+  ["/assets/applications/illustrative/automotive-market.webp", applicationArtwork4],
+  ["/assets/applications/illustrative/communication-hero.webp", applicationArtwork5],
+  ["/assets/applications/illustrative/communication-market.webp", applicationArtwork6],
+  ["/assets/applications/illustrative/connectivity.webp", applicationArtwork7],
+  ["/assets/applications/illustrative/consumer-hero.webp", applicationArtwork8],
+  ["/assets/applications/illustrative/control-board.webp", applicationArtwork9],
+  ["/assets/applications/illustrative/dcdc.webp", applicationArtwork10],
+  ["/assets/applications/illustrative/emc.webp", applicationArtwork11],
+  ["/assets/applications/illustrative/end-device.webp", applicationArtwork12],
+  ["/assets/applications/illustrative/ethernet.webp", applicationArtwork13],
+  ["/assets/applications/illustrative/general-components.webp", applicationArtwork14],
+  ["/assets/applications/illustrative/headlamp.webp", applicationArtwork15],
+  ["/assets/applications/illustrative/healthcare-hero.webp", applicationArtwork16],
+  ["/assets/applications/illustrative/infotainment.webp", applicationArtwork17],
+  ["/assets/applications/illustrative/input-interface.webp", applicationArtwork18],
+  ["/assets/applications/illustrative/integrated-manufacturing-single.webp", applicationArtwork19],
+  ["/assets/applications/illustrative/interface.webp", applicationArtwork20],
+  ["/assets/applications/illustrative/keyless-entry.webp", applicationArtwork21],
+  ["/assets/applications/illustrative/magnetic.webp", applicationArtwork22],
+  ["/assets/applications/illustrative/overview-hero-components.webp", applicationArtwork23],
+  ["/assets/applications/illustrative/power-conversion.webp", applicationArtwork24],
+  ["/assets/applications/illustrative/processor.webp", applicationArtwork25],
+  ["/assets/applications/illustrative/project-support-single.webp", applicationArtwork26],
+  ["/assets/applications/illustrative/quality-reliability-single.webp", applicationArtwork27],
+  ["/assets/applications/illustrative/rf.webp", applicationArtwork28],
+  ["/assets/applications/illustrative/router-map.webp", applicationArtwork29],
+  ["/assets/applications/illustrative/sensing-camera.webp", applicationArtwork30],
+  ["/assets/applications/illustrative/set-top-box-map.webp", applicationArtwork31],
+  ["/assets/applications/illustrative/smart-home-hero.webp", applicationArtwork32],
+  ["/assets/applications/illustrative/ssd.webp", applicationArtwork33],
+  ["/assets/applications/illustrative/tcu.webp", applicationArtwork34],
+  ["/assets/applications/illustrative/tpms.webp", applicationArtwork35],
+  ["/assets/applications/illustrative/transformers.webp", applicationArtwork36],
+  ["/assets/applications/illustrative/wifi.webp", applicationArtwork37],
+  ["/assets/applications/illustrative/wireless-charging.webp", applicationArtwork38],
+  ["/assets/applications/illustrative/wireless-power.webp", applicationArtwork39],
   [marketIllustrations["speakers"].path, speakersIllustration],
   [marketIllustrations["hearables"].path, hearablesIllustration],
   [marketIllustrations["uav"].path, uavIllustration],

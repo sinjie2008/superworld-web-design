@@ -37,24 +37,30 @@ function setProductHero(panel, value, alt, path, field) {
   const url = catalogMediaUrl(value);
   if (!panel || !url) return;
 
-  panel.style.setProperty("--product-hero-image", `url("${url}")`);
-  panel.dataset.productHero = "";
-  mark(panel, path, field);
+  // Keep the responsive fallback visible if a catalog asset is absent or broken.
+  const preload = new Image();
+  preload.addEventListener("load", () => {
+    if (!panel.isConnected) return;
+    panel.style.setProperty("--product-hero-image", `url("${url}")`);
+    panel.dataset.productHero = "";
+    mark(panel, path, field);
 
-  let description = panel.querySelector(":scope > [data-product-hero-description]");
-  if (!description) {
-    description = document.createElement("span");
-    description.dataset.productHeroDescription = "";
-    panel.append(description);
-  }
-  description.textContent = "";
-  if (alt) {
-    description.setAttribute("role", "img");
-    description.setAttribute("aria-label", alt);
-  } else {
-    description.removeAttribute("role");
-    description.removeAttribute("aria-label");
-  }
+    let description = panel.querySelector(":scope > [data-product-hero-description]");
+    if (!description) {
+      description = document.createElement("span");
+      description.dataset.productHeroDescription = "";
+      panel.append(description);
+    }
+    description.textContent = "";
+    if (alt) {
+      description.setAttribute("role", "img");
+      description.setAttribute("aria-label", alt);
+    } else {
+      description.removeAttribute("role");
+      description.removeAttribute("aria-label");
+    }
+  }, { once: true });
+  preload.src = url;
 }
 
 function bindLandingHero(main, landing) {

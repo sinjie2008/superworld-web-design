@@ -9,6 +9,54 @@ import {
   systemHref,
 } from "./market-data.js";
 
+const applicationArtwork = "/assets/applications/illustrative/";
+const accordionArtwork = "/assets/applications/accordion/";
+const blockArtwork = Object.freeze({
+  "wifi-bluetooth": "connectivity",
+  "dc-dc-converter": "dcdc",
+  "power-conditioning": "conditioning",
+  "speaker-headphone-microphone": "audio",
+  "connectivity": "connectivity",
+  "battery": "battery",
+  "remote-control": "controls",
+  "charger": "acdc",
+  "camera": "camera",
+  "vehicle-control-module": "motion",
+  "cpu": "cpu",
+  "wireless-connectivity": "connectivity",
+  "sensor": "sensor",
+  "ac-dc-converter": "acdc",
+  "display-panel": "display",
+  "driver-board": "driver",
+  "power-supply": "acdc",
+  "power-supply-unit": "acdc",
+  "wireless-charging": "charging",
+  "temperature-detection": "temperature",
+  "controller-board": "motion",
+  "interface": "interface",
+  "wifi-connection": "connectivity",
+  "motor-driver": "motor",
+  "camera-module": "camera",
+  "wifi": "connectivity",
+  "usb-hdmi": "interface",
+  "power-supply-circuit": "acdc",
+  "wireless-module": "connectivity",
+  "ac-power": "acdc",
+  "power-management": "conditioning",
+  "power-board": "driver",
+  "nfc-module": "nfc",
+  "intelligent-control-board": "controls",
+  "wireless-communication": "connectivity",
+  "main-control-board": "controls",
+});
+const accordionImage = (slug) =>
+  `<img src="${accordionArtwork}${slug}.webp" alt="" width="480" height="320" loading="lazy" decoding="async">`;
+
+const marketHero = (market) =>
+  market.id === "industrial"
+    ? marketIllustrations["industrial-robots"].path
+    : applicationArtwork + market.id + "-hero.webp";
+
 const supportHref = "/support?type=Technical%20Support";
 
 const marketCopy = {
@@ -122,7 +170,7 @@ function mappingRow(mapping, id) {
       </details>`
     : "";
   return `<div class="mapping-row">
-    <div class="component-image-placeholder" data-market-series-image><span>Product image unavailable</span></div>
+    <div class="component-image-placeholder" data-market-series-image>Product image unavailable</div>
     <div>
       <div class="component-name">${escapeHtml(mapping.role)}</div>
       <div class="market-component-category">${escapeHtml(categories.join(" / "))}</div>
@@ -139,6 +187,8 @@ function mappingRow(mapping, id) {
 function subApplication(system, block, index) {
   const id = cardId(system, block);
   const open = index === 0;
+  const artwork = blockArtwork[block.id];
+  const blockImage = accordionImage(artwork ? "block-" + artwork : "system-" + system.id);
   const componentGuidance = block.componentGuidance;
   const componentContent = componentGuidance
     ? `<h4 class="mapping-title">Component guidance</h4>
@@ -162,7 +212,7 @@ function subApplication(system, block, index) {
     <div class="subapp-summary">
       <button class="subapp-trigger" id="${id}-trigger" type="button" aria-expanded="${open}" aria-controls="${id}-panel">
         <span class="subapp-no">${String(index + 1).padStart(2, "0")}</span>
-        <span class="subapp-image market-thumbnail" aria-hidden="true"></span>
+        <span class="subapp-image market-thumbnail has-application-thumbnail" aria-hidden="true">${blockImage}</span>
         <span class="subapp-title"><span class="market-subapp-title">${escapeHtml(block.title)}</span></span>
         <span class="subapp-desc">${escapeHtml(block.description)}</span>
       </button>
@@ -176,6 +226,10 @@ function subApplication(system, block, index) {
         <div class="design-block panel-block">
           <h4>Design Need</h4>
           <p>${escapeHtml(block.need)}</p>
+          <figure class="application-accordion-visual">
+            <picture>${blockImage}</picture>
+            <figcaption>Representative engineering illustration</figcaption>
+          </figure>
         </div>
         <div>
           ${componentContent}
@@ -215,7 +269,7 @@ function systemTabs(market, search) {
 function overviewCard(market) {
   const title = escapeHtml(market.name);
   return `<article class="market-card" data-market-card data-market-name="${title}">
-    <div class="ph image-cover market-overview-placeholder" aria-hidden="true"></div>
+    <div class="ph image-cover market-overview-placeholder" aria-hidden="true"><img src="${marketHero(market)}" alt="" width="660" height="390" loading="lazy"></div>
     <div class="market-summary">
       <div class="market-summary-copy">
         <h3>${title}</h3>
@@ -241,7 +295,7 @@ function overviewCard(market) {
             <ul>${system.modules.map((block) => "<li>" + escapeHtml(block.title) + "</li>").join("")}</ul>
           </div>
           <div class="market-detail-image">
-            <div class="market-detail-image-placeholder" aria-hidden="true"></div>
+            <div class="market-detail-image-placeholder" aria-hidden="true">${accordionImage("system-" + system.id)}</div>
             <div class="market-detail-actions">
               <a data-link class="link-arrow" href="${systemHref(market, system)}">System Details<span class="sr-only"> for ${escapeHtml(system.title)}</span></a>
             </div>
@@ -269,7 +323,8 @@ export function marketPageSlots(path, search, replaceSlot) {
   const areaCount = market.systems.reduce((count, system) => count + system.modules.length, 0);
   const slots = {
     MARKET_NAME: escapeHtml(market.name),
-    MARKET_HEADING: escapeHtml(market.heroTitle).replace("COMPONENTS FOR ", "COMPONENTS FOR<br />"),
+    MARKET_HERO_THEME: "app-" + market.id,
+    MARKET_HEADING: escapeHtml(market.heroTitle),
     MARKET_INTRO: escapeHtml(market.intro),
     MARKET_SUMMARY_HEADING: escapeHtml(market.summary.heading),
     MARKET_SUMMARY_INTRO: escapeHtml(market.summary.text),

@@ -956,6 +956,11 @@
     color: var(--color-on-green)
   }
 
+  #main-content.sustainability-page .esg-pillars-section .esg-pillars-carousel,
+  #main-content.sustainability-page .esg-pillars-carousel :is(.carousel-window, .slide, .esg-pillar-image) {
+    background-color: transparent
+  }
+
   #main-content.sustainability-page .esg-vision-section,
   #main-content.sustainability-page .environmental-stewardship-section {
     background-color: #fff
@@ -1031,8 +1036,10 @@
     background-color: #f5f7fa
   }
 
-  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:first-child :is(strong, p) {
-    color: var(--color-green-text)
+  #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:first-child {
+    box-shadow: inset 4px 0 0 var(--color-brand-green);
+
+    :is(strong, p) { color: var(--ink); }
   }
 
   #main-content.sustainability-page .integrity-accountability-section .integrity-principle-card:nth-child(2) :is(strong, p),

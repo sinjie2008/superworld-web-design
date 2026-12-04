@@ -391,6 +391,8 @@ function buildOverview(name, familyName, categoryName, fields) {
   const heroCopy = element("div", "a4k-hero-copy");
   const details = element("div");
   const heading = element("div", "a4k-heading-row");
+  heading.dataset.backgroundHero = "tools";
+  heading.dataset.heroVariant = "series";
   const title = element("h1");
   title.append(element("span", null, name));
   if (categoryName) title.append(element("small", null, categoryName));

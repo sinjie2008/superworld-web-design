@@ -1002,6 +1002,11 @@
       }
     }
 
+    .a4k-section-nav button:not(.is-active):not([aria-current="location"]):not(:hover),
+    .a4k-nav-arrow:not(:hover) {
+      background-color: transparent;
+    }
+
     .a4k-section-nav {
       @media (max-width: 1024px) {
         min-width: 0;

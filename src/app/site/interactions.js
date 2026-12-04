@@ -62,12 +62,26 @@ class CarouselWidget {
     const cardWidth = this.slides[0]?.getBoundingClientRect().width || 0;
     const maximum = Math.max(0, this.track.scrollWidth - this.windowElement.clientWidth);
     const offset = Math.min(this.index * (cardWidth + gap), maximum);
-    this.track.style.transform = `translateX(-${offset}px)`;
+    // Full-width home slides have no gap. A percentage stays aligned even
+    // when a scrollbar, viewport resize, or device rotation changes the width.
+    this.track.style.transform = this.root.dataset.carousel === "home-hero"
+      ? `translateX(-${this.index * 100}%)`
+      : `translateX(-${offset}px)`;
     const previous = this.root.querySelector("[data-prev]");
     const next = this.root.querySelector("[data-next]");
     if (previous) previous.disabled = this.index === 0;
     if (next) next.disabled = this.index === this.maxIndex();
     this.renderDots();
+    if (this.root.dataset.carousel === "home-hero") {
+      this.slides.forEach((slide, index) => {
+        const link = slide.querySelector("[data-home-hero-cta]");
+        if (!link) return;
+        const active = index === this.index;
+        link.tabIndex = active ? 0 : -1;
+        if (active) link.removeAttribute("aria-hidden");
+        else link.setAttribute("aria-hidden", "true");
+      });
+    }
   }
 
   move(delta, loop = false) {
@@ -214,7 +228,7 @@ class CommunicationController {
     const root = document.querySelector("#systemTabsRoot:not([data-market-systems])");
     if (!root || root.dataset.systemTabsReady === "true") return;
     root.dataset.systemTabsReady = "true";
-    this.marketApplications.mountLegacy(root);
+    this.cleanups.push(this.marketApplications.mountLegacy(root));
     const hasSystemTabs = Boolean(root.querySelector(".system-tabs-nav"));
     const renderSeriesDetail = (row, activeChip) => {
       row.querySelectorAll(".series-chip").forEach((chip) => {
@@ -225,7 +239,10 @@ class CommunicationController {
       if (!detail) return;
       detail.hidden = !activeChip;
       if (activeChip) void this.marketApplications.showLegacySeries(row, activeChip);
-      else delete detail.activeChip;
+      else {
+        delete detail.activeChip;
+        this.marketApplications.restoreLegacyPhoto(row);
+      }
     };
     const setCardState = (card, open) => {
       const panel = card.querySelector(".subapp-panel");

@@ -882,7 +882,8 @@
         width: calc(100% - 48px)
       }
 
-      & .page-intro {
+      // Keep only legacy text blocks screen-reader-only; the live hero must paint.
+      & .page-intro:not([data-background-hero]) {
         position: absolute;
         width: 1px;
         height: 1px;

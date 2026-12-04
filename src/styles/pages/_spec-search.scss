@@ -1489,8 +1489,20 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
     color: #111827;
   }
 
-  .page-button {
+  .results-search-field,
+  #table-search {
     background-color: #fff;
+  }
+
+  @media (max-width: 1024px) {
+    // The label moves outside the input on small screens.
+    .results-search-field {
+      background-color: transparent;
+    }
+  }
+
+  .page-button {
+    background-color: transparent;
     border-color: #111;
     color: #111;
   }
@@ -1502,7 +1514,7 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
   }
 
   .page-button:disabled {
-    background-color: #fff;
+    background-color: transparent;
     color: #6c757d;
   }
 }

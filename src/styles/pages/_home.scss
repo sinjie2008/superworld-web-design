@@ -1,5 +1,54 @@
 @use "../base/scope";
 @use "../tokens" as *;
+@mixin home-banner-type {
+  font-family: $font-heading;
+  font-size: clamp(32px, 2.55vw, 42px);
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+
+  @media (max-width: 1024px) {
+    font-size: clamp(32px, 4.45vw, 37px);
+    line-height: 1;
+  }
+
+  @media (max-width: 560px) {
+    font-size: clamp(22px, 5.9vw, 27px);
+    line-height: 1.3;
+    letter-spacing: -.03em;
+  }
+}
+
+// Shared copy anchor keeps the entire slide lineup on the opening slide's grid.
+@mixin home-banner-copy-anchor {
+  position: absolute;
+  inset-block-start: max(30%, calc(var(--site-header-height, 134px) + var(--space-6)));
+  inset-inline-start: calc((100% - var(--container-width)) / 2);
+
+  @media (max-width: 820px) {
+    inset-block-start: calc(73px + clamp(var(--space-6), 6vw, var(--space-12)));
+  }
+}
+
+@mixin home-banner-accent {
+  display: block;
+  width: 240px;
+  height: 7px;
+  margin-top: 39px;
+  background: linear-gradient(90deg, #4c77bb 0 66%, var(--color-brand-green) 66% 100%);
+
+  @media (max-width: 1024px) {
+    width: 220px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 560px) {
+    width: 180px;
+    margin-top: 16px;
+  }
+}
+
 @include scope.within {
   .home {
     &-hero {
@@ -65,9 +114,7 @@
     }
 
     &-hero-copy {
-      position: absolute;
-      inset-block-start: max(30%, calc(var(--site-header-height, 134px) + var(--space-6)));
-      inset-inline-start: calc((100% - var(--container-width)) / 2);
+      @include home-banner-copy-anchor;
       z-index: 2;
       inline-size: min(800px, var(--container-width));
       border: 0;
@@ -79,12 +126,8 @@
 
     &-hero-copy h1 {
       margin: 0;
-      font-family: $font-heading;
-      font-size: clamp(32px, 2.55vw, 42px);
+      @include home-banner-type;
       font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
     }
 
     &-hero-copy-lead,
@@ -98,11 +141,7 @@
     }
 
     &-hero-copy-underline {
-      display: block;
-      width: 240px;
-      height: 7px;
-      margin-top: 39px;
-      background: linear-gradient(90deg, #4c77bb 0 66%, var(--color-brand-green) 66% 100%);
+      @include home-banner-accent;
     }
 
     @media (max-width: 1024px) {
@@ -110,40 +149,12 @@
         object-fit: cover;
       }
 
-      &-hero-copy h1 {
-        font-size: clamp(32px, 4.45vw, 37px);
-        line-height: 1;
-      }
-
       &-hero-copy-main {
         margin-top: 4px;
       }
 
-      &-hero-copy-underline {
-        width: 220px;
-        margin-top: 20px;
-      }
     }
 
-    @media (max-width: 820px) {
-      &-hero-copy {
-        // Use the collapsed navigation height so opening the menu cannot move the title.
-        inset-block-start: calc(73px + clamp(var(--space-6), 6vw, var(--space-12)));
-      }
-    }
-
-    @media (max-width: 560px) {
-      &-hero-copy h1 {
-        font-size: clamp(26px, 6.9vw, 30px);
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-      }
-
-      &-hero-copy-underline {
-        width: 180px;
-        margin-top: 16px;
-      }
-    }
   }
 
   .achievement {
@@ -789,7 +800,9 @@
     }
   }
 
-  #main-content.home-page .regions {
+  #main-content .regional-support .regions {
+    margin-top: 38px;
+
     @media (max-width: 820px) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 28px 20px;
@@ -819,18 +832,26 @@
   }
 
   #main-content.home-page .certification-visual {
-    height: 220px;
-    flex: 0 0 220px;
-    margin: 12px 12px 0;
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    aspect-ratio: 480 / 330;
+    margin: 0;
 
     .ph {
       height: 100%;
       min-height: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      background: #e3eefb;
     }
 
     img {
+      display: block;
       width: 100%;
       height: 100%;
+      padding: 0;
       object-fit: cover;
     }
   }
@@ -888,6 +909,45 @@
     color: var(--color-on-green);
   }
 
+
+  #main-content.home-page .industry-slider {
+    position: relative;
+    height: auto;
+    aspect-ratio: 718 / 356;
+    border: 0;
+    background: #f5f7f9;
+  }
+
+  #main-content.home-page .industry-slides {
+    position: absolute;
+    inset: 0;
+  }
+
+  #main-content.home-page .industries-layout[data-industry-enhanced="true"] {
+    align-items: stretch;
+
+    .industry-list {
+      height: auto;
+    }
+  }
+
+  #main-content.home-page .industries-layout .ph {
+    box-sizing: border-box;
+    background: transparent;
+    overflow: hidden;
+
+    > img {
+      box-sizing: border-box;
+      padding: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
   #main-content.home-page .industries-layout[data-industry-enhanced="true"] .industry-row {
     border: 0;
     color: #fff;
@@ -905,7 +965,12 @@
     box-shadow: inset 4px 0 0 #111;
   }
 
-  #main-content.home-page .regions .region.is-active {
+  #main-content .regional-support .regions .region:focus-visible {
+    outline: 2px solid var(--color-brand-navy);
+    outline-offset: 2px;
+  }
+
+  #main-content .regional-support .regions .region.is-active {
     color: var(--color-on-green);
     background-color: var(--color-green-surface);
   }
@@ -914,4 +979,355 @@
     background-color: #f5f7fa;
   }
 
+}
+
+/* Fit the centered world artwork and location anchors to the same canvas. */
+@include scope.within {
+  #main-content :is(.regional-support, .company-presence-section) .regional-map {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1240 / 530;
+    margin-inline: auto;
+    background-color: transparent;
+
+    .regional-map-stage {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .regional-map-stage > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 1;
+      filter: none;
+    }
+
+    .regional-map-country-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+
+      path {
+        --country-fill: #4c77bb;
+        fill: var(--country-fill);
+        stroke: #385b91;
+        stroke-width: 1.15;
+
+        &.is-active {
+          --country-fill: var(--color-brand-green);
+          stroke: #2b8050;
+        }
+
+        &[data-map-country="SGP"] {
+          stroke: var(--country-fill);
+          stroke-width: 1px;
+          vector-effect: non-scaling-stroke;
+        }
+      }
+    }
+
+    .regional-map-pin {
+      --pin-width: clamp(16px, 2vw, 26px);
+      --pin-color: var(--color-brand-green);
+      left: calc(var(--x) + var(--pin-offset-x, 0px));
+      top: calc(var(--y) + var(--pin-offset-y, 0px));
+      width: calc(var(--pin-width) + 6px);
+      height: max(24px, calc(var(--pin-width) * 37 / 28));
+      min-height: 0;
+      min-width: 0;
+      padding: 0;
+      background: transparent;
+      transform: translate(-50%, -100%);
+
+      &::before, &::after {
+        content: none;
+      }
+
+      .regional-map-pin-shape {
+        position: absolute;
+        inset: auto auto 0 50%;
+        width: var(--pin-width);
+        height: auto;
+        overflow: visible;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 1px 1px rgb(12 62 34 / 35%));
+        pointer-events: none;
+
+        path {
+          fill: var(--pin-color);
+          stroke: #276946;
+          stroke-width: 1.6;
+        }
+
+        circle {
+          fill: #fff;
+        }
+      }
+
+      &.is-active {
+        --pin-color: #1c7544;
+        z-index: 4;
+
+        .regional-map-pin-shape {
+          filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #2e8852);
+        }
+
+        .regional-map-pin-shape path {
+          stroke: #fff;
+          stroke-width: 2.2;
+        }
+      }
+
+      &:focus-visible {
+        z-index: 5;
+        outline: 2px solid #173459;
+        outline-offset: 1px;
+      }
+
+      &:hover:not(.is-active) {
+        --pin-color: #308855;
+      }
+    }
+
+    .regional-map-pin--hq {
+      --pin-width: clamp(29px, 3.55vw, 44px);
+      z-index: 3;
+      pointer-events: none;
+
+      .regional-map-pin-shape :is(path, circle) {
+        pointer-events: visiblePainted;
+      }
+
+      .regional-map-pin-logo {
+        position: absolute;
+        inset: auto auto calc(var(--pin-width) * .51) 50%;
+        width: calc(var(--pin-width) * .52);
+        height: calc(var(--pin-width) * .52);
+        object-fit: contain;
+        transform: translateX(-50%);
+        opacity: 1;
+        filter: none;
+        pointer-events: none;
+      }
+    }
+
+    // Fan out closely spaced pin heads while keeping them in the right region.
+    :is([data-region-pin="2"], [data-company-region-pin="2"]) {
+      --pin-offset-x: -7px;
+      --pin-offset-y: -3px;
+    }
+
+    :is([data-region-pin="3"], [data-company-region-pin="3"]) {
+      --pin-offset-x: -7px;
+      --pin-offset-y: 6px;
+    }
+
+    :is([data-region-pin="4"], [data-company-region-pin="4"]) {
+      --pin-offset-x: 6px;
+      --pin-offset-y: 5px;
+    }
+
+    :is([data-region-pin="7"], [data-company-region-pin="7"]) {
+      --pin-offset-x: 9px;
+      --pin-offset-y: 5px;
+    }
+
+    :is([data-region-pin="8"], [data-company-region-pin="8"]) {
+      --pin-offset-x: -18px;
+      --pin-offset-y: -3px;
+    }
+
+    @media (max-width: 560px) {
+      :is([data-region-pin="6"], [data-company-region-pin="6"]) {
+        --pin-offset-x: -23px;
+      }
+
+      :is([data-region-pin="4"], [data-company-region-pin="4"]) {
+        --pin-offset-x: 11px;
+        --pin-offset-y: 11px;
+      }
+
+      :is([data-region-pin="7"], [data-company-region-pin="7"]) {
+        --pin-offset-x: 12px;
+      }
+
+      :is([data-region-pin="8"], [data-company-region-pin="8"]) {
+        --pin-offset-x: -22px;
+      }
+
+      :is([data-region-pin="9"], [data-company-region-pin="9"]) {
+        --pin-offset-x: 8px;
+        --pin-offset-y: 5px;
+      }
+    }
+  }
+
+}
+
+/* Product showroom artwork and copy are isolated to Hero slides 2 and 3. */
+@include scope.within {
+  #main-content.home-page .home-product-hero {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #edf4fb;
+    color: #111b3b;
+
+    &-media {
+      position: absolute;
+      inset: 0;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &-inner {
+      @include home-banner-copy-anchor;
+      margin: 0;
+      padding: 0;
+      width: min(48%, var(--container-width));
+      pointer-events: none;
+
+      @media (max-width: 560px) {
+        width: var(--container-width);
+      }
+    }
+
+    &-copy {
+      width: 100%;
+      text-shadow: 0 0 18px rgb(255 255 255 / 72%);
+    }
+
+    &-copy > :is(p, h2) {
+      @include home-banner-type;
+      margin: 0;
+      color: #111b3b;
+    }
+
+    &-copy > p {
+      font-weight: 400;
+      margin-bottom: 18px;
+
+      @media (max-width: 1024px) {
+        margin-bottom: 4px;
+      }
+    }
+
+    &-copy > h2 {
+      font-weight: 700;
+    }
+
+    &-accent {
+      @include home-banner-accent;
+    }
+
+  }
+
+  @media (min-width: 1025px) and (max-width: 1249px) {
+    #main-content.home-page :is(.home-product-hero--transformers, .home-product-hero--mpp-coils, .home-product-hero--wireless-module, .home-product-hero--pbp-series) > .home-product-hero-media {
+      --feature-offset: clamp(0px, calc(160px - 12.8vw), 28px);
+      inset-block: var(--feature-offset) calc(-1 * var(--feature-offset));
+    }
+  }
+
+  #main-content.home-page .home-hero-carousel:has(> .carousel-dots [aria-pressed="true"]:not([data-dot="0"])) {
+    > .carousel-dots .carousel-dot::before {
+      border-color: #68788f;
+      background: #edf2fa;
+    }
+
+    > .carousel-dots .carousel-dot.is-active::before {
+      border-color: #005fef;
+      background: #005fef;
+    }
+  }
+}
+
+/* Match the original .hero-ph minimum at the narrow desktop breakpoint. */
+@include scope.within {
+  @media (min-width: 1025px) {
+    #main-content.home-page .home-hero-carousel .carousel-track > .slide {
+      min-height: 390px;
+    }
+  }
+}
+
+
+/* Let all eight carousel controls fit small screens without changing the hero dimensions. */
+@include scope.within {
+  @media (max-width: 560px) {
+    #main-content.home-page .home-hero .home-hero-carousel > .carousel-dots {
+      gap: 2px;
+
+      .carousel-dot {
+        width: clamp(30px, 9.7vw, 44px);
+        min-width: 0;
+      }
+
+      .carousel-dot::before {
+        width: clamp(16px, 6vw, 30px);
+      }
+    }
+  }
+}
+
+
+@include scope.within {
+  #main-content.home-page .home-hero a.home-hero-learn-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: max-content;
+    min-height: 44px;
+    margin-block-start: clamp(13px, 1.4vw, 22px);
+    padding: 9px 19px;
+    border: 1px solid var(--color-brand-green);
+    border-radius: 0;
+    background: var(--color-brand-green);
+    color: #fff;
+    font-family: $font-heading;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-shadow: none;
+    pointer-events: auto;
+
+    &:hover {
+      background: #278744;
+      border-color: #278744;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-brand-navy);
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* Keep the three-module scene in the safe area as the image crops down. */
+#app #main-content.home-page .home-product-hero--wireless-module .home-product-hero-media img {
+  @media (min-width: 561px) and (max-width: 1024px) {
+    object-position: right center;
+  }
+
+  @media (max-width: 560px) {
+    object-position: center 68%;
+  }
+}
+
+/* Full-width homepage slides meet edge to edge; card carousel gaps do not apply. */
+#app #main-content.home-page [data-carousel="home-hero"] > .carousel-window > .carousel-track {
+  gap: 0;
 }

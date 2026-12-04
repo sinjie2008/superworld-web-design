@@ -483,7 +483,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: grayscale(1)
+      filter: none
     }
 
     & .hotspot-link {
@@ -2107,5 +2107,93 @@
         }
       }
     }
+  }
+}
+
+/* Keep application artwork and real catalog photos inside their existing frames. */
+@include scope.within {
+  :is(.market-detail-image-placeholder, .has-application-thumbnail, [data-market-series-image].has-catalog-photo, .application-accordion-visual > picture) {
+    --application-photo-inset: 6px;
+    overflow: hidden;
+    padding: var(--application-photo-inset);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+    > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+
+  .application-detail-page .market-hero-image {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .application-detail-page #systemTabsRoot .has-generated-map .hotspot-link {
+    border-color: #111;
+    background: #fff;
+    color: #111;
+
+    &:hover, &:focus-visible {
+      background: #111;
+      color: #fff;
+    }
+
+    @media (min-width: 561px) {
+      inset: auto;
+      left: var(--illustration-x);
+      top: var(--illustration-y);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .has-generated-map {
+    .router-h1 { --illustration-x: 12%; --illustration-y: 44%; }
+    .router-h2 { --illustration-x: 37%; --illustration-y: 74%; }
+    .router-h3 { --illustration-x: 84%; --illustration-y: 43%; }
+    .router-h4 { --illustration-x: 81%; --illustration-y: 74%; }
+    .stb-h1 { --illustration-x: 12%; --illustration-y: 59%; }
+    .stb-h2 { --illustration-x: 26%; --illustration-y: 58%; }
+    .stb-h3 { --illustration-x: 81%; --illustration-y: 38%; }
+    .stb-h4 { --illustration-x: 81%; --illustration-y: 66%; }
+  }
+}
+
+/* Circuit art stays inside the existing Design Need block, including mobile. */
+@include scope.within {
+  .application-accordion-visual {
+    margin: 16px 0 0;
+
+    picture {
+      display: block;
+      width: min(100%, 200px);
+      aspect-ratio: 3 / 2;
+      background: #fff;
+      border: 1px solid var(--line, #d8d8d8);
+    }
+
+    figcaption {
+      margin-top: 6px;
+      color: var(--muted, #555);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  }
+}
+
+@include scope.within {
+  .mapping-row [data-market-series-image] {
+    overflow: hidden;
+    padding: var(--application-photo-inset, 3px);
+    color: var(--muted, #555);
+    font: 11px/1.25 $font-body;
+    text-align: center;
   }
 }
