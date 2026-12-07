@@ -237,19 +237,19 @@
         "blockId": "wireless-connectivity",
         "label": "Wireless Connectivity",
         "x": 62.82,
-        "y": 58.83
+        "y": 72
       },
       {
         "blockId": "temperature-detection",
         "label": "Temperature Detection",
         "x": 18.6,
-        "y": 58.83
+        "y": 72
       },
       {
         "blockId": "cpu",
         "label": "CPU",
         "x": 55.31,
-        "y": 57.88
+        "y": 71
       },
       {
         "blockId": "display-panel",
@@ -261,7 +261,7 @@
         "blockId": "wireless-charging",
         "label": "Wireless Charging",
         "x": 84.71,
-        "y": 56.44
+        "y": 71
       }
     ],
     "revision": "8ad6f9d424af"

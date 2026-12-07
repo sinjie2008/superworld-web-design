@@ -1,3 +1,4 @@
+import { applicationDiagram } from "./application-diagrams.js";
 import marketsTemplate from "../../pages/layouts/market-application.html";
 import {
   applicationMarkets,
@@ -118,29 +119,14 @@ function explodedViewReference(reference) {
 }
 
 function publishedExplodedView(system, illustration) {
-  const markers =
-    illustration.hotspots
-      ?.map(({ blockId, x, y, label, labelPosition }) => {
-        const index = system.modules.findIndex((block) => block.id === blockId);
-        if (index < 0) return "";
-        const id = cardId(system, system.modules[index]);
-        const labelX = labelPosition?.x ?? x;
-        const labelY = labelPosition?.y ?? y;
-        const leader = labelPosition ? `<svg class="market-hotspot-leader" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <line x1="${x}" y1="${y}" x2="${labelX}" y2="${labelY}" vector-effect="non-scaling-stroke"></line>
-          </svg>` : "";
-        const markerClass = labelPosition ? " has-leader" : "";
-        return `${leader}<a class="hotspot-link market-physical-hotspot${markerClass}" href="#${id}" data-open-card="${id}" style="left:${labelX}%;top:${labelY}%" aria-label="${index + 1}. ${escapeHtml(label)}"><span>${index + 1}</span></a>`;
-      })
-      .join("") || "";
+  const markers = (illustration.hotspots || []).flatMap(({ blockId, x, y, label, labelPosition }) => {
+    const index = system.modules.findIndex((block) => block.id === blockId);
+    if (index < 0) return [];
+    return [{ blockId, label, x, y, pinX: labelPosition?.x, pinY: labelPosition?.y,
+      id: cardId(system, system.modules[index]), number: index + 1 }];
+  });
   const note = illustration.note ? " " + escapeHtml(illustration.note) : "";
-  return `<div class="system-hotspot-stage has-system-image" style="--market-image-ratio:${illustration.width}/${illustration.height}">
-        <div class="system-hotspot-image has-image market-image-frame">
-            <img src="${illustration.path}?v=${illustration.revision}" alt="${escapeHtml(illustration.alt)}" width="${illustration.width}" height="${illustration.height}" loading="lazy">
-          ${markers}
-        </div>
-        <div class="system-hotspot-image market-stage-placeholder" data-system-image-fallback hidden>Exploded view unavailable</div>
-      </div>
+  return `${applicationDiagram(system.id, illustration, markers, { title: system.title, fallback: true })}
       <p class="market-image-credit">
         Representative engineering illustration.${note}
       </p>`;

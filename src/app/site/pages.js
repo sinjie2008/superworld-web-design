@@ -12,6 +12,7 @@ import marketTemplate0 from "../../pages/applications/consumer.html";
 import marketTemplate1 from "../../pages/applications/healthcare.html";
 import marketTemplate2 from "../../pages/applications/industrial.html";
 import marketTemplate3 from "../../pages/applications/smart-home.html";
+import { legacyApplicationDiagrams } from "./application-diagrams.js";
 import { marketPageSlots } from "./market-pages.js";
 
 import { matchProductRoute } from "../product-catalog.js";
@@ -654,6 +655,9 @@ export class PageRegistry {
     path = path.replace(/\/+$/, "") || "/";
     const marketSlots = marketPageSlots(path, search, replaceSlot);
     if (marketSlots) return marketSlots;
+    if (path === "/applications/automotive" || path === "/applications/communication") {
+      return legacyApplicationDiagrams(path);
+    }
     if (path === "/news") return newsSlots(search);
     if (path === "/locations") return locationSlots(search);
     if (path === "/support") return supportSlots(search);

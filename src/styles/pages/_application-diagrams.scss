@@ -1,0 +1,179 @@
+@use "../base/scope";
+@use "../tokens" as *;
+
+@include scope.within {
+  #systemTabsRoot .system-hotspot-stage.has-system-image.application-diagram {
+    display: block;
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    outline: 1px solid var(--line);
+    width: min(1320px, calc(100vw - var(--gutter) * 2));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    container-type: inline-size;
+  }
+
+  #systemTabsRoot .application-diagram .system-hotspot-image.has-image.diagram-art {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: var(--market-image-ratio);
+    overflow: hidden;
+    border: 0;
+    background: #fff;
+
+    &[hidden] { display: none; }
+
+    > img {
+      display: block;
+      position: absolute;
+      inset: var(--diagram-art-inset);
+      width: calc(100% - 2 * var(--diagram-art-inset));
+      height: calc(100% - 2 * var(--diagram-art-inset));
+      max-height: none;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+
+  .application-diagram {
+    .diagram-leaders,
+    .diagram-name {
+      display: none;
+    }
+
+    .diagram-leaders {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      fill: none;
+      color: #20282d;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+
+      .diagram-leader-halo {
+        stroke: #fff;
+        stroke-width: 3.6;
+      }
+    }
+
+    .diagram-pin-leaders { display: block; }
+
+    .diagram-name,
+    .diagram-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #111;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .diagram-name {
+      z-index: 2;
+      left: var(--label-x);
+      top: var(--label-y);
+      width: max-content;
+      white-space: nowrap;
+      padding: 2px 4px;
+      background: rgba(255, 255, 255, .93);
+      font-family: $font-heading;
+      font-size: clamp(.75rem, 1.27cqi, 1.0625rem);
+      font-weight: 700;
+      line-height: 1.12;
+
+      &.from-left { transform: translate(0, -50%); }
+      &.from-right { transform: translate(-100%, -50%); }
+      &.from-top { transform: translate(-50%, 0); }
+      &.from-bottom { transform: translate(-50%, -100%); }
+    }
+
+    .diagram-pin,
+    .diagram-key-number {
+      display: grid;
+      place-items: center;
+      border: 1px solid #263137;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      font-family: $font-body;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .diagram-pin {
+      z-index: 3;
+      left: var(--pin-x);
+      top: var(--pin-y);
+      width: clamp(16px, 3.35cqi, 32px);
+      height: clamp(16px, 3.35cqi, 32px);
+      font-size: clamp(.5625rem, 1.22cqi, .8125rem);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .24);
+    }
+
+    .diagram-name:hover,
+    .diagram-name:focus-visible {
+      color: #175a38;
+    }
+
+    .diagram-pin:hover,
+    .diagram-pin:focus-visible,
+    .diagram-key a:hover .diagram-key-number,
+    .diagram-key a:focus-visible .diagram-key-number {
+      background: #111;
+      color: #fff;
+    }
+
+    .diagram-key {
+      padding: 4px 10px 10px;
+    }
+
+    .diagram-art[hidden] ~ .diagram-key { display: none; }
+
+    .diagram-key ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .diagram-key a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 5px 2px;
+      color: #111;
+      font: 600 .875rem/1.25 $font-body;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+
+    .diagram-key-number {
+      flex: 0 0 22px;
+      height: 22px;
+      font-size: .6875rem;
+    }
+
+    @container (min-width: 680px) {
+
+      .diagram-name,
+      .diagram-leaders { display: block; }
+      .diagram-art ~ .diagram-key { display: none; }
+    }
+  }
+}
