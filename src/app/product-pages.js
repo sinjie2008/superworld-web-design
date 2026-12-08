@@ -46,7 +46,7 @@ function showCatalogRouteStatus(main, { state, message, retry }) {
   let panel = main.querySelector("[data-catalog-route-status]");
   if (!panel) {
     panel = document.createElement("div");
-    panel.className = "a4k-series-status";
+    panel.className = "series-detail-status";
     panel.dataset.catalogRouteStatus = "";
     main.prepend(panel);
   }
@@ -866,7 +866,7 @@ export class ProductPages {
         try { targetId = decodeURIComponent(targetId); } catch { /* Keep the literal fragment. */ }
         const target = [...main.querySelectorAll("[id]")].find((element) => element.id === targetId) || document.getElementById(targetId);
         if (target && route.type === "series" && target.closest("[data-series-content]")) {
-          const nav = main.querySelector(".a4k-section-nav-wrap");
+          const nav = main.querySelector(".series-detail-section-nav-wrap");
           const stickyTop = parseFloat(getComputedStyle(nav || document.body).top) || 0;
           const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0;
           const offset = nav ? Math.max(stickyTop, headerBottom) + nav.offsetHeight + 16 : headerBottom + 16;
@@ -1123,8 +1123,8 @@ export class ProductPages {
     const sectionButtons = [...main.querySelectorAll("[data-a4k-section]")];
     const sections = new Map([...main.querySelectorAll("[data-series-content] > section")]
       .map((section) => [section.id, section]));
-    const sectionNav = main.querySelector(".a4k-section-nav");
-    const sectionNavWrap = main.querySelector(".a4k-section-nav-wrap");
+    const sectionNav = main.querySelector(".series-detail-section-nav");
+    const sectionNavWrap = main.querySelector(".series-detail-section-nav-wrap");
     const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     let arrowScrollTimer;
     main.querySelectorAll("[data-a4k-nav-step]").forEach((button) =>
@@ -1245,8 +1245,8 @@ export class ProductPages {
     };
     wrapper.replaceChildren();
     wrapper.dataset.catalogApiPath = context.apiPath;
-    const tools = make("div", "a4k-table-tools");
-    const searchBox = make("div", "a4k-table-search");
+    const tools = make("div", "series-detail-table-tools");
+    const searchBox = make("div", "series-detail-table-search");
     const search = make("input");
     search.type = "search";
     search.dataset.a4kSearch = "";
@@ -1257,13 +1257,13 @@ export class ProductPages {
     searchButton.type = "button";
     searchButton.dataset.a4kSearchAction = "";
     tools.append(searchBox, searchButton);
-    const filterDetails = make("details", "a4k-table-filters");
+    const filterDetails = make("details", "series-detail-table-filters");
     filterDetails.append(make("summary", "", "Filter specifications"));
-    const filterGrid = make("div", "a4k-filter-grid");
+    const filterGrid = make("div", "series-detail-filter-grid");
     const filterControls = [];
     facets.forEach((facet) => {
       if (!facet?.key || facet.type === "file" || /^(?:media\.|file\.)/.test(facet.key) || !Array.isArray(facet.values) || !facet.values.length) return;
-      const label = make("label", "a4k-filter");
+      const label = make("label", "series-detail-filter");
       const caption = make("span", "", facet.label || productFieldLabel({ key: facet.key, label: facet.label }));
       const select = make("select");
       select.setAttribute("aria-label", `Filter by ${caption.textContent}`);
@@ -1295,7 +1295,7 @@ export class ProductPages {
     } else {
       filterDetails.remove();
     }
-    const inquiryButton = make("button", "a4k-primary", "Inquire Selected");
+    const inquiryButton = make("button", "series-detail-primary", "Inquire Selected");
     inquiryButton.type = "button";
     inquiryButton.dataset.a4kInquiry = "";
     const lossButton = context.lossSupported ? make("button", "", "Analyze Losses") : null;
@@ -1305,13 +1305,13 @@ export class ProductPages {
     }
     tools.append(inquiryButton);
     if (lossButton) tools.append(lossButton);
-    const help = make("p", "a4k-table-selection");
+    const help = make("p", "series-detail-table-selection");
     help.setAttribute("role", "status");
     help.setAttribute("aria-live", "polite");
-    const selectedPartsLabel = make("span", "a4k-selected-parts");
+    const selectedPartsLabel = make("span", "series-detail-selected-parts");
     selectedPartsLabel.dataset.a4kSelectedParts = "";
     help.append(document.createTextNode("Selected: "), selectedPartsLabel);
-    const tableWrap = make("div", "a4k-table-wrap");
+    const tableWrap = make("div", "series-detail-table-wrap");
     const table = make("table");
     table.setAttribute("role", "table");
     table.setAttribute("aria-label", `${context.name} Specifications`);
@@ -1326,7 +1326,7 @@ export class ProductPages {
     let hasDownloads = Boolean(verifiedSeriesPdf || hasPartDownloads);
     const headings = ["Select", "Part Number", ...fields.map((field) => productFieldLabel(field)), ...(hasDownloads ? ["Download"] : [])];
     headings.forEach((heading, index) => {
-      const th = make("th", index === 0 ? "a4k-select-cell" : "", heading);
+      const th = make("th", index === 0 ? "series-detail-select-cell" : "", heading);
       th.scope = "col";
       th.setAttribute("role", "columnheader");
       headRow.append(th);
@@ -1336,13 +1336,13 @@ export class ProductPages {
     tbody.setAttribute("role", "rowgroup");
     table.append(thead, tbody);
     tableWrap.append(table);
-    const lossPanel = make("div", "a4k-table-losses a4k-loss-result");
+    const lossPanel = make("div", "series-detail-table-losses series-detail-loss-result");
     lossPanel.dataset.a4kTableLossPanel = "";
     lossPanel.hidden = true;
     lossPanel.setAttribute("role", "status");
     lossPanel.setAttribute("aria-live", "polite");
-    const footer = make("div", "a4k-table-footer");
-    const pageSizeLabel = make("label", "a4k-page-size", "Show ");
+    const footer = make("div", "series-detail-table-footer");
+    const pageSizeLabel = make("label", "series-detail-page-size", "Show ");
     const pageSizeSelect = make("select");
     pageSizeSelect.setAttribute("aria-label", "Parts per page");
     [10, 25, 50, 100].forEach((size) => {
@@ -1356,7 +1356,7 @@ export class ProductPages {
     const pageInfo = make("span");
     pageInfo.setAttribute("role", "status");
     pageInfo.setAttribute("aria-live", "polite");
-    const pagination = make("nav", "a4k-pagination");
+    const pagination = make("nav", "series-detail-pagination");
     pagination.setAttribute("aria-label", `${context.name} part pages`);
     const previous = make("button", "", "Previous");
     previous.type = "button";
@@ -1365,11 +1365,11 @@ export class ProductPages {
     next.type = "button";
     pagination.append(previous, pageLabel, next);
     footer.append(pageSizeLabel, pageInfo, pagination);
-    const compareBar = make("div", "a4k-compare-bar");
-    const compareLabel = make("span", "a4k-compare-selection");
+    const compareBar = make("div", "series-detail-compare-bar");
+    const compareLabel = make("span", "series-detail-compare-selection");
     compareLabel.setAttribute("aria-live", "polite");
     compareLabel.setAttribute("role", "status");
-    const compareAction = make("a", "button a4k-primary", "Go to Inquiry");
+    const compareAction = make("a", "button series-detail-primary", "Go to Inquiry");
     compareAction.href = "/inquiry";
     compareAction.dataset.link = "";
     compareAction.dataset.seriesEnquiry = "";
@@ -1379,7 +1379,7 @@ export class ProductPages {
     const missingRequired = fields.filter((field) => field.required &&
       !facets.some((facet) => facet.key === field.key && facet.values.some((option) => facetValue(option) !== null)));
     if (missingRequired.length) {
-      const message = make("p", "a4k-table-status",
+      const message = make("p", "series-detail-table-status",
         "Required specification data is missing for " + missingRequired.map(productFieldLabel).join(", ") + ".");
       message.setAttribute("role", "status");
       wrapper.append(message);
@@ -1387,7 +1387,7 @@ export class ProductPages {
     wrapper.append(help, tableWrap, lossPanel, footer, compareBar);
     const seriesPdf = verifiedSeriesPdf;
     const main = wrapper.closest("main");
-    const mediaStatus = make("span", "a4k-download-status");
+    const mediaStatus = make("span", "series-detail-download-status");
     mediaStatus.setAttribute("role", "status");
     mediaStatus.setAttribute("aria-live", "polite");
     help.append(mediaStatus);
@@ -1465,7 +1465,7 @@ export class ProductPages {
         row.dataset.a4kRow = "";
         row.dataset.productId = String(part.id);
         row.dataset.productSku = String(part.sku);
-        const selectCell = make("td", "a4k-select-cell");
+        const selectCell = make("td", "series-detail-select-cell");
         selectCell.dataset.label = "Select";
         const checkbox = make("input");
         checkbox.type = "checkbox";
@@ -1479,7 +1479,7 @@ export class ProductPages {
         const partImageAsset = partMediaAsset(part, context.allFields, "image", context.mediaDetails !== undefined);
         const imageAsset = partImageAsset || seriesImage;
         if (imageAsset) {
-          const image = make("img", "a4k-part-image");
+          const image = make("img", "series-detail-part-image");
           image.alt = imageAsset.alt || "";
           image.width = 80;
           image.height = 80;
@@ -1495,7 +1495,7 @@ export class ProductPages {
           image.src = imageAsset.url;
           identity.append(image);
         }
-        const link = make("a", "a4k-part-link", part.sku);
+        const link = make("a", "series-detail-part-link", part.sku);
         link.href = "#specifications";
         identity.append(link);
         row.append(identity);
@@ -1505,11 +1505,11 @@ export class ProductPages {
           cell.dataset.productField = field.key;
           const raw = part.values?.[field.key];
           const valueState = catalogValueState(raw);
-          const value = make("span", "a4k-cell-value", valueState === "available" ? tableDisplayValue(raw, field) : valueState === "invalid" ? "Unavailable" : "—");
+          const value = make("span", "series-detail-cell-value", valueState === "available" ? tableDisplayValue(raw, field) : valueState === "invalid" ? "Unavailable" : "—");
           cell.append(value);
           row.append(cell);
         });
-        const downloadCell = make("td", "a4k-download-cell");
+        const downloadCell = make("td", "series-detail-download-cell");
         downloadCell.dataset.label = "Download";
         if (hasDownloads) {
           const partPdfs = partMediaAssets(part, context.allFields, "pdf", context.mediaDetails !== undefined)

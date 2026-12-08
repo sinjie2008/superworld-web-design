@@ -612,6 +612,10 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
       border: 0;
       font-weight: 700;
       text-align: center;
+
+      &:hover {
+        background-color: transparent;
+      }
     }
 
     &-icon {
@@ -1210,7 +1214,6 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
           height: auto;
           border: 0;
           padding: 0;
-          background: transparent;
         }
 
         &.inquiry-select-column, &[data-column="pdfDownload"] {

@@ -2,6 +2,10 @@
 @use "../tokens" as *;
 @use "../components/search-icon";
 @include scope.within {
+  .news-page [data-background-hero] {
+    --page-hero-gap: clamp(var(--space-8), 4vw, var(--space-12));
+  }
+
   #main-content.event-calendar-page .anchor-nav {
     @media (min-width: 1025px) {
       padding: 34px 0;
@@ -23,7 +27,7 @@
       padding-top: 0;
     }
 
-    [data-a4k-product-table] .a4k-table-wrap {
+    [data-a4k-product-table] .series-detail-table-wrap {
       @media (max-width: 1024px) {
         tr[data-a4k-row] {
           row-gap: var(--space-2);
@@ -34,17 +38,17 @@
           min-height: var(--touch-target);
           padding-right: calc(var(--touch-target) + var(--space-2));
 
-          &:has(.a4k-part-image) {
+          &:has(.series-detail-part-image) {
             min-height: 96px;
           }
         }
 
-        td.a4k-select-cell {
+        td.series-detail-select-cell {
           z-index: 1;
           align-self: start;
         }
 
-        tr[data-a4k-row] > td:nth-child(n + 3):not(.a4k-download-cell, [data-label="Download"]) {
+        tr[data-a4k-row] > td:nth-child(n + 3):not(.series-detail-download-cell, [data-label="Download"]) {
           display: grid;
           grid-column: 1 / -1;
           grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
@@ -62,7 +66,7 @@
           }
         }
 
-        td:is(.a4k-download-cell, [data-label="Download"]) {
+        td:is(.series-detail-download-cell, [data-label="Download"]) {
           grid-column: 1 / -1;
           padding-top: var(--space-2);
         }
@@ -1566,17 +1570,17 @@
   }
 
   .news-detail-page {
-    .news-article-body .a4k-table-wrap th {
+    .news-article-body .series-detail-table-wrap th {
       background-color: #4c77bb;
       color: #fff;
     }
 
-    .news-article-body .a4k-table-wrap tbody tr:nth-child(even) {
+    .news-article-body .series-detail-table-wrap tbody tr:nth-child(even) {
       background-color: #fff;
     }
 
-    .news-article-body .a4k-table-wrap th,
-    .news-article-body .a4k-table-wrap td {
+    .news-article-body .series-detail-table-wrap th,
+    .news-article-body .series-detail-table-wrap td {
       border-color: #111;
     }
 

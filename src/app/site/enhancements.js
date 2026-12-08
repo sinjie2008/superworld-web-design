@@ -314,16 +314,6 @@ const coreProductArtwork = {
   general: ["emc", "magnetic", "transformers", "wireless", "general"],
   automotive: ["auto-emc", "auto-magnetic", "auto-beads", "auto-transformers", "wireless"],
 };
-const companyProductArtwork = {
-  general: [
-    "/assets/a4k-product.webp",
-    homeArtwork + "release-pha0301s.webp",
-    homeArtwork + "release-efdb5hsf.webp",
-    homeArtwork + "catalog-wireless-tx.webp",
-    homeArtwork + "release-pia0603s.webp",
-  ],
-  automotive: coreProductArtwork.automotive.map((name) => homeArtwork + "family-" + name + ".webp"),
-};
 const industryArtwork = ["automotive", "communication", "consumer", "healthcare", "industrial", "smart-home"];
 const industryAlt = [
   "Passenger vehicle and an electronic control module",
@@ -338,13 +328,10 @@ const homeImage = (path, alt, width, height) =>
   '<img src="' + path + '" alt="' + escapeHtml(alt) + '" width="' + width
   + '" height="' + height + '" loading="lazy" decoding="async">';
 
-const cardMarkup = ([title, copy, href], artwork, companyAsset = false) => {
+const cardMarkup = ([title, copy, href], artwork) => {
   return (
     '<article class="media-card slide">' +
-    (artwork && companyAsset
-      ? '<div class="ph company-product-visual image-cover">' +
-        homeImage(artwork, "Representative " + title, 480, 330) + '</div>'
-      : artwork
+    (artwork
       ? '<div class="ph soft image-cover">' +
         homeImage(homeArtwork + "family-" + artwork + ".webp", "Representative illustration of " + title, 480, 330) + '</div>'
       : ph("soft image-cover", title + " Image", 320, 220, title + "\nImage")) +
@@ -771,7 +758,7 @@ class ProductCarouselController {
       this.productType = nextType;
       this.activeIndex = 0;
       track.innerHTML = PRODUCT_SETS[this.productType]
-        .map((item, index) => cardMarkup(item, companyProductArtwork[this.productType][index], true))
+        .map((item, index) => cardMarkup(item, coreProductArtwork[this.productType][index]))
         .join("");
       tabs.forEach((tab) => {
         const active = tab.dataset.companyProductTab === this.productType;

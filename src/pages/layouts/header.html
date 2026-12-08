@@ -1,10 +1,16 @@
 <header class="site-header">
   <div class="utility">
     <nav class="container" aria-label="Utility navigation">
-      <button type="button" data-menu="about">About <span class="menu-caret">⌄</span></button>
-      <a data-link class="nav-link" href="/news/event-calendar">Events</a>
-      <button type="button" data-menu="support">Support <span class="menu-caret">⌄</span></button>
-      <button type="button" data-menu="language">EN <span class="menu-caret">⌄</span></button>
+      <button type="button" data-menu="about" data-mobile-order="1" data-mobile-label="About Us">
+        About <span class="menu-caret">⌄</span>
+      </button>
+      <a data-link class="nav-link" href="/news/event-calendar" data-mobile-order="6">Events</a>
+      <button type="button" data-menu="support" data-mobile-order="7">
+        Support <span class="menu-caret">⌄</span>
+      </button>
+      <button type="button" data-menu="language" data-language-code="EN">
+        EN <span class="menu-caret">⌄</span>
+      </button>
     </nav>
   </div>
   <div class="primary-nav">
@@ -24,7 +30,8 @@
         type="button"
         aria-label="Open navigation"
         aria-expanded="false"
-        aria-controls="primary-navigation"
+        aria-controls="mobile-navigation"
+        aria-haspopup="dialog"
       >
         <svg
           aria-hidden="true"
@@ -39,12 +46,14 @@
         </svg>
       </button>
       <nav id="primary-navigation" class="nav-list" aria-label="Main navigation">
-        <button class="nav-menu-button" type="button" data-menu="products">
+        <button class="nav-menu-button" type="button" data-menu="products" data-mobile-order="2">
           Our Products <span class="menu-caret">⌄</span>
         </button>
-        <a data-link class="nav-link" href="/applications">Applications</a>
-        <a data-link class="nav-link" href="/tools/spec-search">Tools</a>
-        <button class="nav-menu-button" type="button" data-menu="news">News</button>
+        <a data-link class="nav-link" href="/applications" data-mobile-order="3">Applications</a>
+        <a data-link class="nav-link" href="/tools/spec-search" data-mobile-order="4">Tools</a>
+        <button class="nav-menu-button" type="button" data-menu="news" data-mobile-order="5">
+          News
+        </button>
       </nav>
     </div>
   </div>
@@ -59,7 +68,14 @@
   </nav>
   <nav class="mega-panel" data-panel="support" aria-label="Support navigation">
     <div class="container mega-inner simple">
-      <a data-link class="" href="/support?type=Request%20for%20Quotation">Request for Quotation</a>
+      <a
+        data-link
+        class=""
+        href="/support?type=Request%20for%20Quotation"
+        data-mobile-landing="General Inquiry"
+        data-mobile-rfq
+        >Request for Quotation</a
+      >
       <a data-link class="" href="/support?type=Technical%20Support">Technical Support</a>
       <a data-link class="" href="/support?type=Quality%20%2F%20Complaint">Quality / Complaint</a>
       <a data-link class="" href="/locations">Service & Sales Offices</a>
@@ -67,7 +83,7 @@
   </nav>
   <div class="mega-panel" data-panel="language">
     <div class="container mega-inner languages">
-      <button type="button" data-language="English">English</button
+      <button type="button" data-language="English" data-language-code="EN">English</button
       ><button type="button" data-language="Chinese (Simplified)">Chinese (Simplified)</button>
       <button type="button" data-language="Chinese (Traditional)">Chinese (Traditional)</button
       ><button type="button" data-language="German">German</button>
@@ -86,7 +102,9 @@
     <div class="container mega-inner news-mega">
       <div class="mega-column">
         <p class="mega-heading">Company News</p>
-        <a data-link class="" href="/news?category=announcements">Announcements</a>
+        <a data-link class="" href="/news?category=announcements" data-mobile-landing="Latest News"
+          >Announcements</a
+        >
         <a data-link class="" href="/news?category=csr">CSR</a>
         <a data-link class="" href="/news?category=business&subcategory=business"
           >Business Updates</a
@@ -194,4 +212,96 @@ Event"
       </div>
     </div>
   </nav>
+  <dialog id="mobile-navigation" class="mobile-navigation" aria-label="Site navigation">
+    <div class="mobile-navigation__panel" tabindex="-1" autofocus>
+      <div class="mobile-navigation__content">
+        <div class="mobile-navigation__languages">
+          <button
+            class="mobile-navigation__language-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-navigation-languages"
+            data-mobile-language-toggle
+          ></button>
+          <div
+            id="mobile-navigation-languages"
+            class="mobile-navigation__language-options"
+            role="group"
+            aria-label="Website languages"
+            hidden
+          ></div>
+        </div>
+        <p class="mobile-navigation__status" data-mobile-language-status role="status"></p>
+        <div class="mobile-navigation__controls">
+          <label class="mobile-navigation__search">
+            <input
+              type="search"
+              aria-label="Search navigation"
+              placeholder="Searching ..."
+              autocomplete="off"
+              spellcheck="false"
+              data-mobile-search
+            />
+            <svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="10.5" cy="10.5" r="5.5" />
+              <path d="m15 15 6 6" />
+            </svg>
+          </label>
+          <button
+            class="mobile-navigation__close"
+            type="button"
+            aria-label="Close navigation"
+            data-mobile-close
+          >
+            <svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-navigation__nav" aria-label="Mobile navigation">
+          <ul class="mobile-navigation__list"></ul>
+          <p class="mobile-navigation__status" data-mobile-search-status role="status"></p>
+        </nav>
+        <div class="mobile-navigation__footer" data-mobile-footer>
+          <div class="mobile-navigation__signature" data-mobile-signature>
+            <div class="socials mobile-navigation__socials" role="group" aria-label="Social links">
+              <a
+                class="mobile-navigation__social-link"
+                href="https://www.superworld.com.sg/wp-content/uploads/2024/03/wechat_QR.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Superworld WeChat QR code"
+              ></a>
+              <a
+                class="mobile-navigation__social-link"
+                href="https://www.linkedin.com/company/superworld-electronics/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Superworld on LinkedIn"
+              ></a>
+            </div>
+          </div>
+          <p class="mobile-navigation__copyright"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </header>

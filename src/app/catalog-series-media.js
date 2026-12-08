@@ -28,9 +28,9 @@ export function imageNode(asset, alt, { lazy = true, signal, onError }) {
 export function mediaPanels({ image, model, name, signal, onEmpty }) {
   if (!image && !model) return null;
   const root = document.createElement("div");
-  root.className = "a4k-product-media";
+  root.className = "series-detail-product-media";
   const toggle = document.createElement("div");
-  toggle.className = "a4k-media-toggle";
+  toggle.className = "series-detail-media-toggle";
   toggle.setAttribute("role", "group");
   toggle.setAttribute("aria-label", "Product media view");
   const items = new Map();
@@ -87,7 +87,7 @@ export function mediaPanels({ image, model, name, signal, onEmpty }) {
 
   function addPanel(kind, label, key) {
     const panel = document.createElement("div");
-    panel.className = "a4k-media-panel";
+    panel.className = "series-detail-media-panel";
     panel.id = "series-media-" + kind;
     panel.dataset.a4kPanel = kind;
     panel.dataset.catalogContentBound = key;

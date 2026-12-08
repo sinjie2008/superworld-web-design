@@ -312,10 +312,10 @@ assert.doesNotMatch(
   /@import\b/,
   "styles.scss must use Sass modules instead of deprecated @import",
 );
-assert.match(documentLayoutSource, /\/styles\.css\?v=248/);
-assert.match(documentLayoutSource, /\/spec-search\.css\?v=118/);
+assert.match(documentLayoutSource, /\/styles\.css\?v=261/);
+assert.match(documentLayoutSource, /\/spec-search\.css\?v=120/);
 assert.match(documentLayoutSource, /\/spec-search\.js\?v=110/);
-assert.match(documentLayoutSource, /\/app\.js\?v=202/);
+assert.match(documentLayoutSource, /\/app\.js\?v=212/);
 
 const { stdout: lifecycleOutput } = await execFileAsync(process.execPath, [lifecycleCheckPath], {
   cwd: projectRoot,
@@ -445,10 +445,10 @@ for (const [route, metadata] of Object.entries(PAGE_METADATA)) {
   );
   assert.doesNotMatch(html, /<!--APP_SLOT:/, `${route} must not expose unresolved document slots`);
   if (route === "/") {
-    assert.match(html, new RegExp(`/styles\\.css\\?v=${buildMode === "dev" ? "dev-248" : "248"}`));
-    assert.match(html, /\/spec-search\.css\?v=118/);
+    assert.match(html, new RegExp(`/styles\\.css\\?v=${buildMode === "dev" ? "dev-261" : "261"}`));
+    assert.match(html, /\/spec-search\.css\?v=120/);
     assert.match(html, /\/spec-search\.js\?v=110/);
-    assert.match(html, new RegExp(`/app\\.js\\?v=${buildMode === "dev" ? "dev-202" : "202"}`));
+    assert.match(html, new RegExp(`/app\\.js\\?v=${buildMode === "dev" ? "dev-212" : "212"}`));
   }
   assert.equal(
     html.includes('content="noindex,follow"'),

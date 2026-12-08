@@ -1,4 +1,5 @@
 import { newsStateFromSearch, newsUrl, queryNews } from "../news-catalog.js";
+import { MobileNavigation } from "./mobile-navigation.js";
 import { renderNewsCategoryOptions, renderNewsResults, renderNewsYearOptions } from "./pages.js";
 
 const COMMUNICATION_SYSTEM_ORDER = Object.freeze(["server", "router", "settopbox"]);
@@ -481,7 +482,6 @@ class HeaderController {
     const state = this;
     const header = document.querySelector(".site-header");
     if (!header) return;
-    const toggle = header.querySelector(".mobile-toggle");
     const buttons = [...header.querySelectorAll("[data-menu]")];
     const abortController = new AbortController();
     const options = { signal: abortController.signal };
@@ -496,22 +496,15 @@ class HeaderController {
     headerObserver.observe(header);
     state.cleanups.push(() => headerObserver.disconnect());
     const syncMenuSurface = () => header.classList.toggle("has-open-menu",
-      header.classList.contains("mobile-open") || buttons.some(button => button.getAttribute("aria-expanded") === "true"));
+      buttons.some(button => button.getAttribute("aria-expanded") === "true"));
     const closeMegaPanels = () => {
       header.querySelectorAll(".mega-panel").forEach((panel) => panel.classList.remove("is-open"));
       buttons.forEach((button) => button.setAttribute("aria-expanded", "false"));
       syncMenuSurface();
     };
-    const setMobileOpen = (open) => {
-      header.classList.toggle("mobile-open", open);
-      toggle?.setAttribute("aria-expanded", String(open));
-      toggle?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-      if (!open) closeMegaPanels();
-      syncMenuSurface();
-    };
-    toggle?.addEventListener("click", () => {
-      setMobileOpen(!header.classList.contains("mobile-open"));
-    }, options);
+    const mobileNavigation = new MobileNavigation(header, closeMegaPanels);
+    mobileNavigation.initialize();
+    state.cleanups.push(() => mobileNavigation.destroy());
     buttons.forEach((btn) => {
       const panel = header.querySelector(`[data-panel="${btn.dataset.menu}"]`);
       if (panel) {
@@ -534,21 +527,16 @@ class HeaderController {
       }, options);
     });
     document.addEventListener("click", (event) => {
-      if (!header.contains(event.target)) setMobileOpen(false);
+      if (!header.contains(event.target)) closeMegaPanels();
     }, options);
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       const expandedButton = buttons.find((button) => button.getAttribute("aria-expanded") === "true");
-      if (header.classList.contains("mobile-open")) {
-        setMobileOpen(false);
-        toggle?.focus();
-      } else if (expandedButton) {
+      if (expandedButton) {
         closeMegaPanels();
         expandedButton.focus();
       }
     }, options);
-    const compactNavigation = window.matchMedia("(max-width: 820px)");
-    compactNavigation.addEventListener("change", () => setMobileOpen(false), options);
     syncHeader();
     this.sliders = [...document.querySelectorAll("[data-mega-news-slider]")].map(
       (root) => new MegaNewsSliderWidget(root),

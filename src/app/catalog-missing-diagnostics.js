@@ -209,7 +209,7 @@ export class CatalogMissingDiagnostics {
   }
 
   field(element, { node, part, field, value, rendered, source, content, metadata = false }) {
-    if (element?.matches(".a4k-spec-mini b")) element = element.parentElement;
+    if (element?.matches(".series-detail-spec-mini b")) element = element.parentElement;
     this.set(element, {
       node, part, content: content || field?.label || field?.key || "Product value",
       field: field?.key, source, editor: metadata ? "metadata" : "attribute",
@@ -318,7 +318,7 @@ export class CatalogMissingDiagnostics {
 
   series(main, detail, embedded = false) {
     if (embedded) return;
-    const overview = main.querySelector(".a4k-intro p");
+    const overview = main.querySelector(".series-detail-intro p");
     const notes = detail.metadata.find((field) => field.key === "series_notes");
     this.set(overview, {
       node: detail.resource,

@@ -14,7 +14,6 @@ const SECTION_LABELS = {
 };
 
 const FILE_INFO = {
-  series_product_spec: ["datasheet", "Datasheet PDF"],
   download_brochure_pdf: ["brochure", "Product Brochure PDF"],
   download_application_note_pdf: ["application-note", "Application Note PDF"],
   series_model_3d: ["model", "3D Model (GLB)"],
@@ -44,7 +43,7 @@ function bound(node, field) {
 }
 
 function section(id, withHeading = true) {
-  const node = element("section", id === "overview" ? "a4k-hero" : "a4k-section");
+  const node = element("section", id === "overview" ? "series-detail-hero" : "series-detail-section");
   node.id = id;
   node.dataset.sectionIdPreserve = "";
   if (withHeading) node.append(element("h2", null, SECTION_LABELS[id]));
@@ -52,7 +51,7 @@ function section(id, withHeading = true) {
 }
 
 function statusPanel(state, message, retry) {
-  const node = element("div", "a4k-series-status");
+  const node = element("div", "series-detail-status");
   node.dataset.seriesState = state;
   node.setAttribute("role", state === "error" ? "alert" : "status");
   node.append(element("p", null, message));
@@ -117,6 +116,7 @@ function specificationSummary(items) {
   const seen = new Set();
   for (const specification of items) {
     const key = meaningfulText(specification?.key);
+    if (key === "series_product_type" || key === "dimensions") continue;
     const value = summaryDisplay(specification);
     const label = meaningfulText(specification?.label);
     if (key === null || label === null || value === null || seen.has(key)) continue;
@@ -203,7 +203,7 @@ function compliance(fields) {
     badges.push(badge);
   }
   if (!badges.length) return null;
-  const region = element("div", "a4k-compliance");
+  const region = element("div", "series-detail-compliance");
   region.setAttribute("aria-label", "Product compliance status");
   const heading = element("div");
   heading.append(element("b", null, "Compliance"));
@@ -212,7 +212,7 @@ function compliance(fields) {
 }
 
 function fieldsList(rows, dimensions) {
-  const list = dimensions ? element("dl", "a4k-dimension-list") : element("ul");
+  const list = dimensions ? element("dl", "series-detail-dimension-list") : element("ul");
   for (const { label, value, key } of rows) {
     if (dimensions) list.append(element("dt", null, label), bound(element("dd", null, value), key));
     else {
@@ -230,14 +230,14 @@ function technicalSection(id, cards, { signal, onSectionChange }) {
   );
   if (!visible.length) return null;
   const region = section(id);
-  const grid = visible.length > 1 ? element("div", "a4k-two-col") : region;
+  const grid = visible.length > 1 ? element("div", "series-detail-two-col") : region;
   if (grid !== region) region.append(grid);
   for (const { title, rows = [], notes = [], drawings = [], dimensions = false } of visible) {
-    const card = element("article", dimensions || drawings.length ? "a4k-diagram-card" : "a4k-info-card");
+    const card = element("article", dimensions || drawings.length ? "series-detail-diagram-card" : "series-detail-info-card");
     card.append(element("h3", null, title));
     for (const note of notes) card.append(bound(element("p", null, note.value), note.key));
     for (const { asset, key, label, caption, captionKey } of drawings) {
-      const figure = bound(element("figure", dimensions ? "a4k-diagram-box" : null), key);
+      const figure = bound(element("figure", dimensions ? "series-detail-diagram-box" : null), key);
       figure.append(imageNode(asset, label, {
         signal,
         onError: () => {
@@ -356,8 +356,8 @@ function engineeringSections(detail, fields, lifecycle) {
 }
 
 function sectionNavigation(regions, previousNav) {
-  const wrap = element("div", "a4k-section-nav-wrap");
-  const nav = element("nav", "a4k-section-nav");
+  const wrap = element("div", "container series-detail-section-nav-wrap");
+  const nav = element("nav", "series-detail-section-nav");
   nav.setAttribute("aria-label", "Product detail sections");
   const active = previousNav?.querySelector('[aria-current="location"]')?.dataset.a4kSection;
   const current = regions.some(({ id }) => id === active) ? active : "overview";
@@ -373,7 +373,7 @@ function sectionNavigation(regions, previousNav) {
     nav.append(button);
   }
   const arrow = (step, label, glyph) => {
-    const button = element("button", "a4k-nav-arrow", glyph);
+    const button = element("button", "series-detail-nav-arrow", glyph);
     button.type = "button";
     button.dataset.a4kNavStep = String(step);
     button.setAttribute("aria-label", label);
@@ -386,27 +386,34 @@ function sectionNavigation(regions, previousNav) {
   return wrap;
 }
 
-function buildOverview(name, familyName, categoryName, fields) {
+function buildOverview(name, familyName, categoryName, fields, summary) {
   const overview = section("overview", false);
-  const heroCopy = element("div", "a4k-hero-copy");
+  const heroCopy = element("div", "series-detail-hero-copy");
   const details = element("div");
-  const heading = element("div", "a4k-heading-row");
-  heading.dataset.backgroundHero = "tools";
-  heading.dataset.heroVariant = "series";
+  const heading = element("div", "series-detail-heading-row");
   const title = element("h1");
   title.append(element("span", null, name));
   if (categoryName) title.append(element("small", null, categoryName));
   heading.append(title);
   if (familyName) heading.append(element("span", "tag", familyName));
-  const intro = element("div", "a4k-intro");
+  const intro = element("div", "series-detail-intro");
   const description = meaningfulText(fields.get("series_notes")?.value);
   if (description || categoryName) intro.append(
     element("strong", null, "Introduction"),
     bound(element("p", null, description || name + " is listed under " + categoryName + "."), description && "series_notes"),
   );
+  const productTypeSummary = Array.isArray(summary?.specificationSummary)
+    ? summary.specificationSummary.find((item) => item?.key === "series_product_type")
+    : null;
+  const productType = summaryDisplay(productTypeSummary) ?? meaningfulText(fields.get("series_product_type")?.value);
+  if (productType && productType.toLowerCase() !== categoryName?.trim().toLowerCase()) {
+    const type = element("p");
+    type.append(element("strong", null, "Product Type"), " ", bound(element("span", null, productType), "series_product_type"));
+    intro.append(type);
+  }
   const features = featureList(fields.get("series_features")?.value) ||
     featureList(["series_feature_1", "series_feature_2", "series_feature_3"].map((key) => fields.get(key)?.value));
-  if (features) intro.append(element("h2", "a4k-features-heading", "Features"), bound(features, "series_features"));
+  if (features) intro.append(element("h2", "series-detail-features-heading", "Features"), bound(features, "series_features"));
   details.append(heading);
   if (intro.childElementCount) details.append(intro);
   heroCopy.append(details);
@@ -420,8 +427,23 @@ function buildSpecifications(summary, tableState, summaryState, retry) {
   const region = section("specifications");
   const items = summary?.specificationSummary;
   const summaryUnavailable = summaryState === "error" || !Array.isArray(items);
-  const summaryGrid = summaryUnavailable ? null : valueGrid("a4k-summary-grid", specificationSummary(items));
-  if (summaryGrid) region.append(summaryGrid);
+  const summaryGrid = summaryUnavailable ? null : valueGrid("series-detail-summary-grid", specificationSummary(items));
+  if (summaryGrid) {
+    summaryGrid.tabIndex = 0;
+    summaryGrid.setAttribute("role", "region");
+    summaryGrid.setAttribute("aria-label", "Specifications summary");
+    summaryGrid.addEventListener("keydown", (event) => {
+      if (
+        (event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+        event.altKey || event.ctrlKey || event.metaKey ||
+        summaryGrid.scrollWidth <= summaryGrid.clientWidth
+      ) return;
+      event.preventDefault();
+      const direction = event.key === "ArrowLeft" ? -1 : 1;
+      summaryGrid.scrollBy({ left: direction * summaryGrid.firstElementChild.offsetWidth });
+    });
+    region.append(summaryGrid);
+  }
   const table = tableState === "available" ? element("div") : null;
   if (table) {
     table.dataset.a4kProductTable = "";
@@ -438,12 +460,12 @@ function buildSpecifications(summary, tableState, summaryState, retry) {
   return { region: region.childElementCount > 1 ? region : null, table };
 }
 
-function buildDownloads(fields, assets, downloadLink) {
+function buildDownloads(fields, assets, downloadLink, specUrl) {
   const region = section("downloads");
-  const grid = element("div", "a4k-download-grid");
+  const grid = element("div", "series-detail-download-grid");
   const usedUrls = new Set();
   for (const [key, asset] of assets) {
-    if (!asset || usedUrls.has(asset.url)) continue;
+    if (!asset || asset.url === specUrl || usedUrls.has(asset.url)) continue;
     usedUrls.add(asset.url);
     const [kind, title] = FILE_INFO[key] || ["document", meaningfulText(fields.get(key)?.label) || "Technical Document PDF"];
     const card = element("article");
@@ -451,9 +473,6 @@ function buildDownloads(fields, assets, downloadLink) {
     card.dataset.seriesDownloadUrl = asset.url;
     const copy = element("div");
     copy.append(element("h3", null, title));
-    const descriptionKey = "download_datasheet_description";
-    const description = key === "series_product_spec" ? meaningfulText(fields.get(descriptionKey)?.value) : null;
-    if (description !== null) copy.append(bound(element("p", null, description), descriptionKey));
     card.append(copy, downloadLink(key, key === "series_model_3d" ? "Download GLB" : "Download PDF", asset, card));
     grid.append(card);
   }
@@ -462,9 +481,9 @@ function buildDownloads(fields, assets, downloadLink) {
   return region;
 }
 
-function buildEnquiry(fields) {
+function buildEnquiry(fields, specDownload) {
   const region = section("enquiry", false);
-  const card = element("div", "a4k-selection-cta");
+  const card = element("div", "series-detail-selection-cta");
   const copy = element("div");
   copy.append(element("h2", null, "Need help selecting components for your design?"));
   const description = meaningfulText(fields.get("inquiry_support_description")?.value);
@@ -476,6 +495,11 @@ function buildEnquiry(fields) {
   link.dataset.link = "";
   link.dataset.seriesEnquiry = "";
   actions.append(link);
+  if (specDownload) {
+    const datasheetDescription = meaningfulText(fields.get("download_datasheet_description")?.value);
+    if (datasheetDescription !== null) specDownload.title = datasheetDescription;
+    actions.append(specDownload);
+  }
   card.append(copy, actions);
   region.append(card);
   return region;
@@ -490,10 +514,10 @@ export function renderSeriesContent(main, {
   const image = primaryMedia(detail, summary, "series_product_image", "image");
   const datasheet = primaryMedia(detail, summary, "series_product_spec", "pdf");
   const model = mediaFrom(detail, "series_model_3d", "glb");
-  const overview = buildOverview(name, familyName, categoryName, fields);
+  const overview = buildOverview(name, familyName, categoryName, fields, summary);
   const refreshNav = () => {
     if (signal?.aborted || !content.contains(overview)) return;
-    const previous = content.querySelector(".a4k-section-nav-wrap");
+    const previous = content.querySelector(".series-detail-section-nav-wrap");
     const focused = previous?.contains(document.activeElement)
       ? document.activeElement.dataset.a4kSection
       : null;
@@ -508,16 +532,16 @@ export function renderSeriesContent(main, {
     }
   };
 
-  const sidebar = element("aside", "a4k-product-card");
+  const sidebar = element("aside", "series-detail-product-card");
   sidebar.setAttribute("aria-label", "Product summary");
   const pruneSidebar = () => {
     if (sidebar.childElementCount === 0) sidebar.remove();
   };
   const media = mediaPanels({ image, model, name, signal, onEmpty: pruneSidebar });
   if (media) sidebar.append(media);
-  const mini = valueGrid("a4k-spec-mini", miniDimensions(summary, fields));
+  const mini = valueGrid("series-detail-spec-mini", miniDimensions(summary, fields));
   if (mini) sidebar.append(mini);
-  const status = element("p", "a4k-series-media-status");
+  const status = element("p", "series-detail-media-status");
   status.setAttribute("role", "status");
   status.hidden = true;
   const downloadTargets = [];
@@ -541,11 +565,13 @@ export function renderSeriesContent(main, {
         status.hidden = false;
         status.textContent = unavailable ? asset.filename + " is no longer available."
           : "Could not download " + asset.filename + ". Please try again.";
+        const enquiryContent = link.closest("#enquiry > .container");
         const downloadSection = link.closest("#downloads");
-        if (downloadSection && unavailable) downloadSection.before(status);
+        if (enquiryContent) enquiryContent.append(status);
+        else if (downloadSection && unavailable) downloadSection.before(status);
+        else if (unavailable) overview.after(status);
         else link.after(status);
         if (!unavailable) return;
-        if (!downloadSection) overview.after(status);
         main.dispatchEvent(new CustomEvent("series-download-invalid", { detail: { url: asset.url } }));
       },
     });
@@ -561,17 +587,20 @@ export function renderSeriesContent(main, {
   const specs = buildSpecifications(summary, tableState, summaryState, retry);
   const engineering = engineeringSections(detail, fields, { signal, onSectionChange: refreshNav });
   const assets = [
-    ["series_product_spec", datasheet],
     ...Object.keys(detail.media || {}).filter((key) => key.startsWith("download_"))
       .map((key) => [key, mediaFrom(detail, key, "pdf")]),
     ["series_model_3d", model],
   ];
-  const downloads = buildDownloads(fields, assets, downloadLink);
-  const enquiry = buildEnquiry(fields);
+  const downloads = buildDownloads(fields, assets, downloadLink, datasheet?.url);
+  const specDownload = datasheet && downloadLink("series_product_spec", "Download Spec", datasheet);
+  const enquiry = buildEnquiry(fields, specDownload);
 
   const regions = [overview, specs.region, ...engineering, downloads, enquiry].filter(Boolean);
   for (const region of regions) {
-    if (region.querySelector("[data-catalog-content-bound]")) region.dataset.catalogContentBound = "true";
+    const container = element("div", "container");
+    container.append(...region.childNodes);
+    region.append(container);
+    if (container.querySelector("[data-catalog-content-bound]")) region.dataset.catalogContentBound = "true";
   }
   content.replaceChildren(...regions, status);
   overview.after(sectionNavigation(regions));

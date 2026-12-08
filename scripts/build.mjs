@@ -57,7 +57,10 @@ const mode = parseMode(process.argv.slice(2));
 const isDevelopment = mode === "dev";
 
 function run(script, args = []) {
-  const result = script === esbuildCli ? spawnSync(script, args, { stdio: "inherit", cwd: projectRoot }) : spawnSync(process.execPath, [script, ...args], {
+  const useNativeCli = script === esbuildCli && process.platform !== "win32";
+  const command = useNativeCli ? script : process.execPath;
+  const commandArgs = useNativeCli ? args : [script, ...args];
+  const result = spawnSync(command, commandArgs, {
     stdio: "inherit",
     cwd: projectRoot,
   });
@@ -78,8 +81,8 @@ function documentVersionPlugin() {
           async ({ path }) => {
             let contents = readFileSync(path, "utf8");
             const productionVersions = [
-              ["/styles.css", "248"],
-              ["/app.js", "202"],
+              ["/styles.css", "261"],
+              ["/app.js", "212"],
             ];
 
             for (const [assetPath, version] of productionVersions) {
