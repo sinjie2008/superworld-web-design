@@ -1525,6 +1525,8 @@ class RegionalMapController {
         }
       });
     });
+    activate(0);
+
     const visibilityHandler = () => startAutoPlay();
     document.addEventListener("visibilitychange", visibilityHandler);
     this.observer = new IntersectionObserver(

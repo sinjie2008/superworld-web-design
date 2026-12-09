@@ -24,12 +24,16 @@
         </div>
         <div data-cart-container><!--APP_SLOT:INQUIRY_SUMMARY_CONTENT--></div>
       </div>
-      <section class="section inquiry-details">
-        <h2>INQUIRY DETAILS</h2>
-        <form class="inquiry-form" data-inquiry-form>
-          <div class="form-columns">
-            <div>
-              <h3>CONTACT DETAILS</h3>
+    </div>
+  </section>
+  <section class="section inquiry-details">
+    <div class="container">
+      <h2>INQUIRY DETAILS</h2>
+      <form class="inquiry-form" data-inquiry-form>
+        <div class="form-columns">
+          <div class="inquiry-form-group">
+            <h3>CONTACT DETAILS</h3>
+            <div class="inquiry-form-panel">
               <div class="field">
                 <label for="fullname">Full Name</label
                 ><input id="fullname" name="fullname" autocomplete="name" required />
@@ -55,8 +59,10 @@
                 />
               </div>
             </div>
-            <div>
-              <h3>BUSINESS / PROJECT INFO</h3>
+          </div>
+          <div class="inquiry-form-group">
+            <h3>BUSINESS / PROJECT INFO</h3>
+            <div class="inquiry-form-panel">
               <div class="form-grid-2">
                 <div class="field">
                   <label for="inquiry-company">Company Name</label
@@ -90,17 +96,26 @@
               </div>
             </div>
           </div>
-          <h3>OVERALL REMARKS</h3>
-          <div class="field">
-            <label class="sr-only" for="inquiry-remarks">Overall remarks</label
-            ><textarea id="inquiry-remarks" name="remarks"></textarea>
+        </div>
+        <h3>OVERALL REMARKS</h3>
+        <div class="field">
+          <label class="sr-only" for="inquiry-remarks">Overall remarks</label
+          ><textarea id="inquiry-remarks" name="remarks"></textarea>
+        </div>
+        <div class="inquiry-actions">
+          <div class="inquiry-consent">
+            <label><input type="checkbox" required /> I consent to the terms and conditions.</label>
+            <a
+              href="https://www.superworld.com.sg/terms-and-conditions/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Read more about the terms and conditions (opens in a new tab)"
+              >Read More</a
+            >
           </div>
-          <div class="section-heading">
-            <label><input type="checkbox" required /> I consent to the terms and conditions.</label
-            ><button class="button wide" type="submit">Submit</button>
-          </div>
-        </form>
-      </section>
+          <button class="button wide" type="submit">Submit</button>
+        </div>
+      </form>
     </div>
   </section>
 </main>

@@ -1,5 +1,10 @@
 @use "../base/scope";
 @use "../tokens" as *;
+
+@keyframes dismiss-product-heading-hint {
+  to { visibility: hidden; }
+}
+
 @include scope.within {
   :is(.product-index-page, .product-group-page) .hero-panel {
     background-color: #fff;
@@ -93,6 +98,36 @@
   }
 
   .product-index-page {
+    :is(h2, h3):has(> .product-heading-hint) {
+      position: relative;
+    }
+
+    .product-heading-hint {
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: calc(100% + 8px);
+      z-index: 1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background-color: var(--color-brand-navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: dismiss-product-heading-hint 4s step-end forwards;
+
+      &::after {
+        position: absolute;
+        top: 100%;
+        inset-inline-start: 10px;
+        border: 4px solid transparent;
+        border-top-color: var(--color-brand-navy);
+        content: "";
+      }
+    }
+
     > section:has(.product-release-carousel) {
       background-color: #f5f7fa;
     }
@@ -114,7 +149,7 @@
 
       .slide {
         @media (max-width: 1024px) {
-          flex: 0 0 min(324px, 100%);
+          flex: 0 0 min(324px, calc(100% - 48px));
           height: 400px;
         }
       }

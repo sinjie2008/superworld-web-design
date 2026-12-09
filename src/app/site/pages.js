@@ -16,7 +16,7 @@ import { legacyApplicationDiagrams } from "./application-diagrams.js";
 import { marketPageSlots } from "./market-pages.js";
 
 import { matchProductRoute } from "../product-catalog.js";
-import { productFieldLabel } from "../product-pages.js";
+import { renderInquirySummary } from "./inquiry-summary.js";
 import { NEWS_CATEGORIES, newsCategoriesForGroup, newsYears, queryNews } from "../news-catalog.js";
 import products from "../../pages/products.html";
 import productGroup from "../../pages/products/general.html";
@@ -616,36 +616,6 @@ function supportSlots(search) {
   };
 }
 
-function inquirySummaryContent(state) {
-  const cartRows = state.inquiryProducts
-    .map((product, i) => {
-      const sku = escapeHtml(product.sku || product.name || product.series || "Product");
-      const populatedFields = (product.fields || [])
-        .filter((field) => {
-          const value = product.values?.[field.key];
-          return value !== null && value !== undefined && value !== "";
-        });
-      const isDimension = (field) => /^(length|width|height|diameter|dimension)\b/i.test(productFieldLabel(field));
-      const fieldMarkup = (field) => `<div><dt>${escapeHtml(productFieldLabel(field))}</dt><dd>${escapeHtml(product.values[field.key])}</dd></div>`;
-      const dimensions = populatedFields.filter(isDimension).map(fieldMarkup).join("");
-      const specifications = populatedFields.filter(field => !isDimension(field)).map(
-          (field) =>
-            `<div><dt>${escapeHtml(productFieldLabel(field))}</dt><dd>${escapeHtml(product.values[field.key])}</dd></div>`,
-        )
-        .join("");
-      return `<div class="cart-row" data-cart-row="${i}"><div class="cart-number">${i + 1}</div><div class="cart-product"><div class="ph image-cover"><picture><source media="(max-width: 560px)" srcset="https://placehold.co/72x72" width="72" height="72"/>${placeholderImage(154, 86, `${sku}\nProduct`)}</picture></div><div class="cart-product-copy"><h3>${sku}</h3><p class="cart-part-id"><strong>Part ID</strong><br>${product.id}</p><p class="cart-series"><strong>Series</strong><br>${escapeHtml(product.series || "—")}</p>${dimensions ? `<dl class="cart-dimensions">${dimensions}</dl>` : ""}<div class="cart-product-data"><p class="cart-category"><strong>Category</strong><br>${escapeHtml(product.category || "—")}</p>${specifications ? `<dl class="cart-specs">${specifications}</dl>` : ""}<div class="cart-spec-actions"><button class="button small" type="button" disabled aria-label="Data sheet unavailable for ${sku}">Data Sheet unavailable</button></div></div></div></div><div class="cart-quantity"><span class="cart-quantity-label">Quantity</span><div class="quantity"><button type="button" data-qty="${i}" data-delta="1" aria-label="Increase quantity for ${sku}">+</button><output aria-label="Quantity for ${sku}">${state.cart[i]}</output><button type="button" data-qty="${i}" data-delta="-1" aria-label="Decrease quantity for ${sku}">−</button></div><button class="cart-remove" type="button" data-remove="${i}" aria-label="Remove ${sku} from inquiry">Remove</button></div></div>`;
-    })
-    .join("");
-  const pending = state.inquiryQueryKey && state.inquiryResolvedKey !== state.inquiryQueryKey;
-  const summaryContent = pending
-    ? `<div class="inquiry-empty" role="status">Loading selected products…</div>`
-    : state.inquiryError
-      ? `<div class="inquiry-empty inquiry-error" role="alert">${escapeHtml(state.inquiryError)}</div>`
-      : cartRows ||
-        `<div class="inquiry-empty"><h3>Your inquiry cart is empty.</h3>${buttonLink(routes.tools, "Search Products")}</div>`;
-  return summaryContent;
-}
-
 export class PageRegistry {
   constructor(templates) {
     this.templates = templates;
@@ -661,7 +631,7 @@ export class PageRegistry {
     if (path === "/news") return newsSlots(search);
     if (path === "/locations") return locationSlots(search);
     if (path === "/support") return supportSlots(search);
-    if (path === "/inquiry") return { INQUIRY_SUMMARY_CONTENT: inquirySummaryContent(state) };
+    if (path === "/inquiry") return { INQUIRY_SUMMARY_CONTENT: renderInquirySummary(state, escapeHtml, buttonLink(routes.tools, "Search Products")) };
     return {};
   }
 

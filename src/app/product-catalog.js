@@ -119,6 +119,21 @@ export function seriesUrl(index, apiPath) {
   return index.routeByPath.get(apiPath) || null;
 }
 
+export function sectionAnchor(group, family, categorySlug) {
+  return `superworld_electronics_products_${group}_${family}_${categorySlug.replace(/-/g, "_")}`;
+}
+
+export function seriesCategories(family) {
+  const result = [];
+  function visit(node) {
+    const direct = (node.children || []).filter((child) => child.type === "series");
+    if (direct.length) result.push({ category: node, series: direct });
+    (node.children || []).filter((child) => child.type === "category").forEach(visit);
+  }
+  visit(family);
+  return result;
+}
+
 export class CatalogTreeStore {
   constructor(api = productApi, maxAgeMs = 15000) {
     this.api = api;
@@ -128,8 +143,13 @@ export class CatalogTreeStore {
     this.pending = null;
   }
 
+  get cachedIndex() {
+    return this.index && Date.now() - this.loadedAt < this.maxAgeMs ? this.index : null;
+  }
+
   async load() {
-    if (this.index && Date.now() - this.loadedAt < this.maxAgeMs) return this.index;
+    const cached = this.cachedIndex;
+    if (cached) return cached;
     if (!this.pending) {
       this.pending = this.api
         .tree()

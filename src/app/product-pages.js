@@ -10,6 +10,8 @@ import {
   PRODUCT_ROUTES,
   matchProductRoute,
   resolveCatalogRoute,
+  sectionAnchor,
+  seriesCategories,
   seriesUrl,
 } from "./product-catalog.js";
 
@@ -71,10 +73,6 @@ function countSeries(node) {
     : (node.children || []).reduce((count, child) => count + countSeries(child), 0);
 }
 
-function sectionAnchor(group, family, categorySlug) {
-  return `superworld_electronics_products_${group}_${family}_${categorySlug.replace(/-/g, "_")}`;
-}
-
 function groupSectionAnchor(group, familyAlias) {
   const suffix = ["emc", "magnetic"].includes(familyAlias) ? "_components" : "";
   return `superworld_electronics_products_${group}_${familyAlias.replace(/-/g, "_")}${suffix}`;
@@ -108,18 +106,8 @@ function breadcrumbHref(index, crumb, route) {
   return null;
 }
 
-function seriesCategories(family) {
-  const result = [];
-  function visit(node) {
-    const direct = (node.children || []).filter((child) => child.type === "series");
-    if (direct.length) result.push({ category: node, series: direct });
-    (node.children || []).filter((child) => child.type === "category").forEach(visit);
-  }
-  visit(family);
-  return result;
-}
-
 function renderRoot(main, index) {
+  const headingHint = '<span class="product-heading-hint" aria-hidden="true">Click Me</span>';
   index.tree.forEach((root) => {
     const group = Object.entries(PRODUCT_ROUTES).find(
       ([, config]) => config.rootSlug === root.slug,
@@ -130,7 +118,7 @@ function renderRoot(main, index) {
     if (!section || !group) return;
     section.id = `superworld_electronics_products_${group}_components`;
     const title = section.querySelector(".section-heading h2");
-    title.innerHTML = `<a data-link href="/products/${group}">${escapeHtml(root.name.toUpperCase())}</a>`;
+    title.innerHTML = `<a data-link href="/products/${group}">${escapeHtml(root.name.toUpperCase())}</a>${headingHint}`;
     const action = section.querySelector(".section-heading .link-arrow");
     if (action) {
       action.href = `/products/${group}`;
@@ -141,7 +129,7 @@ function renderRoot(main, index) {
       .map((family) => {
         const href = familyUrl(index, family.path);
         const categories = (family.children || []).filter((node) => node.type === "category");
-        return `<div><h3><a data-link href="${escapeHtml(href)}">${escapeHtml(family.name)}</a></h3><ul>${categories.map((category) => `<li><span class="check-square category-index-icon" data-category-path="${escapeHtml(category.path)}" aria-hidden="true"></span><a data-link href="${escapeHtml(href)}#${escapeHtml(sectionAnchor(group, href.split("/").at(-1), category.slug))}">${escapeHtml(category.name)}</a></li>`).join("")}</ul></div>`;
+        return `<div><h3><a data-link href="${escapeHtml(href)}">${escapeHtml(family.name)}</a>${headingHint}</h3><ul>${categories.map((category) => `<li><span class="check-square category-index-icon" data-category-path="${escapeHtml(category.path)}" aria-hidden="true"></span><a data-link href="${escapeHtml(href)}#${escapeHtml(sectionAnchor(group, href.split("/").at(-1), category.slug))}">${escapeHtml(category.name)}</a></li>`).join("")}</ul></div>`;
       })
       .join("");
   });
@@ -540,7 +528,7 @@ function updateFamilyHeadings(table, columns) {
   return slots;
 }
 
-function setFamilyMedia(row, summary) {
+function setFamilyMedia(row, summary, onMediaFailure) {
   const imageCell = row.cells[0];
   const image = imageCell.querySelector("img");
   const imageUrl = catalogMediaUrl(summary.media?.series_product_image);
@@ -566,6 +554,7 @@ function setFamilyMedia(row, summary) {
         image.alt = `${summary.series.name} image unavailable`;
         imageCell.dataset.catalogSummaryStatus = "invalid";
         delete imageCell.dataset.catalogContentBound;
+        if (__CATALOG_DIAGNOSTICS__) onMediaFailure?.(imageCell);
       };
       image.src = imageUrl;
       image.alt = summary.mediaDetails?.series_product_image?.alt || summary.series.name;
@@ -608,6 +597,7 @@ function setFamilyMedia(row, summary) {
         link.textContent = "Unavailable";
         downloadCell.dataset.catalogSummaryStatus = "invalid";
         delete downloadCell.dataset.catalogContentBound;
+        if (__CATALOG_DIAGNOSTICS__) onMediaFailure?.(downloadCell);
       };
       try {
         const response = await fetch(link.href, {
@@ -650,7 +640,7 @@ function setFamilyMedia(row, summary) {
       : summary.mediaStatus?.series_product_spec || "missing";
 }
 
-function applyFamilySummary(row, summary, slots, parentPath) {
+function applyFamilySummary(row, summary, slots, parentPath, onMediaFailure) {
   if (
     summary.series?.path !== row.dataset.catalogApiPath ||
     String(summary.series?.id) !== row.dataset.catalogSeriesId ||
@@ -676,7 +666,7 @@ function applyFamilySummary(row, summary, slots, parentPath) {
     row.cells[index + 3].textContent = "—";
     row.cells[index + 3].dataset.catalogSpecificationStatus = "not_applicable";
   }
-  setFamilyMedia(row, summary);
+  setFamilyMedia(row, summary, onMediaFailure);
   return true;
 }
 
@@ -906,6 +896,8 @@ export class ProductPages {
   async setupFamilySummaries(main, route, { index, signal, isCurrent }) {
     let rows = [...main.querySelectorAll("tr[data-catalog-api-path]")];
     const controller = new AbortController();
+    const diagnostics = __CATALOG_DIAGNOSTICS__ ? this.diagnostics : null;
+    const diagnosticSource = __CATALOG_DIAGNOSTICS__ ? `/api/categories/${route.node.path}/summaries` : "";
     let stopped = false;
     const stop = () => {
       stopped = true;
@@ -918,11 +910,11 @@ export class ProductPages {
     rows.forEach((row) => {
       row.setAttribute("aria-busy", "true");
       if (__CATALOG_DIAGNOSTICS__)
-        this.diagnostics.set(row.cells[2], {
+        diagnostics.set(row.cells[2], {
           content: "Series summary",
           status: "LOADING",
-          node: this.diagnostics.findNode(row.dataset.catalogApiPath),
-          source: `/api/categories/${route.node.path}/summaries`,
+          node: diagnostics.findNode(row.dataset.catalogApiPath),
+          source: diagnosticSource,
         });
     });
     try {
@@ -953,6 +945,7 @@ export class ProductPages {
         }),
       );
       const categoryGroups = new Map(groups);
+      if (__CATALOG_DIAGNOSTICS__) rows.forEach((row) => diagnostics.clear(row.cells[2]));
       reconcileFamilyRows(main, index, [...categoryGroups.values()]);
       rows = [...main.querySelectorAll("tr[data-catalog-api-path]")];
       const summaryGroups = new Map();
@@ -965,16 +958,16 @@ export class ProductPages {
         const summary = summaries.get(row.dataset.catalogApiPath);
         const category = summaryGroups.get(row.dataset.catalogApiPath);
         const slots = familyColumnSlots(category?.columns || []);
-        if (!summary || !applyFamilySummary(row, summary, slots, category?.category?.path))
-          markFamilySummaryError(row);
+        const node = __CATALOG_DIAGNOSTICS__ ? diagnostics.findNode(row.dataset.catalogApiPath) : null;
+        const onMediaFailure = __CATALOG_DIAGNOSTICS__ ? (cell) => {
+          if (!stopped && isCurrent() && cell.isConnected)
+            diagnostics.familyMedia(row, summary, node, diagnosticSource, cell);
+        } : undefined;
+        const loaded = summary && applyFamilySummary(row, summary, slots, category?.category?.path, onMediaFailure);
+        if (!loaded) markFamilySummaryError(row);
         row.removeAttribute("aria-busy");
-        if (__CATALOG_DIAGNOSTICS__ && summary)
-          this.diagnostics.set(row.cells[2], {
-            content: "Series summary",
-            node: this.diagnostics.findNode(row.dataset.catalogApiPath),
-            status: summary.dimensions?.status?.toUpperCase() || "MISSING",
-            source: `/api/categories/${route.node.path}/summaries`,
-          });
+        if (__CATALOG_DIAGNOSTICS__)
+          diagnostics.familySummary(row, loaded ? summary : null, node, diagnosticSource);
       });
       main.dataset.catalogSummaryStatus = rows.every(
         (row) => row.dataset.catalogSummaryStatus === "loaded",
@@ -986,13 +979,14 @@ export class ProductPages {
       rows.forEach((row) => {
         if (row.isConnected) markFamilySummaryError(row);
         row.removeAttribute("aria-busy");
+        if (__CATALOG_DIAGNOSTICS__) diagnostics.clear(row.cells[2]);
       });
       if (__CATALOG_DIAGNOSTICS__)
-        this.diagnostics.set(main, {
+        diagnostics.set(main, {
           content: "Series summaries",
           node: route.node,
           status: "API_REQUEST_FAILED",
-          source: `/api/categories/${route.node.path}/summaries`,
+          source: diagnosticSource,
           note: "The category summary request failed. Row values are shown as unavailable.",
         });
       main.dataset.catalogSummaryStatus = "error";

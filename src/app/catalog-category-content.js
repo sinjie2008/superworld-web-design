@@ -156,8 +156,12 @@ export async function hydrateCategoryContent(api, route, main, { signal, isCurre
   const uniqueTargets = [...new Map(targets.map((node) => [node.path, node])).values()];
   const landingTask = route.type === "root"
     ? api.landing({ signal }).then((landing) => {
-        if (landing && isActive()) bindLandingHero(main, landing);
-      }).catch(() => {})
+        if (!isActive()) return;
+        if (__CATALOG_DIAGNOSTICS__) results.set("/products", { status: "fulfilled", response: landing });
+        if (landing) bindLandingHero(main, landing);
+      }).catch((error) => {
+        if (__CATALOG_DIAGNOSTICS__ && isActive()) results.set("/products", { status: "rejected", error });
+      })
     : Promise.resolve(null);
   let nextTarget = 0;
   async function loadNext() {

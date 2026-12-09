@@ -51,6 +51,7 @@ export function catalogHierarchy(tree, node, part) {
 }
 
 const editors = {
+  landing: "Hierarchy → Products → Products Landing Page",
   category: "Select Category → Category Fields Set",
   metadata: "Select Series → Series Metadata Values (definitions: Series Metadata Field Editor)",
   attribute: "Select Series → Products → Select Product → Custom Fields (definitions: Product Attribute Field Editor)",
@@ -222,6 +223,34 @@ export class CatalogMissingDiagnostics {
     this.set(element, { content, node, part, status: "MAPPING_NOT_VERIFIED", editor, source, note: note || "No exact public field is verified for this placeholder. Confirm a suitable definition and public/frontend mapping; do not enter data in an unrelated field." });
   }
 
+  introduction(element, route, results) {
+    if (!element) return;
+    const node = route.node;
+    const path = node?.path ?? "/products";
+    const field = node ? "category_introduction" : "products_landing_introduction";
+    const endpoint = node ? `/api/categories/${path}` : "/api/catalog/landing";
+    const outcome = results?.get(path);
+    const value = outcome?.response?.content?.[field];
+    const loaded = outcome?.status === "fulfilled";
+    const rendered = element.dataset.catalogContentBound === `${path}:${field}`;
+    const usesPageCopy = route.type === "group" && loaded && !hasValue(value) && hasValue(element.textContent);
+    this.set(element, {
+      content: node ? "Category introduction" : "Product landing introduction",
+      node,
+      field,
+      editor: node ? undefined : "landing",
+      status: contentStatus({
+        failed: outcome?.status === "rejected", sourceVerified: loaded,
+        required: !usesPageCopy, hidden: rendered && element.hidden,
+        definition: { key: field }, value, rendered,
+      }),
+      source: `${endpoint} → content[${field}]`,
+      note: node
+        ? "Use the category_introduction column on the category CSV row to publish custom copy."
+        : "Check the Products Landing Page introduction in Catalog Manager.",
+    });
+  }
+
   category(element, content, node, field, results) {
     const outcome = results?.get(node.path);
     const bound = element?.hasAttribute("data-catalog-content-bound")
@@ -251,13 +280,8 @@ export class CatalogMissingDiagnostics {
   }
 
   layout(main, index, route, categoryContent) {
-    if (route.type === "root") {
-      // The global hero and marketing carousel have no verified catalog owner.
-      this.unverified(main.querySelector(".hero-panel p"), "Product landing introduction", null);
-      this.unverified(main.querySelector(".hero-brand"), "Product landing visual", null);
-      return;
-    }
-    this.category(main.querySelector(".hero-panel p"), "Category introduction", route.node, "category_introduction", categoryContent);
+    this.introduction(main.querySelector(".hero-panel p"), route, categoryContent);
+    if (route.type === "root") return;
     this.category(main.querySelector(".hero-brand"), "Category visual", route.node, "category_hero_image_media_id", categoryContent);
     if (route.type === "group") {
       const families = (route.node.children || []).filter((node) => node.type === "category");
@@ -271,48 +295,55 @@ export class CatalogMissingDiagnostics {
         });
       });
     } else {
-      main.querySelectorAll("tr[data-catalog-api-path]").forEach((row) => {
-        const node = this.findNode(row.dataset.catalogApiPath);
-        const category = this.findNode(node?.path.split("/").slice(0, -1).join("/"));
-        this.category(row.closest("section")?.querySelector(".container > p"), "Category overview", category || route.node, "category_introduction", categoryContent);
-        if (!this.records.has(row.cells[0]) && !row.cells[0].dataset.catalogContentBound)
-          this.unverified(row.cells[0], "Series image", node, { source: `/api/series/${node.path} → media`, note: "This row loads Series media when it enters view. Use series_image_media_id on the Series CSV row." });
-        if (!this.records.has(row.cells[6]) && !row.cells[6].dataset.catalogContentBound)
-          this.unverified(row.cells[6], "Series datasheet", node, { source: `/api/series/${node.path} → media`, note: "This row loads Series media when it enters view. Use series_pdf_media_id on the Series CSV row." });
+      main.querySelectorAll("section[data-catalog-category-path]").forEach((section) => {
+        const category = this.findNode(section.dataset.catalogCategoryPath) || route.node;
+        this.category(section.querySelector(".container > p"), "Category overview", category, "category_introduction", categoryContent);
       });
     }
   }
 
-  familyMedia(row, detail) {
-    const node = this.findNode(row.dataset.catalogApiPath);
-    if (!node) return;
+  familySummary(row, summary, node, source) {
+    const dimensions = summary?.dimensions;
+    this.set(row.cells[2], {
+      node,
+      content: summary ? "Series dimensions" : "Series summary",
+      field: summary ? "acf.length, acf.width, acf.height" : undefined,
+      editor: summary ? "attribute" : undefined,
+      status: contentStatus({
+        failed: !summary,
+        required: dimensions?.status !== "not_applicable",
+        definition: { key: "dimensions" },
+        value: dimensions?.status === "available" ? dimensions.display : null,
+        rendered: row.cells[2].textContent === dimensions?.display,
+      }),
+      source: summary ? `${source} → dimensions` : source,
+      note: summary
+        ? "Check the length, width and height on the Series' parts. The summary uses public dimension values."
+        : "The response did not supply a summary matching this Series ID and category path.",
+    });
+    if (summary) this.familyMedia(row, summary, node, source);
+  }
+
+  familyMedia(row, summary, node, source, failedCell) {
     [
       [row.cells[0], "Series image", "series_product_image", "series_image_media_id"],
       [row.cells[6], "Series datasheet", "series_product_spec", "series_pdf_media_id"],
     ].forEach(([element, content, key, field]) => {
-      const value = detail?.metadata?.find((item) => item.key === key)?.value;
+      if (failedCell && element !== failedCell) return;
+      const value = element.dataset.catalogSummaryStatus === "available" ? summary.media?.[key] : null;
       this.set(element, {
         node, content, field, editor: "metadata",
         status: contentStatus({
-          failed: !detail, definition: { key }, value, rendered: Boolean(element.dataset.catalogContentBound),
+          failed: element === failedCell,
+          definition: { key },
+          value,
+          rendered: element.dataset.catalogContentBound === key,
         }),
-        source: `/api/series/${node.path} → media[${key}]`,
-        note: "Use a ready Media Library UUID in this column on the Series CSV row.",
+        source: `${source} → media[${key}]`,
+        note: failedCell
+          ? "The public asset could not be loaded. Check its network response and Media Library entry."
+          : "Check the Series media attachment or set a ready Media Library UUID in this Series CSV column.",
       });
-    });
-  }
-
-  familyRanges(row, fields = [], facets = []) {
-    const node = this.findNode(row.dataset.catalogApiPath);
-    const keys = [["acf.length", "acf.width", "acf.height"], ["acf.impedance"], ["acf.dcr"], ["acf.irms"]];
-    keys.forEach((group, position) => {
-      this.clear(row.cells[position + 2]);
-      for (const key of group) {
-        const field = fields.find((item) => item.key === key);
-        if (!field?.required) continue;
-        const values = facets.find((item) => item.key === key)?.values || [];
-        if (!values.length) this.field(row.cells[position + 2], { node, field, value: null, rendered: false, source: `/api/series/${node.path}/facets → facets[${key}].values` });
-      }
     });
   }
 

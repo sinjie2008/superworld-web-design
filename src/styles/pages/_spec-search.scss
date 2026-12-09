@@ -530,15 +530,7 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
     }
 
     &-instructions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin: 12px 0 20px;
-    }
-
-    &-instructions p {
-      margin: 0;
+      margin: var(--space-3, 12px) 0 var(--space-5, 20px);
     }
   }
 
@@ -775,12 +767,6 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
         justify-content: center;
       }
     }
-
-    &-instructions {
-      @media (max-width: 767.98px) {
-        align-items: flex-start;
-      }
-    }
   }
 
   .table-footer {
@@ -839,7 +825,7 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
     }
   }
 
-  .results-title {
+  .results-heading {
     margin-bottom: var(--space-4, 16px);
   }
 
@@ -942,11 +928,6 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
     &-search-field .form-control {
       height: calc(var(--control-height, 52px) - 2px);
       min-height: calc(var(--control-height, 52px) - 2px);
-    }
-
-    &-instructions {
-      gap: var(--space-4, 16px);
-      margin: var(--space-3, 12px) 0 var(--space-5, 20px);
     }
   }
 
@@ -1168,12 +1149,6 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
         min-height: 44px;
         border: 0;
         padding: 0;
-      }
-    }
-
-    &-instructions {
-      @media (max-width: 1024px) {
-        align-items: flex-start;
       }
     }
   }
@@ -1415,14 +1390,27 @@ $scope_prefix: "#superworld_electronics_tools_spec_search_specification_search" 
   }
 
   .section-block {
-    background-color: #f5f7fa;
+    --spec-section-background: #f5f7fa;
+    background-color: var(--spec-section-background);
     border-color: #111;
+
+    &:is([aria-labelledby="categories-title"], .results-section) {
+      @media (max-width: 560px) {
+        background-color: transparent;
+      }
+    }
   }
 
   .category-groups .facet-card,
   .facet-grid .facet-card {
     background-color: #fff;
     border-color: #111;
+  }
+
+  .category-groups .facet-card {
+    @media (max-width: 560px) {
+      background-color: var(--spec-section-background);
+    }
   }
 
   #clear-filters,

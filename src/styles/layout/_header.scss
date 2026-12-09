@@ -189,6 +189,13 @@
       }
     }
 
+    .brand {
+      @media (max-width: 560px) {
+        width: 160px;
+        flex-basis: 160px;
+      }
+    }
+
     .mega-inner {
       display: grid;
       grid-template-columns: repeat(4, 1fr);

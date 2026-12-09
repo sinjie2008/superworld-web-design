@@ -115,7 +115,7 @@
         display: flex;
         min-width: 0;
         gap: 8px;
-        padding-inline: 0;
+        padding-inline: var(--space-5);
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
@@ -136,10 +136,11 @@
           border: 1px solid var(--line);
           padding: 4px 12px;
           white-space: normal;
+          overflow-wrap: anywhere;
           text-align: center;
           font-size: 12px;
           line-height: 16px;
-          scroll-snap-align: start;
+          scroll-snap-align: center;
 
           &:focus-visible {
             outline-offset: -3px;

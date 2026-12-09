@@ -471,7 +471,8 @@ class MegaNewsSliderWidget {
 }
 
 class HeaderController {
-  constructor() {
+  constructor(treeStore) {
+    this.treeStore = treeStore;
     this.cleanups = [];
     this.timers = [];
     this.sliders = [];
@@ -502,7 +503,7 @@ class HeaderController {
       buttons.forEach((button) => button.setAttribute("aria-expanded", "false"));
       syncMenuSurface();
     };
-    const mobileNavigation = new MobileNavigation(header, closeMegaPanels);
+    const mobileNavigation = new MobileNavigation(header, closeMegaPanels, this.treeStore);
     mobileNavigation.initialize();
     state.cleanups.push(() => mobileNavigation.destroy());
     buttons.forEach((btn) => {
@@ -659,17 +660,22 @@ class GeneralPageController {
       if (!track) return;
       const previous = nav.querySelector("[data-anchor-prev]");
       const next = nav.querySelector("[data-anchor-next]");
+      const compactOnly = nav.hasAttribute("data-anchor-compact-only");
+      const tracksSections = () => !compactOnly || track.clientWidth > 0;
       const linksAndSections = () => [...track.querySelectorAll('a[href^="#"]')].flatMap(link => {
         let target;
         try { target = document.getElementById(decodeURIComponent(link.hash.slice(1))); } catch { return []; }
         return target && target.getClientRects().length ? [{ link, target }] : [];
       });
-      const revealLink = (link) => {
-        if (!link || track.scrollWidth <= track.clientWidth) return;
+      const centeredScrollLeft = (link) => {
         const bounds = link.getBoundingClientRect();
         const viewport = track.getBoundingClientRect();
-        const delta = bounds.left + bounds.width / 2 - viewport.left - viewport.width / 2;
-        if (delta) track.scrollBy({ left: delta, behavior: "instant" });
+        return track.scrollLeft + bounds.left + bounds.width / 2 - viewport.left - viewport.width / 2;
+      };
+      const revealLink = (link) => {
+        if (!link || track.scrollWidth <= track.clientWidth) return;
+        const left = centeredScrollLeft(link);
+        if (Math.abs(left - track.scrollLeft) > 1) track.scrollTo({ left, behavior: "instant" });
       };
       let activeLink = null;
       const setActive = (active, forceReveal = false) => {
@@ -684,6 +690,10 @@ class GeneralPageController {
         if (changed || forceReveal) revealLink(active);
       };
       const syncActive = (forceReveal = false) => {
+        if (!tracksSections()) {
+          if (activeLink) setActive(null);
+          return;
+        }
         const entries = linksAndSections();
         if (!entries.length) return;
         const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
@@ -701,13 +711,10 @@ class GeneralPageController {
       };
       const advance = (direction) => {
         const current = track.scrollLeft;
-        const trackLeft = track.getBoundingClientRect().left;
-        const starts = [...track.querySelectorAll("a")].map(
-          (link) => current + link.getBoundingClientRect().left - trackLeft,
-        );
+        const centers = [...track.querySelectorAll("a")].map(centeredScrollLeft);
         const target = direction > 0
-          ? starts.find((left) => left > current + 1)
-          : starts.reverse().find((left) => left < current - 1);
+          ? centers.find((left) => left > current + 1)
+          : centers.reverse().find((left) => left < current - 1);
         if (target !== undefined) track.scrollTo({ left: target, behavior: "instant" });
         sync();
       };
@@ -721,6 +728,10 @@ class GeneralPageController {
       }, { ...options, passive: true });
       window.addEventListener("resize", () => syncActive(true), options);
       nav.addEventListener("click", (event) => {
+        if (
+          !tracksSections() || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        ) return;
         const link = event.target.closest('.anchor-nav-track a[href^="#"]');
         const entry = linksAndSections().find(item => item.link === link);
         if (!entry) return;
@@ -867,24 +878,24 @@ class InquiryController {
   }
 
   setupInquiryControls() {
-    const { navigate, removeInquiryItem, render, routes, state } = this;
-    document.querySelectorAll("[data-qty]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const i = Number(btn.dataset.qty);
-        const quantity = state.cart[i] + Number(btn.dataset.delta);
-        if (quantity <= 0) {
-          removeInquiryItem(i);
-          return;
-        }
-        state.cart[i] = quantity;
-        render(false);
-      }),
-    );
-    document
-      .querySelectorAll("[data-remove]")
-      .forEach((btn) =>
-        btn.addEventListener("click", () => removeInquiryItem(Number(btn.dataset.remove))),
-      );
+    const { navigate, removeInquiryItem, routes, state } = this;
+    document.querySelector("[data-cart-container]")?.addEventListener("click", (event) => {
+      const remove = event.target.closest("[data-remove]");
+      if (remove) {
+        removeInquiryItem(Number(remove.dataset.remove));
+        return;
+      }
+      const button = event.target.closest("[data-qty]");
+      if (!button) return;
+      const index = Number(button.dataset.qty);
+      const quantity = state.cart[index] + Number(button.dataset.delta);
+      if (quantity <= 0) {
+        removeInquiryItem(index);
+        return;
+      }
+      state.cart[index] = quantity;
+      button.parentElement.querySelector("output").value = quantity;
+    });
     document.querySelector("[data-back]")?.addEventListener("click", () => history.back());
     document.querySelector("[data-inquiry-form]")?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1458,7 +1469,7 @@ class NewsEventFiltersController {
 export class SiteInteractions {
   constructor(context) {
     this.controllers = [
-      new HeaderController(),
+      new HeaderController(context.treeStore),
       new GeneralPageController(),
       new InquiryController(context),
       new SupportController(context),

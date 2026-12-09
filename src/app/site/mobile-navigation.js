@@ -1,19 +1,36 @@
+import { matchProductRoute, sectionAnchor, seriesCategories } from "../product-catalog.js";
+
 const compactNavigationQuery =
   "(max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse)";
 
-function mobileLink(source, className) {
+function menuLink(href, label, className = "mobile-navigation__sub-link") {
   const link = document.createElement("a");
   link.className = className;
   link.dataset.link = "";
-  link.href = source.getAttribute("href");
-  link.textContent = source.textContent.trim();
+  link.href = href;
+  link.textContent = label;
   return link;
 }
 
+function mobileLink(source, className) {
+  return menuLink(source.getAttribute("href"), source.textContent.trim(), className);
+}
+
+function submenuItem(link) {
+  const element = document.createElement("li");
+  element.append(link);
+  return { element, link, label: link.textContent };
+}
+
 export class MobileNavigation {
-  constructor(header, closeMegaPanels) {
+  constructor(header, closeMegaPanels, treeStore) {
     this.header = header;
     this.closeMegaPanels = closeMegaPanels;
+    this.treeStore = treeStore;
+    this.catalogIndex = null;
+    this.catalogLoading = false;
+    this.disclosures = new WeakMap();
+    this.expandedItems = new Set();
     this.toggle = header.querySelector(".mobile-toggle");
     this.dialog = header.querySelector("#mobile-navigation");
     this.panel = this.dialog.querySelector(".mobile-navigation__panel");
@@ -37,6 +54,7 @@ export class MobileNavigation {
       .map((source) => this.addEntry(source));
     this.initializeLanguages();
     this.initializeFooter();
+    this.list.addEventListener("click", (event) => this.toggleDisclosure(event), this.options);
     this.toggle.addEventListener("click", (event) => this.open(event.detail === 0), this.options);
     this.closeButton.addEventListener("click", () => this.close(), this.options);
     // Close for presses that start and end on the overlay, including touch presses.
@@ -73,10 +91,14 @@ export class MobileNavigation {
       },
       this.options,
     );
-    this.search.addEventListener("input", () => {
-      this.filterEntries();
-      this.nav.scrollTop = 0;
-    }, this.options);
+    this.search.addEventListener(
+      "input",
+      () => {
+        this.filterEntries();
+        this.nav.scrollTop = 0;
+      },
+      this.options,
+    );
   }
 
   addEntry(source) {
@@ -98,7 +120,6 @@ export class MobileNavigation {
     const submenu = document.createElement("div");
     submenu.id = `mobile-navigation-${source.dataset.menu}`;
     submenu.className = "mobile-navigation__submenu";
-    trigger.setAttribute("aria-controls", submenu.id);
     row.append(trigger, submenu);
 
     const landing = sourcePanel.querySelector("[data-mobile-landing]");
@@ -108,11 +129,10 @@ export class MobileNavigation {
       link.href = new URL(landing.href).pathname;
       link.textContent = landing.dataset.mobileLanding;
       const list = document.createElement("ul");
-      const item = document.createElement("li");
-      item.append(link);
-      list.append(item);
+      const item = submenuItem(link);
+      list.append(item.element);
       submenu.append(list);
-      sections.push({ element: list, items: [{ element: item, label: link.textContent }] });
+      sections.push({ element: list, items: [item] });
     }
 
     sourcePanel.querySelectorAll(".mega-inner.simple, .mega-column").forEach((column) => {
@@ -125,30 +145,120 @@ export class MobileNavigation {
         section.append(title);
       }
       const list = document.createElement("ul");
-      const items = [...column.querySelectorAll(":scope > a[data-link]")].map((anchor) => {
-        const link = mobileLink(anchor, "mobile-navigation__sub-link");
-        const item = document.createElement("li");
-        item.append(link);
-        list.append(item);
-        return { element: item, label: link.textContent };
-      });
+      const items = [...column.querySelectorAll(":scope > a[data-link]")].map((anchor) =>
+        submenuItem(mobileLink(anchor)),
+      );
+      list.append(...items.map((item) => item.element));
       section.append(list);
       submenu.append(section);
       sections.push({ element: section, items });
     });
 
-    const entry = { row, label: trigger.textContent, trigger, submenu, sections, expanded: false };
-    this.setExpanded(entry, false);
-    trigger.addEventListener(
-      "click",
-      () => {
-        const expand = submenu.hidden;
-        if (!this.search.value.trim()) entry.expanded = expand;
-        this.setExpanded(entry, expand);
-      },
-      this.options,
-    );
+    const entry = { row, label: trigger.textContent, trigger, submenu, sections };
+    this.bindDisclosure(entry);
+    if (source.dataset.menu === "products") {
+      this.catalogGroups = sections
+        .flatMap(({ items }) => items)
+        .filter(({ link }) => matchProductRoute(link.getAttribute("href"))?.type === "group");
+      this.catalogStatus = document.createElement("p");
+      this.catalogStatus.className = "mobile-navigation__status";
+      this.catalogStatus.setAttribute("role", "status");
+      submenu.append(this.catalogStatus);
+    }
     return entry;
+  }
+
+  bindDisclosure(item) {
+    const { trigger, submenu } = item;
+    trigger.setAttribute("aria-controls", submenu.id);
+    this.setExpanded(item, false);
+    this.disclosures.set(trigger, item);
+  }
+
+  toggleDisclosure(event) {
+    const item = this.disclosures.get(event.target.closest("button"));
+    if (!item) return;
+    const expand = item.submenu.hidden;
+    if (!this.search.value.trim()) {
+      if (expand) this.expandedItems.add(item);
+      else this.expandedItems.delete(item);
+    }
+    this.setExpanded(item, expand);
+    if (expand && item.children) {
+      const firstRow = item.submenu.querySelector(":scope > li:not([hidden])")?.firstElementChild;
+      if (firstRow) {
+        const overflow =
+          firstRow.getBoundingClientRect().bottom - this.nav.getBoundingClientRect().bottom;
+        if (overflow > 0) this.nav.scrollTop += overflow;
+      }
+    }
+  }
+
+  addCatalogBranch(item, children) {
+    if (!children.length) return;
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "mobile-navigation__catalog-toggle";
+    trigger.setAttribute("aria-label", `${item.label} submenu`);
+    const submenu = document.createElement("ul");
+    submenu.className = "mobile-navigation__catalog-list";
+    submenu.id = `mobile-navigation-catalog${item.link.getAttribute("href").replaceAll("/", "-")}`;
+    submenu.append(...children.map((child) => child.element));
+    item.element.classList.add("mobile-navigation__catalog-branch");
+    item.element.append(trigger, submenu);
+    Object.assign(item, { trigger, submenu, children });
+    this.bindDisclosure(item);
+  }
+
+  addCatalogGroups(index) {
+    this.catalogGroups.forEach((item) => {
+      const groupHref = item.link.getAttribute("href");
+      item.searchAlias = index.groups.get(groupHref)?.name;
+      const families = [...index.families]
+        .filter(([href]) => href.startsWith(`${groupHref}/`))
+        .map(([href, family]) => {
+          const route = matchProductRoute(href);
+          const branch = submenuItem(menuLink(href, family.name));
+          const destinations = seriesCategories(family)
+            .filter(({ category }) => category !== family)
+            .map(({ category }) => {
+              const anchor = sectionAnchor(route.group, route.family, category.slug);
+              return submenuItem(menuLink(`${href}#${anchor}`, category.name));
+            });
+          this.addCatalogBranch(branch, destinations);
+          return branch;
+        });
+      this.addCatalogBranch(item, families);
+    });
+  }
+
+  async loadProductNavigation() {
+    if (!this.catalogGroups?.length || this.catalogLoading) return;
+    if (this.catalogIndex && this.catalogIndex === this.treeStore.cachedIndex) return;
+
+    this.catalogGroups.forEach((item) => {
+      item.trigger?.remove();
+      item.submenu?.remove();
+      item.element.classList.remove("mobile-navigation__catalog-branch");
+      Object.assign(item, { trigger: null, submenu: null, children: null, searchAlias: null });
+    });
+    this.catalogIndex = null;
+    this.catalogLoading = true;
+    this.catalogStatus.textContent = "Loading product categories…";
+    const { signal } = this.abortController;
+    try {
+      const index = await this.treeStore.load();
+      if (signal.aborted) return;
+      this.addCatalogGroups(index);
+      this.catalogIndex = index;
+      this.catalogStatus.textContent = "";
+    } catch {
+      if (signal.aborted) return;
+      this.catalogStatus.textContent = "Product subcategories are temporarily unavailable.";
+    } finally {
+      this.catalogLoading = false;
+    }
+    this.filterEntries();
   }
 
   setExpanded({ trigger, submenu }, expand) {
@@ -160,24 +270,33 @@ export class MobileNavigation {
   filterEntries() {
     const locale = document.documentElement.lang || "en";
     const query = this.search.value.trim().toLocaleLowerCase(locale);
-    const matches = (label) => label.toLocaleLowerCase(locale).includes(query);
+    const matches = (label) => (label || "").toLocaleLowerCase(locale).includes(query);
+    const filterItems = (items) => {
+      const matchesByItem = items.map((item) => {
+        const childMatch = item.children ? filterItems(item.children) : false;
+        this.setExpanded(item, query ? childMatch : this.expandedItems.has(item));
+        return Boolean(query) && (childMatch || matches(item.label) || matches(item.searchAlias));
+      });
+      const anyMatch = matchesByItem.some(Boolean);
+      items.forEach((item, index) => {
+        item.element.hidden = anyMatch && !matchesByItem[index];
+      });
+      return anyMatch;
+    };
     let visibleEntries = 0;
     this.entries.forEach((entry) => {
       const parentMatch = matches(entry.label);
-      const childMatch =
-        Boolean(query) &&
-        entry.sections.some(({ items }) => items.some(({ label }) => matches(label)));
+      const childMatch = filterItems(entry.sections.flatMap(({ items }) => items));
       entry.row.hidden = !parentMatch && !childMatch;
       if (!entry.row.hidden) visibleEntries += 1;
       entry.sections.forEach(({ element, items }) => {
-        items.forEach((item) => {
-          item.element.hidden = childMatch && !matches(item.label);
-        });
         element.hidden = items.every((item) => item.element.hidden);
       });
-      this.setExpanded(entry, query ? childMatch : entry.expanded);
+      this.setExpanded(entry, query ? childMatch : this.expandedItems.has(entry));
     });
-    this.searchStatus.textContent = visibleEntries ? "" : "No results found";
+    this.searchStatus.textContent = visibleEntries
+      ? ""
+      : this.catalogStatus?.textContent || "No results found";
   }
 
   initializeLanguages() {
@@ -257,9 +376,7 @@ export class MobileNavigation {
     if (!this.media.matches || this.dialog.open) return;
     this.closeMegaPanels();
     this.search.value = "";
-    this.entries.forEach((entry) => {
-      entry.expanded = false;
-    });
+    this.expandedItems.clear();
     this.filterEntries();
     this.setLanguagesOpen(false);
     this.languageStatus.textContent = "";
@@ -269,6 +386,7 @@ export class MobileNavigation {
     this.panel.scrollTop = 0;
     this.nav.scrollTop = 0;
     this.toggle.setAttribute("aria-expanded", "true");
+    void this.loadProductNavigation();
   }
 
   close(restoreFocus = true) {

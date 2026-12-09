@@ -4,19 +4,9 @@ import { SiteEnhancements } from "./site/enhancements.js";
 import { footer as siteFooter, header as siteHeader, pageRegistry } from "./site/pages.js";
 import { SITE_ORIGIN, SOCIAL_IMAGE_PATH, seo } from "./seo.js";
 import { ProductPages } from "./product-pages.js";
-import { matchProductRoute } from "./product-catalog.js";
-import { productApi } from "./product-api.js";
-
-async function mapInBatches(items, batchSize, callback) {
-  const results = [];
-  for (let offset = 0; offset < items.length; offset += batchSize) {
-    const batch = items.slice(offset, offset + batchSize);
-    results.push(
-      ...(await Promise.all(batch.map((item, index) => callback(item, offset + index)))),
-    );
-  }
-  return results;
-}
+import { CatalogTreeStore, matchProductRoute } from "./product-catalog.js";
+import { loadInquirySelection } from "./catalog-inquiry.js";
+import { bindInquiryMedia } from "./site/inquiry-summary.js";
 
 const ROUTES = Object.freeze({
   home: "/",
@@ -48,7 +38,6 @@ class SiteState {
     this.inquiryQueryKey = null;
     this.inquiryResolvedKey = null;
     this.inquiryLoading = false;
-    this.inquiryError = "";
     this.newsPage = 1;
   }
 }
@@ -69,6 +58,7 @@ export class SiteApplication {
     this.handleDocumentClick = this.handleDocumentClick.bind(this);
     this.handleHistoryChange = this.handleHistoryChange.bind(this);
     this.marketApplications = new MarketApplicationController();
+    const treeStore = new CatalogTreeStore();
     this.interactions = new SiteInteractions({
       app: this.root,
       navigate: this.navigate,
@@ -77,10 +67,12 @@ export class SiteApplication {
       render: this.render,
       routes: this.routes,
       state: this.state,
+      treeStore,
       updateInquiryQuery: () => this.updateInquiryQuery(),
     });
     this.enhancements = new SiteEnhancements();
     this.productPages = new ProductPages({
+      treeStore,
       navigate: this.navigate,
       onReady: (name) => this.setProductMetadata(name),
     });
@@ -131,8 +123,9 @@ export class SiteApplication {
       new Set(
         new URLSearchParams(location.search)
           .getAll("inquiry")
+          .filter((value) => /^[1-9][0-9]*$/.test(value))
           .map(Number)
-          .filter((value) => Number.isInteger(value) && value > 0),
+          .filter(Number.isSafeInteger),
       ),
     );
   }
@@ -152,9 +145,8 @@ export class SiteApplication {
     if (key === this.state.inquiryQueryKey) return;
     Object.assign(this.state, {
       inquiryQueryKey: key,
-      inquiryResolvedKey: null,
+      inquiryResolvedKey: this.inquiryIdsFromQuery().length ? null : key,
       inquiryLoading: false,
-      inquiryError: "",
       inquiryProducts: [],
       cart: [],
     });
@@ -162,101 +154,32 @@ export class SiteApplication {
 
   async loadInquiryProducts() {
     const ids = this.inquiryIdsFromQuery();
-    const key = this.inquirySelectionKey();
-    if (ids.length === 0 || this.state.inquiryLoading || this.state.inquiryResolvedKey === key) {
-      if (ids.length === 0) this.state.inquiryResolvedKey = key;
-      return;
-    }
+    const key = this.state.inquiryQueryKey;
+    if (!ids.length || this.state.inquiryLoading || this.state.inquiryResolvedKey === key) return;
 
-    this.cancelInquiryRequest();
+    const controller = new AbortController();
+    this.inquiryAbortController = controller;
     this.state.inquiryLoading = true;
-    const requestController = new AbortController();
-    this.inquiryAbortController = requestController;
+    let products;
     try {
-      const params = new URLSearchParams(location.search);
-      const seriesPath = params.get("series");
-      const skus = params.getAll("sku");
-      const products = seriesPath
-        ? await this.loadSeriesInquiryParts(seriesPath, ids, requestController.signal)
-        : await this.loadSkuInquiryParts(ids, skus, requestController.signal);
-      if (this.state.inquiryQueryKey !== key) return;
-      this.state.inquiryProducts = products;
-      this.state.cart = this.state.inquiryProducts.map(() => 1);
-      this.state.inquiryError = "";
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      console.error(error);
-      if (this.state.inquiryQueryKey === key) {
-        this.state.inquiryProducts = [];
-        this.state.cart = [];
-        this.state.inquiryError = "Product data unavailable.";
-      }
-    } finally {
-      if (this.inquiryAbortController === requestController) {
-        this.inquiryAbortController = null;
-      }
-      if (
-        !requestController.signal.aborted &&
-        location.pathname === this.routes.inquiry &&
-        this.state.inquiryQueryKey === key
-      ) {
-        this.state.inquiryLoading = false;
-        this.state.inquiryResolvedKey = key;
-        this.render(false);
-      }
+      products = await loadInquirySelection(ids, controller.signal);
+    } catch {
+      products = ids.map((id) => ({ id, status: "unavailable" }));
     }
+    if (controller.signal.aborted || this.inquiryAbortController !== controller) return;
+    this.inquiryAbortController = null;
+    this.state.inquiryLoading = false;
+    this.state.inquiryResolvedKey = key;
+    this.state.inquiryProducts = products;
+    this.state.cart = products.map(() => 1);
+    this.refreshInquirySummary();
   }
 
-  async loadSeriesInquiryParts(seriesPath, ids, signal) {
-    const wanted = new Set(ids);
-    const resolved = await productApi.resolve(seriesPath, { signal });
-    if (resolved.resource?.type !== "series") throw new Error("Inquiry series is invalid.");
-    const found = new Map();
-    let page = 1;
-    let lastPage = 1;
-    do {
-      const response = await productApi.parts(seriesPath, { signal, page, perPage: 100 });
-      lastPage = response.pagination.last_page;
-      response.parts.forEach((part) => {
-        if (wanted.has(part.id)) {
-          found.set(part.id, {
-            ...part,
-            fields: response.fields,
-            series: resolved.resource.name,
-            category: resolved.breadcrumb.at(-2)?.name || "",
-            seriesPath,
-          });
-        }
-      });
-      page += 1;
-    } while (found.size < wanted.size && page <= lastPage);
-    if (found.size !== wanted.size) throw new Error("Selected parts are unavailable.");
-    return ids.map((id) => found.get(id));
-  }
-
-  async loadSkuInquiryParts(ids, skus, signal) {
-    if (ids.length !== skus.length) throw new Error("Selected part identifiers are incomplete.");
-    const selections = await mapInBatches(ids, 4, async (id, index) => {
-      const sku = skus[index];
-      const matches = await productApi.search(sku, { signal });
-      const match = matches.parts.find((part) => part.id === id && part.sku === sku);
-      if (!match?.series?.path) throw new Error("Selected part is unavailable.");
-      return { id, sku, seriesPath: match.series.path };
-    });
-    const grouped = new Map();
-    selections.forEach(({ id, seriesPath }) => {
-      if (!grouped.has(seriesPath)) grouped.set(seriesPath, []);
-      grouped.get(seriesPath).push(id);
-    });
-    const groups = await mapInBatches([...grouped], 4, ([seriesPath, groupIds]) =>
-      this.loadSeriesInquiryParts(seriesPath, groupIds, signal),
-    );
-    const partsById = new Map(groups.flat().map((part) => [part.id, part]));
-    return selections.map(({ id, sku }) => {
-      const part = partsById.get(id);
-      if (part?.sku !== sku) throw new Error("Selected part is unavailable.");
-      return part;
-    });
+  refreshInquirySummary() {
+    const container = this.root.querySelector("[data-cart-container]");
+    if (!container) return;
+    container.innerHTML = pageRegistry.slotsForPath(this.routes.inquiry, this.state).INQUIRY_SUMMARY_CONTENT;
+    bindInquiryMedia(container, this.state.inquiryProducts);
   }
 
   updateInquiryQuery() {
@@ -278,7 +201,9 @@ export class SiteApplication {
     this.state.inquiryProducts.splice(index, 1);
     this.state.cart.splice(index, 1);
     this.updateInquiryQuery();
-    this.render(false);
+    this.refreshInquirySummary();
+    const remaining = this.root.querySelectorAll("[data-remove]");
+    (remaining[Math.min(index, remaining.length - 1)] ?? this.root.querySelector(".inquiry-empty a"))?.focus({ preventScroll: true });
   }
 
   navigate(href, scrollTop = true) {
@@ -390,7 +315,10 @@ export class SiteApplication {
         },
       );
     }
-    if (location.pathname === this.routes.inquiry) void this.loadInquiryProducts();
+    if (location.pathname === this.routes.inquiry) {
+      bindInquiryMedia(this.root.querySelector("[data-cart-container]"), this.state.inquiryProducts);
+      void this.loadInquiryProducts();
+    }
     const hashTarget = location.hash
       ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
       : null;

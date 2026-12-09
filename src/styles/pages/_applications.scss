@@ -1026,6 +1026,12 @@
   }
 
   .application-index-page {
+    [data-carousel="app-products"] > .carousel-controls {
+      @media (max-width: 560px) {
+        justify-content: space-between;
+      }
+    }
+
     .section-heading h2 {
       @media (max-width: 1024px) {
         font-size: 24px;
@@ -2177,6 +2183,10 @@
       aspect-ratio: 3 / 2;
       background: #fff;
       border: 1px solid var(--line, #d8d8d8);
+
+      @media (max-width: 560px) {
+        width: 100%;
+      }
     }
 
     figcaption {

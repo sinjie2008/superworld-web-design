@@ -169,9 +169,11 @@ so review definition changes carefully.
 
 ## API mapping limitations
 
-- Category Fields Set stores scoped variables. `/api/categories/{path}` exposes only
-  hierarchy properties and children; it does not expose those variables. Diagnostics
-  identify this mapping gap without inventing an exact category field key.
+- `/api/catalog/landing` provides the Products landing introduction. General and
+  Automotive use a published `category_introduction` when present and keep their page
+  copy when the category API succeeds without one. A failed request has its own diagnostic.
+- `/api/categories/{path}` exposes CSV-backed `content` and public `media`. The scoped
+  variables in Category Fields Set remain separate from these public values.
 - `series_notes` is the supported overview consumer. Existing `acf.*` part fields feed
   the table/ranges. Empty optional product attributes are not completion errors.
 - The backend recognizes `series_product_image` and `series_product_spec` in its
@@ -181,8 +183,9 @@ so review definition changes carefully.
 - Compliance, 3D media, pack quantity, temperature, environmental information,
   performance curves, physical drawings, tape/reel and soldering placeholders have no
   verified exact field mapping here. They remain visible and marked as unverified.
-- Family layouts fetch tree/facets/field definitions, not series metadata. Their media
-  labels remain unverified; an image/PDF value elsewhere does not prove it is consumed.
+- Family tables use Category Summaries for dimensions, images, and datasheets. Diagnostics
+  clear when those values are applied to the row. Missing values and failed media requests
+  identify the affected cell and the batch summary source.
 - Public API definitions intentionally omit public-hidden fields. An absent definition
   therefore cannot prove a field is missing. Diagnostics do not fetch private admin
   definitions or recommend making intentionally hidden content public.

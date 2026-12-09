@@ -110,6 +110,14 @@ export class ProductApiClient {
   search(keyword, options = {}) {
     return this.request("search", { ...options, query: { q: keyword } });
   }
+
+  searchPartIds(ids, { signal } = {}) {
+    if (!Array.isArray(ids) || ids.length < 1 || ids.length > 100 ||
+        Array.from(ids).some((id) => !Number.isSafeInteger(id) || id < 1)) {
+      throw new ProductApiError("Provide between 1 and 100 positive part IDs.", 422, "INVALID_QUERY");
+    }
+    return this.request("search", { signal, query: { "part_ids[]": ids } });
+  }
 }
 
 export const productApi = new ProductApiClient();

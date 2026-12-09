@@ -737,7 +737,7 @@
       align-items: stretch;
       border: 1px solid var(--line);
       background: #fff;
-      padding: 14px
+      padding: var(--list-inset, 14px)
     }
 
     &-list-image {
@@ -1493,10 +1493,25 @@
       color: #222;
     }
 
-    .news-list-meta {
-      @media (min-width: 1025px) {
+    @media (min-width: 1025px) {
+      .news-list-meta,
+      .news-list-arrow-link {
+        margin-block: calc(-1 * var(--list-inset));
         background-color: #4c77bb;
         color: #fff;
+      }
+
+      .news-list-meta {
+        padding-block: calc(8px + var(--list-inset));
+      }
+
+      .news-list-arrow-link {
+        margin-inline-end: calc(-1 * var(--list-inset));
+        padding-inline-end: var(--list-inset);
+      }
+
+      .news-list-arrow {
+        border-color: currentColor;
       }
     }
 

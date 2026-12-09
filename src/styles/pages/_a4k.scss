@@ -246,7 +246,7 @@
 
     &-section-nav-wrap {
       position: sticky;
-      top: 120px;
+      top: calc(var(--site-header-height, 134px) + var(--space-4));
       z-index: 12;
       margin-top: 32px;
       border: 1px solid var(--line);
@@ -297,6 +297,10 @@
     &-section > .container {
       padding: 52px 0;
       border-bottom: 1px solid var(--line);
+    }
+
+    &-section#enquiry > .container {
+      border-bottom: 0;
     }
 
     &-section > .container > h2 {
@@ -970,7 +974,7 @@
 
     .series-detail-section-nav-wrap {
       @media (max-width: 1024px) {
-        top: 72px;
+        top: calc(var(--site-header-height, 73px) + var(--space-4));
         display: grid;
         grid-template-columns: 48px minmax(0, 1fr) 48px;
         gap: 12px 8px;
@@ -1175,10 +1179,12 @@
     }
 
     .series-detail-summary-grid {
-      flex-wrap: nowrap;
-      overflow-x: auto;
+      @media (min-width: 1025px) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
 
-      > div { flex: 1 0 11rem; }
+        > div { flex: 1 0 11rem; }
+      }
     }
 
     .series-detail-spec-mini {
@@ -1212,8 +1218,7 @@
     }
 
     #performance-curves,
-    #tape-reel,
-    #enquiry {
+    #tape-reel {
       background-color: #f5f7fa;
     }
 
