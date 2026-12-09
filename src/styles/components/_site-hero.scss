@@ -338,6 +338,18 @@ $site-hero-themes:
 
 }
 
+@media (min-width: 1025px) {
+  #app #main-content.product-group-page .hero-panel[data-background-hero="product-auto"][style*="product-auto-molded-inductor-wide.webp"]::before {
+    // Overscan the WebP's pale top strip and keep the vehicle and components on the right.
+    background-size: auto calc(100% + 10px);
+    background-position: right bottom;
+
+    @media (max-width: 1199px) {
+      mask-image: linear-gradient(to right, transparent 34%, #000 55%);
+    }
+  }
+}
+
 // Keep the full automotive artwork to the right of the tablet copy.
 @media (min-width: 561px) and (max-width: 1024px) {
   #app #main-content.product-group-page .hero-panel[data-background-hero="product-auto"]:not([data-hero-variant="series"]) {
@@ -348,7 +360,7 @@ $site-hero-themes:
 
     &::before {
       inset: 0 0 0 48%;
-      background-image: var(--site-hero-mobile-art);
+      background-image: var(--product-hero-mobile-image, var(--site-hero-mobile-art));
       background-size: contain;
       background-position: right center;
     }
@@ -455,6 +467,25 @@ $site-hero-themes:
     }
   }
 
+}
+
+// Only crop the empty vertical margins of the dedicated mobile artwork.
+@media (max-width: 560px) {
+  #app #main-content:is(.product-index-page, .product-group-page) {
+    --product-hero-mobile-position: center bottom;
+  }
+
+  #app #main-content .hero-panel[data-background-hero][data-product-hero-narrow] {
+    &::before {
+      background-image: var(--product-hero-mobile-image, var(--product-hero-image));
+      background-size: contain;
+    }
+
+    &[data-product-hero-mobile]::before {
+      background-size: cover;
+      background-position: var(--product-hero-mobile-position, center 56%);
+    }
+  }
 }
 
 // A product-series label is a compact heading, not a marketing banner.

@@ -33,9 +33,53 @@ function setImage(element, value, alt, path, field) {
   mark(element.closest(".hero-brand, .product-family-visual, .ph, .family-icon"), path, field);
 }
 
-function setProductHero(panel, value, alt, path, field) {
+const mobileHeroPaths = new Set([
+  "/products",
+  "/products/general",
+  "/products/general/emc",
+  "/products/general/magnetic",
+  "/products/general/transformer",
+  "/products/general/wireless-power-transfer",
+  "/products/automotive",
+  "/products/automotive/emc",
+  "/products/automotive/magnetic",
+  "/products/automotive/wireless-power-transfer",
+]);
+
+function describeProductHero(panel, alt) {
+  let description = panel.querySelector(":scope > [data-product-hero-description]");
+  if (!description) {
+    description = document.createElement("span");
+    description.dataset.productHeroDescription = "";
+    panel.append(description);
+  }
+  if (alt) {
+    description.setAttribute("role", "img");
+    description.setAttribute("aria-label", alt);
+  } else {
+    description.removeAttribute("role");
+    description.removeAttribute("aria-label");
+  }
+}
+
+function setProductHero(panel, value, mobileValue, alt, path, field) {
+  if (!panel) return;
+  const supportsMobileHero = mobileHeroPaths.has(window.location.pathname.replace(/\/$/, "") || "/");
+  const mobileUrl = supportsMobileHero && catalogMediaUrl(mobileValue);
+  if (mobileUrl) {
+    const mobilePreload = new Image();
+    mobilePreload.addEventListener("load", () => {
+      if (!panel.isConnected) return;
+      panel.style.setProperty("--product-hero-mobile-image", `url("${mobileUrl}")`);
+      panel.dataset.productHeroMobile = "";
+      panel.dataset.productHeroNarrow = "";
+      describeProductHero(panel, alt);
+    }, { once: true });
+    mobilePreload.src = mobileUrl;
+  }
+
   const url = catalogMediaUrl(value);
-  if (!panel || !url) return;
+  if (!url) return;
 
   // Keep the responsive fallback visible if a catalog asset is absent or broken.
   const preload = new Image();
@@ -43,22 +87,9 @@ function setProductHero(panel, value, alt, path, field) {
     if (!panel.isConnected) return;
     panel.style.setProperty("--product-hero-image", `url("${url}")`);
     panel.dataset.productHero = "";
+    if (supportsMobileHero) panel.dataset.productHeroNarrow = "";
     mark(panel, path, field);
-
-    let description = panel.querySelector(":scope > [data-product-hero-description]");
-    if (!description) {
-      description = document.createElement("span");
-      description.dataset.productHeroDescription = "";
-      panel.append(description);
-    }
-    description.textContent = "";
-    if (alt) {
-      description.setAttribute("role", "img");
-      description.setAttribute("aria-label", alt);
-    } else {
-      description.removeAttribute("role");
-      description.removeAttribute("aria-label");
-    }
+    describeProductHero(panel, alt);
   }, { once: true });
   preload.src = url;
 }
@@ -78,6 +109,7 @@ function bindLandingHero(main, landing) {
   setProductHero(
     panel,
     landing.media?.products_landing_hero_image_media_id,
+    landing.media?.products_landing_hero_mobile_image_media_id,
     textValue(content.products_landing_hero_image_alt),
     "/products",
     "products_landing_hero_image_media_id",
@@ -95,6 +127,7 @@ function bindCategoryHero(main, root, rootResponse) {
   setProductHero(
     main.querySelector(".hero-panel"),
     rootResponse?.media?.category_hero_image_media_id,
+    rootResponse?.media?.category_hero_mobile_image_media_id,
     textValue(rootContent.category_hero_image_alt),
     root.path,
     "category_hero_image_media_id",
